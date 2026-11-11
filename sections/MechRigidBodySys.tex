@@ -226,19 +226,19 @@ Crucially, the velocity is linear in $\sysCoordd$ and consequently linear in the
  \bodyJac{\BidxI}{\BidxII}(\sysCoord) &= \pdiff[\,\bodyVel{\BidxI}{\BidxII}]{\sysVel}(\sysCoord) = \pdiff{\sysCoordd} \veeOp\Big( \bodyHomoCoord{\BidxII}{\BidxI}(\sysCoord) \diff{t} \big(\bodyHomoCoord{\BidxI}{\BidxII}(\sysCoord) \big) \Big) \kinMat.
 \end{align}
 The matrix $\bodyJac{\BidxI}{\BidxII}(\sysCoord) \in \RealNum^{6\times\dimConfigSpace}$ that maps the system velocity $\sysVel$ to the body velocity $\bodyVel{\BidxI}{\BidxII}$ is commonly called the \textit{body Jacobian}.
-
-If use the notation $\bodyCoord{\BidxI}{\BidxII}(\sysCoord)$ and $\bodyKinMat{\BidxI}{\BidxII}(\sysCoord)$ for the body coordinates in tuple form as defined in \eqref{eq:RBKinematicEq2}, then we may also express the body Jacobian as
-\begin{align}
- \bodyJac{\BidxI}{\BidxII} = \bodyKinMat{\BidxI}{\BidxII}^+ \pdiff[\bodyCoord{\BidxI}{\BidxII}]{\sysCoord} \kinMat
- .
-\end{align}
-
 The following rules emerge directly from \eqref{eq:rulesBodyVelocity}:
 \begin{align}\label{eq:rulesBodyJacobian}
  \bodyJac{\BidxI}{\BidxIII} &= \Ad{\bodyHomoCoord{\BidxIII}{\BidxII}} \bodyJac{\BidxI}{\BidxII} + \bodyJac{\BidxII}{\BidxIII},&
  \bodyJac{\BidxII}{\BidxI} &= -\Ad{\bodyHomoCoord{\BidxI}{\BidxII}} \bodyJac{\BidxI}{\BidxII},&
  \bodyJac{\BidxI}{\BidxI} &= \mat{0}.
 \end{align}
+
+If we use the notation $\bodyCoord{\BidxI}{\BidxII}(\sysCoord)$ and $\bodyKinMat{\BidxI}{\BidxII}(\sysCoord)$ for the body coordinates in tuple form as defined in \eqref{eq:RBKinematicEq2}, then we may also express the body Jacobian as
+\begin{align}
+ \bodyJac{\BidxI}{\BidxII} = \bodyKinMat{\BidxI}{\BidxII}^+ \pdiff[\bodyCoord{\BidxI}{\BidxII}]{\sysCoord} \kinMat
+ .
+\end{align}
+
 
 \begin{Example}
 \textbf{Tricopter with suspended load: kinematics.}
@@ -301,7 +301,8 @@ The kinetic energy $\kineticEnergy$ of a rigid body system is simply the sum of 
 Combining this with the kinetic energy \eqref{eq:RigidBodyKineticEnergy} of a single free rigid body and the formulation of the absolute body velocities $\bodyVel{0}{\BidxII}$ in terms of the chosen coordinates using the body Jacobian $\bodyJac{0}{\BidxII}(\sysCoord)$ from \eqref{eq:DefBodyJacobian}, yields
 \begin{align}\label{eq:RBSKineticEnergy}
  \kineticEnergy
- &= \sumBodies \tfrac{1}{2} \bodyVel{0}{\BidxII}^\top \bodyInertiaMat{0}{\BidxII}\bodyVel{0}{\BidxII}
+ &= \sumBodies \tfrac{1}{2} \norm[\bodyInertiaMat{0}{\BidxII}]{\bodyVel{0}{\BidxII}}^2
+ = \sumBodies \tfrac{1}{2} \bodyVel{0}{\BidxII}^\top \bodyInertiaMat{0}{\BidxII}\bodyVel{0}{\BidxII}
  = \tfrac{1}{2} \sysVel^\top \underbrace{\sumBodies \bodyJac{0}{\BidxII}^\top \bodyInertiaMat{0}{\BidxII} \bodyJac{0}{\BidxII}}_{\sysInertiaMat} \sysVel.
 \end{align}
 Recall from the previous section, that the constant \textit{body} inertia matrix $\bodyInertiaMat{0}{\BidxII} \in \RealNum^{6\times6}$ collects the inertia parameters of the rigid body with index $\BidxII$ and w.r.t.\ its body fixed frame. 
@@ -332,6 +333,7 @@ We have seen this above for the inertia matrix $\sysInertiaMat$ in \eqref{eq:RBS
 \paragraph{Acceleration energy.}
 As with the kinetic energy, the acceleration energy of a rigid body system is simply the sum of the acceleration energies of its bodies.
 Summing up the body acceleration energies from \eqref{eq:RBAccEnergyHomo} and plugging in the body velocities $\bodyVel{0}{\BidxII} = \bodyJac{0}{\BidxII} \sysVel$ yields
+(remember the shorthand $\bodyInertiaMatp{0}{\BidxII} = \wedMatOp(\bodyInertiaMat{0}{\BidxII})$):
 \begin{align}\label{eq:RBSAccEnergy}
  \accEnergy
  &= \sumBodies \tfrac{1}{2} \norm[\bodyInertiaMatp{0}{\BidxII}]{(\bodyHomoCoorddd{0}{\BidxII})^\top}^2
@@ -380,7 +382,7 @@ There is some controversy (starting in \cite{Desloge:KaneAppell}) about the nami
 See \cite{Lesser:GeometricInterpretationOfKanesEquations} or \cite[p.\ 714]{Papastavridis:AnalyticalMechanics} for an overview.
 
 In contrast to the sources above, the derivation here does allow for redundant configuration coordinates $\sysCoord$ and general velocity coordinates $\sysVel$.
-This im mostly due to the more general formulation \eqref{eq:DefBodyJacobian} of the body jacobian $\bodyJac{0}{\BidxII}$, whereas the formulation of the inertia matrix $\sysInertiaMat$ and gyroscopic terms $\gyroForce$ should look familiar.
+This is mostly due to the underlying more general formulation \eqref{eq:DefBodyJacobian} of the body jacobian $\bodyJac{0}{\BidxII}$, whereas the formulation of the inertia matrix $\sysInertiaMat$ and gyroscopic terms $\gyroForce$ should look familiar.
 
 \subsection{Gravitation}
 The potential energy of gravitation of a rigid body system is the sum of the potentials of the individual bodies \eqref{eq:RBGravityEnergyHomo}.

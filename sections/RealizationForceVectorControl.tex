@@ -82,14 +82,13 @@ It is essentially a copy of the discrete model \eqref{eq:PropDynamics} supplemen
 where $\PropObsGainVel, \PropObsGainBias \in \RealNum$ are the feedback gains.
 For quantitative analysis of the observer, we consider the linearization of the observer error dynamics about a general expansion point $\PropVel = \PropVelStat > 0$.
 Its characteristic polynomial is
-\begin{align}
+\begin{align}\label{eq:PropObserverCharPoly}
  \lambda^3 
  + \big( \tfrac{\Ts}{2} \big( 4 \PropParam[1] \PropVelStat + \PropObsGainVel \big) - 2 \big) \lambda^2
  + \big( 1 - \tfrac{\Ts}{2} \big( 4 \PropParam[1] \PropVelStat + \Ts \PropObsGainBias \big) \big) \lambda
  - \tfrac{\Ts}{2} \big( \PropObsGainVel + \Ts \PropObsGainBias \big)
- = 0
+ = 0 .
 \end{align}
-The roots $\lambda$ for the given parameters are shown in \fixme{(fixme)}.
 
 % \begin{subequations}
 % \begin{align}
@@ -124,6 +123,7 @@ For the linearization about the expansion point $e = 0$, $\PropVel = \PropVelSta
 \begin{align}
  \lambda = 1 - \Ts (2 \PropParam[1] \PropVelStat + \PropCtrlGain).
 \end{align}
+A comparison of the observer characteristics above and the controlled and uncontrolled propeller dynamics at different expansion points $\PropVelStat$ is given in \cite[Fig.\ 5]{Konz:Mechatronics}.
 
 
 \begin{figure}

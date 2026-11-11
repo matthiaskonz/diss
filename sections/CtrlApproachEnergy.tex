@@ -41,7 +41,6 @@ To tackle the first term we set the closed loop kinetics as
  \sysInertiaMatC \sysVelEd + \tfrac{1}{2}\sysInertiaMatCd \sysVelE + \differential\potentialEnergyC = -(\sysDissMatC + \accCtrl{\mat{S}})\sysVelE.
 \end{align}
 with a positive definite damping matrix $\sysDissMatC \in \SymMatP(\dimConfigSpace)$ and a yet to define skew symmetric matrix $\accCtrl{\mat{S}} = -\accCtrl{\mat{S}}^\top \in \RealNum^{\dimConfigSpace\times\dimConfigSpace}$.
-
 Plugging the closed loop kinetics \eqref{eq:CtrlApprochEnergyKineticsFirst} and the requirement on the transport map \eqref{eq:ReqTransportMap} into the change of energy \eqref{eq:CtrlApprochEnergyBalanceOfEnergyFirst} we obtain
 \begin{align}
  \totalEnergyCd = -\sysVelE^\top \sysDissMatC \sysVelE = -\norm[\sysDissMatC]{\sysVelE}^2.

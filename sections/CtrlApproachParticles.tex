@@ -260,12 +260,12 @@ The closed loop kinetic equation is $\genForceInertiaC + \genForceDissC + \genFo
 The total energy $\totalEnergyC = \kineticEnergyC + \potentialEnergyC$ can be obtained from \eqref{eq:CtrlApproachParticleRBEnergies}.
 Even though it contains more structure than the general approach above, it still is not a Lyapunov function for arbitrary reference trajectories.
 
-\fixme{
 The closed loop contains 30 tuning parameters within the matrices $\bodyInertiaMatCp{}{}$, $\bodyDissMatCp{}{}$, $\bodyStiffMatCp{}{} \in \SymMatP(4)$.
 The characteristic polynomial of the first order approximation of the system about any constant configuration $\sysCoordR=\const$ is $\det(\bodyInertiaMatC{}{} \lambda^2 + \bodyDissMatC{}{} \lambda + \bodyStiffMatC{}{})$ where $\bodyInertiaMatC{}{} = \veeMatOp(\bodyInertiaMatCp{}{})$, etc..
-In contrast to this, the characteristic polynomial resulting from the computed torque method (see \fixme{sec:ComputedTorque}) for this system is $\det(\idMat[6] \lambda^2 + \mat{K}_1 \lambda + \mat{K}_2)$, which has $\dimConfigSpace(\dimConfigSpace+1) = 42$ tuning parameters within the matrixes $\mat{K}_1,\mat{K}_2\in\SymMatP(6)$.
-A possible generalization of the rigid body potential $\potentialEnergyC$ which works with all $\tfrac{1}{2}n(n+1) = 21$ tuning parameters in a matrix $\bodyStiffMatC{}{} \in \SymMatP(6)$ is given in \fixme{sec:GenRigidBodyPotential}.
-}
+In contrast to this, the characteristic polynomial resulting from the computed torque method (see \autoref{sec:ComputedTorque}) for this system is $\det(\idMat[6] \lambda^2 + \mat{K}_1 \lambda + \mat{K}_2)$, which has $\dimConfigSpace(\dimConfigSpace+1) = 42$ tuning parameters within the matrixes $\mat{K}_1,\mat{K}_2\in\SymMatP(6)$.
+A possible generalization of the rigid body potential $\potentialEnergyC$ which works with all $\tfrac{1}{2}n(n+1) = 21$ tuning parameters in a matrix $\bodyStiffMatC{}{} \in \SymMatP(6)$ is given in \autoref{sec:GenRigidBodyPotential}.
+Unfortunatly, this generalization breaks the symmetry and has no obvious physical interpretation.
+Therefore, it will not be used in this work.
 
 % \paragraph{Total energy.}
 % \newcommand{\GEbodyVelR}{\mat{\mathsf{\Xi}}_{\idxRef}}
@@ -378,7 +378,7 @@ where
  &= \pdiff[\accEnergyC]{\sysVeld}
  = \sumBodiesAB \bodyJac{\BidxI}{\BidxII}^\top \veeTwoOp \big( \big(\wedOp(\bodyJac{\BidxI}{\BidxII} \sysVeld + \bodyJacd{\BidxI}{\BidxII} \sysVel) + \wedOp(\bodyJac{\BidxI}{\BidxII} \sysVel)^2
 \nonumber\\[-0.7ex]
- &\hspace{10em}- \bodyHomoCoordE{\BidxI}{\BidxII}^{-1} \big( \wedOp(\bodyJacR{\BidxI}{\BidxII}\sysVelRd + \bodyJacRd{\BidxI}{\BidxII} \sysVelR) + \wedOp(\bodyJacR{\BidxI}{\BidxII} \sysVelR)^2 \big) \big) \bodyInertiaMatCp{\BidxI}{\BidxII} \big) 
+ &\hspace{7em}- \bodyHomoCoordE{\BidxI}{\BidxII}^{-1} \big( \wedOp(\bodyJacR{\BidxI}{\BidxII}\sysVelRd + \bodyJacRd{\BidxI}{\BidxII} \sysVelR) + \wedOp(\bodyJacR{\BidxI}{\BidxII} \sysVelR)^2 \big) \big) \bodyInertiaMatCp{\BidxI}{\BidxII} \big) 
  \label{eq:CtrlApproachTwoInertiaForce}
 \end{align}
 \end{subequations} 

@@ -108,9 +108,12 @@ The bicopter is (probably) not a flat system and consequently poses the toughest
 
 
 \section{Motivation example}\label{sec:MotivationRigidBodyAttitude}
+Rigid body motion may be split into translational and rotational motion.
+Whereas the translational part is quite straight forward, (3d) rotational motion is pretty tough and seems to resist the Lagrangian approach above.
+This issue is a major reason for the theoretical part of this work.
+In order to get more concrete on this matter, consider the following example:
 Consider a free rigid body as illustrated in the middle of \autoref{fig:ModelingIllustration}, but fixed at its center of mass, i.e., it may only rotate about this point.
-For simplicity, we also assume that the chosen frame coincides with its principle axes and that there are three independent control torques about these axes.
-Then, the coefficients of inertia are $\J = \diag(\Jx,\Jy,\Jz)$.
+For simplicity, we also assume that the chosen frame coincides with its principle axes (coefficients of inertia are $\J = \diag(\Jx,\Jy,\Jz)$) and that there are three independent control torques about these axes.
 
 \paragraph{Lagrange's equation.}
 To apply the Lagrange formalism, we need to parameterize the system with minimal generalized coordinates.
@@ -201,10 +204,10 @@ The nine coefficients of the matrix $\R$ have to satisfy the constraint $\R^\top
 However, it can be shown that if this is fulfilled for the initial condition $\R(t_0)$, then the kinematic equation \eqref{eq:ExampleEulerEqKinematics} ensures that the condition remains satisfied.
 In practice, however, one has to be aware that imperfect numerical integration will result in errors that violate the constraint and appropriate countermeasures have to be taken.
 This formulation has no singularities and its mathematical structure reflects the physical symmetries of the model.
-The obvious drawback is that, due to the lack of generalized coordinates, it is unclear how a method such as computed-torque control could be applied.
+The obvious drawback is that, due to the lack of generalized coordinates, it is unclear how a sandard method such as computed-torque control could be applied.
 
-\paragraph{Discussion.}
-It should be clear that the result of the Lagrange formalism \eqref{eq:LagrangeEqRBAttitude} and Euler's equations \eqref{eq:ExampleEulerEq} are two different mathematical representations of the same physical system.
+\paragraph{Discussion.} 
+The result of the Lagrange formalism \eqref{eq:LagrangeEqRBAttitude} and Euler's equations \eqref{eq:ExampleEulerEq} are two different mathematical representations of the same physical system.
 In fact one may plug \eqref{eq:EulerAngleParamW} into \eqref{eq:ExampleEulerEqKinetics} and multiply it by $\kinBasisMat^\top$ to obtain \eqref{eq:LagrangeEqRBAttitude}.
 Both of these formulations has its advantages and drawbacks.
 
@@ -221,7 +224,7 @@ The motivation example in \autoref{sec:MotivationRigidBodyAttitude} illustrates 
 On the other hand, when using redundant coordinates (like the coefficients of a rotation matrix $\R$), one cannot apply the established and popular methods like Lagrange's equation or computed torque control.
 The first goal of this work is to review established methods of analytical mechanics and extend them to allow more general parameterizations.
 
-The second chapter reviews mathematical tools used in analytical mechanics for the context of redundant configuration coordinates (like the coefficients of a rotation matrix $\R$) and nonholonomic velocity coordinates (like the coefficients of the angular velocity $\w$).
+After this introduction, the second chapter reviews mathematical tools used in analytical mechanics for the context of redundant configuration coordinates (like the coefficients of a rotation matrix $\R$) and nonholonomic velocity coordinates (like the coefficients of the angular velocity $\w$).
 This includes directional derivatives, commutation coefficients and the calculus of variations.
 Furthermore, this chapter also contains some general mathematical notation and tools used within this work.
 
@@ -231,11 +234,10 @@ These formulations are then applied to the single rigid body and to a general sy
 Although inertia is the crucial part of the dynamics, this chapter also deals with gravitation, dissipation and stiffness.
 The chapter concludes with a unified framework for the derivation of the global equations of motion of general rigid body systems that may be used for simulation and basis for control design.
 
-A second question that arises from the previous example in \autoref{sec:MotivationRigidBodyAttitude} is:
-If the linear error dynamics of computed torque is not a good choice for a rigid body system, then what \textit{is} a good choice?
-One possible answer is given by mechanics itself: The equations of motion of a mechanical system with suitable stiffness and damping properties as tuning parameters.
-
-The second goal of this work is to formalize this idea for the tracking control task of rigid body systems.
+A second question that arises from the previous example of rigid body orientation is:
+if the linear error dynamics of computed torque is not a good choice for a rigid body system, then what \textit{is} a good choice?
+One possible answer is given by mechanics itself: the equations of motion of a mechanical system with suitable stiffness and damping properties as tuning parameters.
+So, another goal of this work is to formalize this idea for the tracking control task of rigid body systems.
 The fourth chapter motivates and discusses three slightly different approaches for defining the desired closed-loop dynamics of a general rigid body system.
 Furthermore, there will be a proposed extension of these approaches to underactuated systems and inequality constraints on the control inputs.
 These control approaches are applied and discussed on several examples of rigid body systems and their simulation results.

@@ -6,7 +6,7 @@ In contrast to established methods that rely on minimal coordinates, this framew
 This is crucial for the derivation of equations of motion (modeling) and the formulation of desired closed-loop dynamics (control design) in a global and singularity-free manner.
 
 Using insights from the modeling of a generic rigid body system, the proposed control design defines a template for the desired closed-loop dynamics that shares the model geometry and kinematics while having generic kinetic parameters that serve as tuning values.
-These are the established inertia parameters---total mass, center of mass, and moment of inertia---as well as the analogous, though not yet established, parameters for damping and stiffness.
+These are the established inertia parameters (total mass, center of mass, and moment of inertia) as well as the analogous, though not yet established, parameters for damping and stiffness.
 While suitable closed-loop dynamics for a static reference are evident, natural closed-loop dynamics for tracking an accelerated reference trajectory are not.
 This work presented three possible formulations, motivated by a particle distribution, the individual rigid bodies, and the total error energy.
 For fully actuated systems, the desired closed-loop dynamics can be realized exactly.
@@ -21,7 +21,7 @@ Finally, the practical feasibility was demonstrated through flight tests with th
 
 \paragraph{Contribution.}
 This work did not pursue a singular goal, but rather reviewed the path to the control of generic rigid body systems.
-Despite the rich existing literature on the subject, this work offered a different point of view and some new concepts to contribute to this field:
+Despite the rich existing literature on the subject, this work offeres a different point of view and contributes some new concepts to this field:
 
 \begin{itemize}
 \item \textit{Coordinates in mechanics:}
@@ -58,7 +58,7 @@ One may also regard the results of this part as one possible answer to the quest
 \item \textit{Control of underactuated systems.}
 For the case of underactuated systems and/or input constraints, this work proposed an optimization scheme for the system acceleration to be as close as possible to the acceleration computed by the closed-loop template in the sense of minimizing the Gaussian constraint.
 This essentially yields a control law for any rigid body system, though stability must be analysed and tuned for each system individually.
-Simulation results with the PVTOL and the bicopter, as well as the actual flight tests with the quadcopter, show the feasibility of this approach.
+Simulation results with the PVTOL and the bicopter, as well as the actual flight tests with the quadcopter show the feasibility of this approach.
 For each of these cases, it was crucial to allow for inertial and stiffness cross-couplings, parameterized by distinct values for the center of mass and center of stiffness, as introduced above in the rigid body potential.
 
 \item \textit{Multicopter realization.}
@@ -87,10 +87,11 @@ While the proposed energy-based control approach guaranteed stability of an arbi
 
 The three proposed control approaches lead to identical terms for the stiffness, which resemble a force that may result from an actual mechanical model.
 The difference in the approaches is in the inertial part: 
-In the modelling part, we showed that the sum of inertial and gravitational force may be derived from a modified kinetic energy $\kineticEnergyInertial = \sumParticles \tfrac{1}{2} \particleMass{\PidxI} \norm[]{\particlePosd{\PidxI} - \gravityAcc t}^2$ i.e.\ the square of a metric that measures how much the system deflects from its natural motion, the free fall.
+In the modelling part, we showed that the sum of inertial and gravitational force may be derived from a modified kinetic energy $\kineticEnergyInertial = \sumParticles \tfrac{1}{2} \particleMass{\PidxI} \norm[]{\particlePosd{\PidxI} - \gravityAcc t}^2$ i.e., the square of a metric that measures how much the system deflects from its natural motion, the free fall.
 For the control part, this motivated using the same metric, but replacing free fall with the reference motion.
 Unfortunately, Galilean gravity only gives the answer for homogeneous and constant acceleration, so the extension to a general reference motion is not obvious.
-Some more physical insight, like Newtonian gravity or general relativity might be of interest here. 
+%Some more physical insight, like Newtonian gravity or general relativity might be of interest here. 
+Further insight might emerge from considering the perspectives offered by Newtonian gravity or general relativity.
 
 % \cite{Konz:Mathmod}
 % \cite{Konz:Mathmod2018}

@@ -98,7 +98,7 @@ Consequently, there is generally no quantity $\mathcal{A}$ which becomes station
 In most cases we are not really interested in the motion of the individual particles but rather in the system as a whole.
 Using the constraint equations it is possible to capture the configuration of the system by $\dim\particleConfigSpace = 3\numParticles - \rank\pdiff[\particleGeoConstraint]{\particleCoord} = \dimConfigSpace$ coordinates, commonly called \textit{generalized coordinates} and commonly denoted by $\genCoord$.
 Its components, in contrast to the Cartesian particle coordinates, may be lengths, angles or some completely generic quantity stressed by the term ``generalized''.
-What is more crucial, but usually implicit, is that they have to be independent from one another to parameterize the $\dimConfigSpace$-dimensional configuration space with its $\dimConfigSpace$ components.
+What is more crucial, but usually implicit, is that they have to be independent of one another to parameterize the $\dimConfigSpace$-dimensional configuration space with its $\dimConfigSpace$ components.
 Whenever used in this work, these coordinates are referred to as \textit{minimal} generalized coordinates $\genCoord\in\RealNum^\dimConfigSpace$.
 
 \paragraph{Redundant configuration coordinates and velocity coordinates.} 
@@ -199,7 +199,7 @@ Plugging this into \eqref{eq:DAlembertPrinciple} we get
 \end{align}
 Since this has to hold for any $\varCoord$, we have the identical result as above \eqref{eq:ConstraintReleaseEliminated}.
 
-\paragraph{Application to the Gauss's principle.}
+\paragraph{Application to Gauss's principle.}
 Parameterizing the particle accelerations $\particlePosdd{\PidxI} = \particlePosdd{\PidxI}(\sysCoord, \sysVel, \sysVeld)$ in terms of the chosen coordinates \eqref{eq:particleAcc} in Gauss's principle \eqref{eq:GaussPrinciple} eliminates the constraints.
 So it essentially transforms it to an \textit{unconstrained} minimization problem.
 The Gaussian constraint now reads
@@ -313,7 +313,7 @@ A nearly identical form as \eqref{eq:InertiaForceKinEnergy} can be found in \cit
 The difference is that, in contrast to this work, the directional derivative $\dirDiff{\LidxI}$ and the commutation coefficients $\BoltzSym{\LidxIII}{\LidxI}{\LidxII}$ are therein restricted to minimal configuration coordinates. 
 
 It is worth noting that the quantity $2\kineticEnergy$ which appeared in this context, was called \textit{vis viva} (coined by G.\ W.\ Leibniz in the late 17th century) in older publications and translated to \textit{living force} or \textit{lebendige Kraft}, e.g.\ \cite{Hamel:LagrangeEuler} or \cite[ch.\ 5]{Klein:EntwicklungDerMathematik}.
-The contemporary term \textit{kinetic energy} and the factor $\tfrac{1}{2}$ established through the later half of the 19th century (e.g.\ \cite[§ 213]{Thomson:TreatiseOnNaturalPhilosophy}).
+The contemporary term \textit{kinetic energy} and the factor $\tfrac{1}{2}$ established through the latter half of the 19th century (e.g.\ \cite[§ 213]{Thomson:TreatiseOnNaturalPhilosophy}).
 
 
 \paragraph{Levi-Civita formulation.}
@@ -367,7 +367,7 @@ Plugging these together while permuting the indices, we find
 \end{align}
 This means the coefficients $\ConnCoeffL{\LidxI}{\LidxII}{\LidxIII}$ are completely determined by the inertia matrix $\sysInertiaMat$ and the geometric matrix $\kinMat$ which determines the directional derivative $\dirDiff{\LidxI}$ and the commutation coefficients $\mat{\BoltzSymSym}$.
 
-A similar, coordinate free derivation can be found in \cite[proof of Theorem 2.7.6]{Abraham:FoundationsOfMechanics} for the proof of the fundamental theorem of Riemannian geometry, i.e.\ the existence and uniqueness of the \textit{Levi-Civita connection}.
+A similar, coordinate-free derivation can be found in \cite[proof of Theorem 2.7.6]{Abraham:FoundationsOfMechanics} for the proof of the fundamental theorem of Riemannian geometry, i.e.\ the existence and uniqueness of the \textit{Levi-Civita connection}.
 However, all coordinate versions therein are restricted to minimal coordinates.
 For this \textit{special case}, i.e.\ $\sysCoord = \genCoord$, $\sysVel = \genCoordd$, $\kinMat=\idMat[\dimConfigSpace]$ and consequently $\BoltzSym{}{}{} = 0$, \eqref{eq:DefConnCoeffL} simplifies to the familiar definition of the \textit{Christoffel symbols} $\ConnCoeffL{\LidxI}{\LidxII}{\LidxIII} = \tfrac{1}{2}\big( \pdiff[\sysInertiaMatCoeff{\LidxI\LidxII}]{\genCoordCoeff{\LidxIII}} + \pdiff[\sysInertiaMatCoeff{\LidxI\LidxIII}]{\genCoordCoeff{\LidxII}} - \pdiff[\sysInertiaMatCoeff{\LidxII\LidxIII}]{\genCoordCoeff{\LidxI}} \big)$, see e.g.\ \cite[p.\,145]{Abraham:FoundationsOfMechanics} or \cite[Vol.\,2, p.\,221]{Spivak:DiffGeo}.
 %\begin{align} 
@@ -413,7 +413,7 @@ This motivates the following formulation for the sum of generalized inertial and
 If there are no other forces acting on the system, then $\accEnergyInertial$ coincides with the Gaussian constraint $\GaussianConstraint$.
 
 \newcommand{\particleVelGravity}[1]{\particleStyle{v}_{#1\idxText{G}}}
-Taking this one step further, we may consider the free fall velocities $\particleVelGravity{\PidxI}(t) = \gravityAcc t + \particleStyle{v}_{\PidxI 0}$ with arbitrary initial velocities $\particleStyle{v}_{\PidxI 0} \in \RealNum^3, \PidxI=1,\ldots,\numParticles$ and compute analog to \eqref{eq:InertiaForceKinEnergy}:
+Taking this one step further, we may consider the free fall velocities $\particleVelGravity{\PidxI}(t) = \gravityAcc t + \particleStyle{v}_{\PidxI 0}$ with arbitrary initial velocities $\particleStyle{v}_{\PidxI 0} \in \RealNum^3, \PidxI=1,\ldots,\numParticles$ and compute analogous to \eqref{eq:InertiaForceKinEnergy}:
 \begin{align}
   \genForceInertiaCoeff{\LidxI} + \genForceGravityCoeff{\LidxI}
   &= \sumParticles \particleMass{\PidxI} \sProd{\pdiff[\particlePosd{\PidxI}]{\sysVelCoeff{\LidxI}}}{\diff{t}\big(\particlePosd{\PidxI} - \particleVelGravity{\PidxI} \big)}

@@ -24,7 +24,7 @@ It allows for a quite general parameterization as motivated in the previous sect
 As motivated in the single rigid body case, let there be a body-fixed frame for each body of the system as illustrated in \autoref{fig:RBSConfigurations}.
 The components of the position of the $\BidxII\text{-th}$ body w.r.t.\ the inertial frame are $\bodyPos{0}{\BidxII} \in \RealNum^3$ and the components of its attitude are $\bodyRot{0}{\BidxII} = [\bodyRotx{0}{\BidxII}, \bodyRoty{0}{\BidxII}, \bodyRotz{0}{\BidxII}] \in \SpecialOrthogonalGroup(3)$.
 
-The configuration can also be expressed w.r.t.\ any other body: $\bodyPos{\BidxI}{\BidxII}$ is the position of the $\BidxII\text{-th}$ frame w.r.t.\ the frame of the $\BidxI\text{-th}$ body and analog for the attitude $\bodyRot{\BidxI}{\BidxII}$.
+The configuration can also be expressed w.r.t.\ any other body: $\bodyPos{\BidxI}{\BidxII}$ is the position of the $\BidxII\text{-th}$ frame w.r.t.\ the frame of the $\BidxI\text{-th}$ body and analogous for the attitude $\bodyRot{\BidxI}{\BidxII}$.
 The left side indices are used for readability but also to emphasize their different nature compared to the right side indices.
 The sum convention does not apply to these indices.
 For the positions and attitudes we have the following relations
@@ -181,7 +181,7 @@ However, we will not go any deeper into this.
 All we need for the following is that any configuration $\bodyHomoCoord{\BidxI}{\BidxII}(\sysCoord), \BidxI,\BidxII = 0\ldots\numRigidBodies$ can be expressed in terms of the configuration coordinates $\sysCoord$.
 
 \paragraph{Body velocity.}
-The previous section motivated particular velocity coordinates $\bodyVel{}{} = [\v^\top, \w^\top]^\top$ for the free rigid body, which led to a convenient mathematical expressions.
+The previous section motivated particular velocity coordinates $\bodyVel{}{} = [\v^\top, \w^\top]^\top$ for the free rigid body, which led to convenient mathematical expressions.
 In the context of rigid body systems we may associate a \textit{body velocity} $\bodyVel{\BidxI}{\BidxII} = [\bodyLinVel{\BidxI}{\BidxII}^\top, \bodyAngVel{\BidxI}{\BidxII}^\top]^\top$ with any configuration $\bodyHomoCoord{\BidxI}{\BidxII}, \BidxI,\BidxII = 0,\ldots,\numRigidBodies$, defined by 
 \begin{align}\label{eq:DefBodyVelocityMulti}
  \bodyVel{\BidxI}{\BidxII} = \veeOp\big(\bodyHomoCoord{\BidxII}{\BidxI} \bodyHomoCoordd{\BidxI}{\BidxII}{}{} \big), \quad \BidxI,\BidxII = 0,\ldots,\numRigidBodies.
@@ -244,7 +244,7 @@ If we use the notation $\bodyCoord{\BidxI}{\BidxII}(\sysCoord)$ and $\bodyKinMat
 \textbf{Tricopter with suspended load: kinematics.}
 For the tricopter with load from Example \ref{exp:TricopterWithLoadConfiguration} we chose the following velocity coordinates:
 The components of the body velocity $\bodyVel{0}{1}$ of the central body w.r.t.\ the inertial frame, the components of the angular velocity $\bodyAngVel{0}{2}$ of the load w.r.t.\ the inertial frame, the angular velocities $\aServod[k], k=1,2,3$ of the arm tilt mechanism and the angular velocities $\PropVel[k], k=1,2,3$ of the propellers w.r.t.\ the arms.
-These velocity coordinates $\sysVel = [\bodyVel{0}{1}^\top, \bodyAngVel{0}{2}^\top, \aServod[1], \aServod[2], \aServod[3], \PropVel[1], \PropVel[2], \PropVel[3]]^\top$ are related to the configuration coordinates $\sysVel$ by the kinematic equation
+These velocity coordinates $\sysVel = [\bodyVel{0}{1}^\top, \bodyAngVel{0}{2}^\top, \aServod[1], \aServod[2], \aServod[3], \PropVel[1], \PropVel[2], \PropVel[3]]^\top$ are related to the configuration coordinates $\sysCoord$ by the kinematic equation
 \begin{align}
  \sysCoordd &= \kinMat \sysVel
 \qquad\cong\qquad
@@ -323,7 +323,7 @@ With a quite cumbersome computation that is not stated here, one may show that t
  \label{eq:RBSConnCoeffL3}
 \end{align}
 \end{subequations}
-in terms of the body inertia $\bodyInertiaMat{0}{\BidxII}$, the body Jacobians $\bodyJac{0}{\BidxII}$, the body commutation coefficients $\bodyBoltzSym{}{}{}$ (see \eqref{eq:RBCommutationCoeff}) or the the body connection coefficients $\bodyConnCoeffL{0}{\BidxII}{}{}{}$ (see \eqref{eq:RBConnCoeffRes}).
+in terms of the body inertia $\bodyInertiaMat{0}{\BidxII}$, the body Jacobians $\bodyJac{0}{\BidxII}$, the body commutation coefficients $\bodyBoltzSym{}{}{}$ (see \eqref{eq:RBCommutationCoeff}) or the body connection coefficients $\bodyConnCoeffL{0}{\BidxII}{}{}{}$ (see \eqref{eq:RBConnCoeffRes}).
 As $\bodyInertiaMat{0}{\BidxII}$, $\bodyBoltzSym{}{}{}$, $\bodyConnCoeffL{0}{\BidxII}{}{}{}$ are constants, this shows again that the body Jacobians $\bodyJac{0}{\BidxII}$ completely capture the geometric information about the system.
 
 The individual sum terms in \eqref{eq:RBSConnCoeffL3} resemble the basis transformation rule for connection coefficients (see e.g.\ \cite[Vol.\,2, p.\,221]{Spivak:DiffGeo} or \cite[p.\,145]{Abraham:FoundationsOfMechanics} for the special case of Christoffel symbols).
@@ -414,13 +414,13 @@ For a system of rigid bodies we may consider the same for each body, but additio
 \begin{figure}[ht]
  \centering
  \input{graphics/MultibodyPotentialIllustration.pdf_tex}
- \caption{MultibodyStiffnessIllustration}
+ \caption{Spring constellation on a rigid body system}
  \label{fig:MultibodyStiffnessIllustration}
 \end{figure}
 
 The total potential energy $\potentialStiff$ is the sum of the potentials of the individual springs.
 Here it will make sense to group them differently:
-Let $\bodyPotentialStiff{\BidxI}{\BidxII}$ with $0 \leq \BidxI < \BidxII \leq \numRigidBodies$ denote the combined potential of all springs connecting body $\BidxI$ and $\BidxII$.
+Let $\bodyPotentialStiff{\BidxI}{\BidxII}$ with $0 \leq \BidxI < \BidxII \leq \numRigidBodies$ denote the combined potential of all springs connecting bodies $\BidxI$ and $\BidxII$.
 The total energy is
 \begin{align}
  \potentialStiff
@@ -445,7 +445,7 @@ Finally, the generalized force due to an arbitrary constellation of linear sprin
 \\
  = \sumBodiesAB \bodyJac{\BidxI}{\BidxII}^\top \veeTwoOp\big((\idMat[4] - \bodyHomoCoord{\BidxI}{\BidxII}^{-1} \bodyHomoCoordR{\BidxI}{\BidxII}) \bodyStiffMatp{\BidxI}{\BidxII} \big)
 \end{multline}
-Note that we obtain the same results for a time variant $\bodyHomoCoordR{\BidxI}{\BidxII}(t)\in \SpecialEuclideanGroup(3)$.
+Note that we obtain the same results for a time-variant $\bodyHomoCoordR{\BidxI}{\BidxII}(t)\in \SpecialEuclideanGroup(3)$.
 Only the derivation is slightly more cumbersome.
 
 

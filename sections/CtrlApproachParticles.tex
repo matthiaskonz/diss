@@ -193,7 +193,7 @@ where
 \end{align}
 \end{subequations}
 As before we can interpret the entries of the \textit{desired inertia matrix} $\bodyInertiaMatC{}{} = \veeMatOp(\bodyInertiaMatCp{}{})$ as the \textit{desired total mass} $\bodyMassC{}{}$, \textit{desired center of mass} $\bodyCOMC{}{}$ and the \textit{desired moment of inertia} $\bodyMOIC{}{} = \veeMatOp(\bodyMOICp{}{})$.
-The analog holds for the entries of the \textit{desired damping matrix} $\bodyDissMatC{}{} = \veeMatOp(\bodyDissMatCp{}{})$ and the \textit{desired stiffness matrix} $\bodyStiffMatC{}{} = \veeMatOp(\bodyStiffMatCp{}{})$.
+The analogous holds for the entries of the \textit{desired damping matrix} $\bodyDissMatC{}{} = \veeMatOp(\bodyDissMatCp{}{})$ and the \textit{desired stiffness matrix} $\bodyStiffMatC{}{} = \veeMatOp(\bodyStiffMatCp{}{})$.
 
 Introduce the translational $\v(t) \in \RealNum^3$ and angular velocity $\w(t)\in \RealNum^3$ merged into $\bodyVel{}{} = [\v^\top, \w^\top]^\top = \veeOp(\bodyHomoCoord{}{}^{-1} \bodyHomoCoordd{}{})$ as velocity coordinates.
 Furthermore, we introduce the \textit{configuration error} $\bodyHomoCoordE{}{} = \bodyHomoCoordR{}{}^{-1} \bodyHomoCoord{}{}$ and exploit the invariance of the norm to left translation of the argument to express the desired energies \eqref{eq:RBCtrlEnergiesParticles} as
@@ -338,7 +338,7 @@ Considering the same argument for damping and inertia, we propose the following 
  \kineticEnergyC &= \sum\nolimits_{\BidxI,\BidxII=0}^{\numRigidBodies} \tfrac{1}{2} \norm[\bodyInertiaMatCp{\BidxI}{\BidxII}]{\big(\bodyHomoCoordd{\BidxI}{\BidxII} - \bodyHomoCoordRd{\BidxI}{\BidxII}\big)^\top}^2.
 \end{align}
 \end{subequations}
-Note that $\bodyStiffMatCp{\BidxI}{\BidxII} = \bodyStiffMatCp{\BidxII}{\BidxI}$ implies $\bodyPotentialEnergyC{\BidxI}{\BidxII} = \bodyPotentialEnergyC{\BidxII}{\BidxI}$ and $\bodyPotentialEnergyC{\BidxI}{\BidxI} = 0$ since $\bodyHomoCoord{\BidxI}{\BidxI} = \bodyHomoCoordR{\BidxI}{\BidxI} = \idMat[4]$ and analog for damping and inertia.
+Note that $\bodyStiffMatCp{\BidxI}{\BidxII} = \bodyStiffMatCp{\BidxII}{\BidxI}$ implies $\bodyPotentialEnergyC{\BidxI}{\BidxII} = \bodyPotentialEnergyC{\BidxII}{\BidxI}$ and $\bodyPotentialEnergyC{\BidxI}{\BidxI} = 0$ since $\bodyHomoCoord{\BidxI}{\BidxI} = \bodyHomoCoordR{\BidxI}{\BidxI} = \idMat[4]$ and analogous for damping and inertia.
 
 Let the body configurations $\bodyHomoCoord{\BidxI}{\BidxII}(\sysCoord)$ and the body velocities $\bodyVel{\BidxI}{\BidxII} = \bodyJac{\BidxI}{\BidxII}(\sysCoord) \sysVel$ be formulated in terms of suitable system coordinates $\sysCoord$ and $\sysVel$, as discussed in \autoref{sec:RBSRigidBodySys}.
 With the shorthand notations $\bodyHomoCoordE{\BidxI}{\BidxII} = \bodyHomoCoordE{\BidxI}{\BidxII}(\sysCoord, \sysCoordR) = \bodyHomoCoord{\BidxI}{\BidxII}^{-1}(\sysCoordR) \bodyHomoCoord{\BidxI}{\BidxII}(\sysCoord)$ and $\bodyJac{\BidxI}{\BidxII} = \bodyJac{\BidxI}{\BidxII}(\sysCoord)$, $\bodyJacR{\BidxI}{\BidxII} = \bodyJac{\BidxI}{\BidxII}(\sysCoordR)$ we can express \eqref{eq:RBSCtrlEnergies1} as

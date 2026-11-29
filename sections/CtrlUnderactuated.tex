@@ -198,7 +198,7 @@ With the elimination of $\sysVeld$ as done in \autoref{sec:CtrlUnderactuatedOpti
 with $\mat{H}$ and $\sysInput_0$ defined in \eqref{eq:GaussianUnderactuated}.
 
 Given that $\mat{H} \in \SymMatP(\numInputs)$ by construction and the feasible set $\mathbb{U} = \{ \sysInput \in \RealNum^\numInputs \, | \, \sysInputConstMat \sysInput \leq \sysInputConstVec \}$ is convex, this problem has a unique solution, though it usually has to be computed numerically.
-For the following simulation results the \textsc{Matlab} function \texttt{quadprog} was used and a C++ implementation of the Active-Set algorithm from \cite[Algorithm 16.3]{Nocedal:NumericalOptimization} was used for the real-time implementation on the Multicopters.
+For the following simulation results the \textsc{Matlab} function \texttt{quadprog} was used and a C++ implementation of the Active-Set algorithm from \cite[Algorithm 16.3]{Nocedal:NumericalOptimization} was used for the real-time implementation on the multicopters.
 
 If $\sysInput_0 \in \mathbb{U}$ the solution is obviously $\sysInput = \sysInput_0$ and is independent of $\mat{H}$.
 If this is not the case the matrix $\mat{H}$ determines which components of $\sysInput$ are prioritized.

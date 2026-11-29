@@ -5,7 +5,7 @@ The contemporary version reads (e.g.\ \cite[eq.\ 1.3]{Goldstein:ClassicalMechani
 \begin{align}\label{eq:NewtonsSecondLaw}
  \particleMass{} \particlePosdd{} &= \particleForceImpressed{}.
 \end{align}
-where $\particleMass{}\in \RealNum^+$ is the particle's mass, $\particlePos{}(t)\in\RealNum^3$ its Cartesian position, $\particlePosdd{} \equiv \sfrac{\d^2 \particlePos{}}{\d t^2}$ is Newton's notation for differentiation and the applied force $\particleForceImpressed{}(t)\in\RealNum^3$ collects all other (non inertial) influences on the particle.
+where $\particleMass{}\in \RealNum^+$ is the particle's mass, $\particlePos{}(t)\in\RealNum^3$ its Cartesian position, $\particlePosdd{} \equiv \sfrac{\d^2 \particlePos{}}{\d t^2}$ is Newton's notation for differentiation and the applied force $\particleForceImpressed{}(t)\in\RealNum^3$ collects all other (non-inertial) influences on the particle.
 In this work we will investigate three sources of applied forces: gravity, linear springs and viscous friction.
 
 \paragraph{Gravity.}
@@ -45,7 +45,7 @@ A single free particle that is subject to all the aforementioned forces and a ge
 From a control engineering perspective the structure of this system is already suitable as desired closed-loop dynamics:
 If we want the particle to track a sufficiently smooth reference trajectory $t\mapsto\particlePosR{}(t)$ a reasonable desired closed-loop dynamics is
 \begin{align}\label{eq:ParticleDesiredClosedLoop}
- \particlePosE{} = \particlePos{} - \particlePos{0},
+ \particlePosE{} = \particlePos{} - \particlePosR{},
 \qquad
  \particleMass{} \particlePosEdd{} + \particleDampingC{} \particlePosEd{} + \particleStiffnessC{} \particlePosE{} &= \tuple{0}.
 % \particleMass{} (\particlePosdd{} - \particlePosRdd{}) + \particleDampingC{} (\particlePosd{} - \particlePosRd{}) + \particleStiffnessC{} (\particlePos{} - \particlePosR{}) &= \tuple{0}.

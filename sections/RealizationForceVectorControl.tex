@@ -66,7 +66,7 @@ So the estimate corresponds to the mean velocity between the current and the las
 \end{align} 
 
 \paragraph*{Observer.}
-The velocity estimate $\PropVelMeas$ from the BLDC driver is quite noisy, so it should not be used directly in a feedback.
+The velocity estimate $\PropVelMeas$ from the BLDC driver is quite noisy, so it should not be used directly in a feedback loop.
 The scaled model \eqref{eq:PropDynamics} also contains a friction parameter $\PropParam[3] = \tfrac{\BLDCFriction}{\PropInertia}$, which we estimate online for each propeller drive individually.
 To address these two aspects, an observer for each propeller drive is implemented on the main controller.
 It is essentially a copy of the discrete model \eqref{eq:PropDynamics} supplemented with a linear error feedback
@@ -261,7 +261,7 @@ With this representation of the filter dynamics it is very simple to add a satur
 The combination of \eqref{eq:QuadcopterActuatorFilter} and \eqref{eq:QuadcopterActuatorFilterDiscretization} constitutes a time discrete nonlinear system with the input $\genForceQuadD[k]$ and the output $\PropVelDF[][k]$, $\PropVelDF[][k+1]$, the \textit{quadcopter actuator dynamics}.  
 
 \paragraph{Tuning.}
-The filter gains $K_1$ and $K_2$ are chosen as diagonal matrices and for symmetry considerations the gains corresponding to $\taux$ and $\tauy$ are identical, i.e.\
+The filter gains $K_0$ and $K_1$ are chosen as diagonal matrices and for symmetry considerations the gains corresponding to $\taux$ and $\tauy$ are identical, i.e.\
 \begin{align}
  K_0 = \diag(\kPMag, \kPTilt, \kPTilt, \kPHead),
 \qquad
@@ -313,7 +313,7 @@ We choose $\kDHead = \sfrac{1}{p_4} = \tfrac{\kappaT}{\PropInertia}\sqrt{\sfrac{
 The remaining parameter $\kPHead$ is then used to adjust the cut-off frequency of the filter.
 
 \autoref{fig:BodeQuadActorDyn} shows the Bode magnitude plot of the normalized transfer matrix $\GenForceTransferFunctionNorm$ coefficients from \eqref{eq:QuadActuatorDynTransferComponents} with the used filter parameters.
-The left side corresponds to the most common hover case $\PropVelStat[1] = \PropVelStat[2] = \PropVelStat[3] = \PropVelStat[4] = \sqrt{\sfrac{m \gravityAccConst}{4\kappaF}}$ whereas the right side captures the ``worst case`` expansion points where $(\PropVelStat[1], \ldots,\PropVelStat[4]) \in \{ \PropVelMin, \PropVelMax\}^4$.
+The left side corresponds to the most common hover case $\PropVelStat[1] = \PropVelStat[2] = \PropVelStat[3] = \PropVelStat[4] = \sqrt{\sfrac{m \gravityAccConst}{4\kappaF}}$ whereas the right side captures the ``worst case'' expansion points where $(\PropVelStat[1], \ldots,\PropVelStat[4]) \in \{ \PropVelMin, \PropVelMax\}^4$.
 Obviously the pole-zero cancellation only holds for the hover case but even for the worst case points $G_{44}$ only differs slightly from its design.
 Furthermore one can see that the influence of the off-diagonal entries is restricted to high frequencies.
 
@@ -332,7 +332,7 @@ To test this argument, we can replace \eqref{eq:QuadActuatorFilterDesign} by
 \begin{align}\label{eq:QuadActuatorFilterDesignTraditional}
  \tfrac{\d^2}{\d t^2} \big(\genForceQuadStat(\PropVelDF)\big) + K_1 \tfrac{\d}{\d t} \big(\genForceQuadStat(\PropVelDF)\big) + K_0 \big( \genForceQuadStat(\PropVelDF) - \genForceQuadD \big) = 0
 \end{align}
-which essentially neglects the dynamics part $\genForceQuadDyn$ in the generalized force $\genForceQuad = \genForceQuadStat + \genForceQuadDyn$.
+which essentially neglects the dynamic part $\genForceQuadDyn$ in the generalized force $\genForceQuad = \genForceQuadStat + \genForceQuadDyn$.
 As before we now consider the transfer matrix $\GenForceTransferFunction$ for the linearized filter at a general expansion point.
 The components differing from \eqref{eq:QuadActuatorDynTransferComponents} are
 \begin{align}\label{eq:QuadActuatorDynTransferTraditionalComponents}

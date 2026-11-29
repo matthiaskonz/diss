@@ -89,7 +89,7 @@ The sine and cosine of the angle error $\alpha-\alpha_{\idxRef}$ are introduced 
  \saE = \sa \caR - \ca \saR = \sin(\alpha-\alpha_{\idxRef}).
 \end{align}
 From the Hessian $\differential^2 \potentialEnergyC |_{\idxRef}$ at the critical point $\sysCoord=\sysCoordR$ one can see that (local) positive definiteness requires $\kapcz > \kc (\hcx^2+\hcy^2)$.
-We will encounter the analog requirement for the controlled moment of inertia $\Jcz$ and damping $\sigcz$.
+We will encounter the analogous requirement for the controlled moment of inertia $\Jcz$ and damping $\sigcz$.
 
 A transport map for \eqref{eq:CtrlPotentialPlanarRigidBody} is given by\footnotemark
 \begin{align}\label{eq:sysVelEPlanarRigidBody}
@@ -120,7 +120,7 @@ The damping and inertia forces in the particle-based approach are:
 \begin{subequations}
 \begin{align}
  \genForceDissC &=
- \underbrace{\begin{bmatrix} \dc & 0 &-\dc\,\lcy \\ 0 & \dc & \dc\,\lcx \\ -\dc\,\lcy & \dc\,\lcx & \sigcz \end{bmatrix}}_{\sysDissMat}
+ \underbrace{\begin{bmatrix} \dc & 0 &-\dc\,\lcy \\ 0 & \dc & \dc\,\lcx \\ -\dc\,\lcy & \dc\,\lcx & \sigcz \end{bmatrix}}_{\sysDissMatC}
  \underbrace{\begin{bmatrix} \vx \\ \vy \\ \wz \end{bmatrix}}_{\sysVel}
 \nonumber\\
  &\qquad-
@@ -128,13 +128,13 @@ The damping and inertia forces in the particle-based approach are:
  \underbrace{\begin{bmatrix} \vxR \\ \vyR \\ \wzR \end{bmatrix}}_{\sysVelR},
 \\
  \genForceInertiaC &=
- \underbrace{\begin{bmatrix} \mc & 0 &-\mc\,\scy \\ 0 & \mc & \mc\,\scx \\ -\mc\,\scy & \mc\,\scx & \sigcz \end{bmatrix}}_{\sysDissMat}
+ \underbrace{\begin{bmatrix} \mc & 0 &-\mc\,\scy \\ 0 & \mc & \mc\,\scx \\ -\mc\,\scy & \mc\,\scx & \Jcz \end{bmatrix}}_{\sysInertiaMatC}
  \underbrace{\begin{bmatrix} \vxd \\ \vyd \\ \wzd \end{bmatrix}}_{\sysVeld}
  +
  \begin{bmatrix} -\mc(\vy + \scx\wz) \wz \\ \mc(\vx-\scy\wz)\wz \\ \mc(\scx\vx+\scy\vy)\wz \end{bmatrix}
 \nonumber\\
  &\qquad-
- \begin{bmatrix} \mc\caE & \mc\saE & \mc(\scx\saE-\scy\caE) \\ -\mc\saE & \mc\caE & \mc(\scx\caE+\scy\saE) \\ -\mc(\scx\saE+\scy\caE) & \mc(\scx\caE-\scy\saE) & \sigcz\caE \end{bmatrix}
+ \begin{bmatrix} \mc\caE & \mc\saE & \mc(\scx\saE-\scy\caE) \\ -\mc\saE & \mc\caE & \mc(\scx\caE+\scy\saE) \\ -\mc(\scx\saE+\scy\caE) & \mc(\scx\caE-\scy\saE) & \Jcz\caE \end{bmatrix}
  \underbrace{\begin{bmatrix} \vxRd \\ \vyRd \\ \wzRd \end{bmatrix}}_{\sysVelRd}
 \nonumber\\
  &\qquad- 

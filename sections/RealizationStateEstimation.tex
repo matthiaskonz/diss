@@ -185,7 +185,8 @@ Finally, the multicopter microcontroller receives the measurements through its r
 The radio module also handles other transmissions like receiving commands and sending measurements to the ground station.
 
 Because this chain involves non-real-time elements, the latency at which the configuration measurements are available to the multicopter is \textit{not} constant, but varies by several main sampling steps $\Ts$ in addition to its average value.
-Actual timings of these measurements are presented in \autoref{fig:ViconDelayIllustrate} for actual measurements.
+%Actual timings of these measurements are presented in \autoref{fig:ViconDelayIllustrate} for actual measurements.
+\autoref{fig:ViconDelayIllustrate} shows measured timings of these.
 The estimation of the resulting \textit{variable time delay} $\TVICD[k']$ is the subject of this subsection.
 
 \begin{figure}[htb]
@@ -271,7 +272,7 @@ In contrast to the exact normalization, the approximation avoids the expensive c
 
 \subsection{Position, velocity and accelerometer bias}
 For the translational dynamics we have a similar situation as for the attitude kinematics:
-We have a accurate but low-rate and delayed position measurement $\rVIC$ and a biased and noisy measurement of the acceleration $\aIMU$.
+We have an accurate but low-rate and delayed position measurement $\rVIC$ and a biased and noisy measurement of the acceleration $\aIMU$.
 From this we want to estimate the current position $\r$ and velocity $\rd$ required for the controller implementation.
 
 The differential relation between position and accelerometer measurement is given in \eqref{eq:RealizationImuModel}. 
@@ -322,7 +323,7 @@ After this initial procedure, \eqref{eq:PosPredictor} is computed once every sam
 The position estimates $\rObs[k]$ for the last 64 sampling steps are stored in a ring buffer.
 
 When a new configuration measurement $(\rVIC[k'], \RVIC[k'])$ and its timestamp $\tVIC[k']$ are available, the corresponding estimate $\rObs(\tVIC[k'])$ is interpolated.
-This is used to correct the estimate \textit{at the measurement time} $\tVIC[k']$ with yet to define gains $\mat{L}_r, \mat{L}_v, \mat{L}_a \in \RealNum^{3\times3}$:
+This is used to correct the estimate at the \textit{measurement time} $\tVIC[k']$ with yet-to-be-defined gains $\mat{L}_r, \mat{L}_v, \mat{L}_a \in \RealNum^{3\times3}$:
 \begin{align}\label{eq:PosCorrector}
  \underbrace{\begin{bmatrix} \rObs(\tVIC[k']) \\ \rdObs(\tVIC[k']) \\ \aIMUBObs(\tVIC[k']) \end{bmatrix}}_{\hat{z}(\tVIC[k'])}
  \leftarrow 
@@ -331,7 +332,7 @@ This is used to correct the estimate \textit{at the measurement time} $\tVIC[k']
  \underbrace{\begin{bmatrix} \mat{L}_r[k'] \\ \mat{L}_v[k'] \\ \mat{L}_a[k'] (\RVIC[k'])^\top \end{bmatrix}}_{\mat{L}[k']}
  (\rVIC[k'] - \rObs(\tVIC[k'])).
 \end{align}
-Finally, the state estimate \textit{for current time} is again integrated from \eqref{eq:PosPredictor}.
+Finally, the state estimate for the \textit{current time} is again integrated from \eqref{eq:PosPredictor}.
 
 
 \paragraph{Error dynamics and tuning.}
@@ -398,13 +399,13 @@ In practice the eigenvalues $\eig(\bar{A}'_e) = \{ 0, 0.5, 0.9 \}$ and the resul
 These rather fast eigenvalues also reflect a high confidence in the position measurement.
 
 
-\subsection{Force bias}
+\subsection{Force bias}\label{sec:RealizationStateEstimationForceBias}
 Combining the translational multicopter model \eqref{eq:RealizationStateDyn} and the accelerometer model \eqref{eq:RealizationImuModel}, we may write
 \begin{align}
  \FB &= m (\aIMU - \aIMUN - \aIMUB) + d \RT \rd - \bodyForce{}{}.
 \end{align}
 From the previous sections we have estimates for all the quantities on the right-hand side except the measurement noise $\aIMUN$.
-This motivates a simple low-pass to obtain the estimate $\FBObs$ for the force bias
+This motivates a simple low-pass filter to obtain the estimate $\FBObs$ for the force bias
 \begin{align}
  \FBObs[\kPlusOne] = l_F \FBObs[k] + (1 - l_F) \big( m (\aIMU[k] - \aIMUBObs[k]) + d (\RObs[k])^\top \rdObs[k] - \FObs[k] \big)
  .

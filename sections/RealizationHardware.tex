@@ -37,7 +37,7 @@ The algorithm used to fuse the high bandwidth IMU measurements with the \textsc{
 
 \paragraph{User interface.}
 A \textsc{Futaba} two-joystick remote control with several additional analog and digital inputs is used as a reliable and near real-time user interface.
-It is used for manually piloting the multicopters as well as realizing security mechanisms like triggering emergency landing or even propeller shutdown.
+It is used for manually piloting the multicopters as well as realizing safety mechanisms like triggering emergency landing or even propeller shutdown.
 
 The ground station computer runs a graphical user interface (GUI) implemented in \textsc{Matlab}.
 It displays and may record real-time data and can issue discrete commands to the multicopter controller.
@@ -81,7 +81,7 @@ Overall, the relevant hardware components of the LSR multicopters are illustrate
 
 
 \paragraph{Firmware.}
-The firmware on the main processor does not utilize an operating system but is programmed directly using C \& C++ code compiled by \texttt{avr32-gcc}.
+The firmware on the main processor does not utilize an operating system but is programmed directly using C and C++ code compiled by \texttt{avr32-gcc}.
 It uses the Atmel software framework as a low-level interface to the microcontroller peripherals.
 At the top level, the template library \textsc{Eigen} offers linear-algebra objects and routines for the rigid-body controller.
 A rough overview of the microcontroller firmware is given in \autoref{fig:MicocontrollerCodeStructure}.

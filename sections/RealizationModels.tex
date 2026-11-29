@@ -354,7 +354,7 @@ This contradicts the model proposed in \cite{Martin:AccelerometerFeedback} which
 \autoref{tab:ParamTriQuad} also shows identified constant bias forces $\FB$ and torques $\tauB$ for this particular experiment.
 These mean values probably result from small misalignments of the propellers and servos rather than constant side wind or anything similar.
 In the practical application the bias forces will be estimated online by means of an observer, so they can vary slowly.
-However, the magnitudes of the displayed identified values are less than $3\%$ of to the maximal available propeller forces $\genForceProp$ in the corresponding directions, so their influence on the overall identification result should be small.
+However, the magnitudes of the displayed identified values are less than $3\%$ of the maximal available propeller forces $\genForceProp$ in the corresponding directions, so their influence on the overall identification result should be small.
 
 
 
@@ -564,9 +564,9 @@ The full model and simplified model can hardly be distinguished, so one may say 
 The measured translational accelerations and the propeller acceleration fit the model quite well.
 For the angular accelerations there are slightly varying offsets between model and measurements.
 These are probably aerodynamic disturbances rather than mechanical modeling errors.
-Nevertheless, this motivates the use of a disturbance observer which will be discussed in a following section.
+Nevertheless, this motivates the use of a disturbance observer which will be discussed in \autoref{sec:RealizationStateEstimationForceBias}.
 
 In contrast to the tricopter simplifications, the simplified quadcopter model did not drop the inertial coupling between the propellers and the yaw dynamics.
 The reason for this is twofold:
 First, the tricopter may generate yaw torque by tilting the propellers, whereas the quadcopter relies on the propeller drag and the inertial coupling, which are nominally much smaller.
-Secondly, the experiments with the quadcopter perform much more dynamic maneuvers which result in higher propeller accelerations as can be seen, for example, in comparing \autoref{fig:ValidationQuadcopter} to \autoref{fig:ValidationTricopter}.
+Secondly, the experiments with the quadcopter perform much more dynamic maneuvers which result in higher propeller accelerations as can be seen, for example, by comparing \autoref{fig:ValidationQuadcopter} to \autoref{fig:ValidationTricopter}.

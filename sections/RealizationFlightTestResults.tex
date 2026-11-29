@@ -84,7 +84,7 @@ To quantify the errors for an experiment containing $N$ sampling steps we use th
 \begin{align}
  \RMS(e_{\r}) = \sqrt{ \tfrac{1}{N} \textstyle{\sum_{k=1}^{N} \big( e_{\r}[k] \big)^2} }.
 \end{align}
-As an indicator for the dynamic of the reference trajectory for one experiment we consider the maximal velocity
+As an indicator for how dynamic the reference trajectory is for each experiment we consider the maximal velocity
 \begin{align}
  \max(\norm{\vR}) = \max\big( \norm{\vR[1]}, \ldots, \norm{\vR[N]} \big)
 \end{align}
@@ -110,7 +110,7 @@ This is due to the fact that the quadcopter has much better thrust-to-mass and t
   \\[1ex]
   $\RMS(e_{\r})$      &in $\unit{m}$                       & $0.013$ & $0.017$ & $0.027$ & $0.026$ \\[.5ex]
   $\RMS(e_{\R})$      &in $\unit{deg}$                     & $1.1$   & $1.3$   & $2.5$   & $2.1$   \\[.5ex]
-  $\RMS(e_{\head})$   &in $\unit{deg}$                     & $0.95$  & $0.3$   & $1.2$   & $0.8$   \\
+  $\RMS(e_{\head})$   &in $\unit{deg}$                     & $0.95$  & $0.3$   & $1.1$   & $0.8$   \\
   \bottomrule
  \end{tabular}
  \caption{Statistical values for the multicopter experiments}
@@ -142,8 +142,8 @@ A video of this and the following experiments is available online\footnote{\url{
 The reference trajectories are very similar to the previous transitions for the tricopter, but with reduced transition times.
 The maximal velocity and acceleration, see \autoref{tab:MulticopterExperimentStatistics}, are achieved at about $12\,\unit{s}$ for a $2\,\unit{m}$ horizontal transition in $1.5\,\unit{s}$.
 Since the tilt here is almost $45^\circ$, it is evident that the acceleration must be almost $\norm{\gravityAcc}$.
-The last transition is a $360^\circ$ heading rotation in $4\,\unit{s}$, which is much slower as the corresponding maneuver for the tricopter due to the limited control torque of the quadcopter.
-On the other hand the heading error $e_{\head}$ during this maneuver is much better as with the tricopter.
+The last transition is a $360^\circ$ heading rotation in $4\,\unit{s}$, which is much slower than the corresponding maneuver for the tricopter due to the limited control torque of the quadcopter.
+On the other hand the heading error $e_{\head}$ during this maneuver is much better than with the tricopter.
 This might be a positive result of the sophisticated thrust controller from \autoref{sec:RealizationForceVectorControl}.
 
 \paragraph{Quadcopter looping.}

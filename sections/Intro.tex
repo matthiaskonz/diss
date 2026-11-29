@@ -169,7 +169,7 @@ Evaluation of Lagrange's equation \eqref{eq:LagrangeEq} yields the equations of 
  \underbrace{\begin{bmatrix} \taux \\ \tauy \\ \tauz \end{bmatrix}}_{\sysInput}.
 \end{multline}
 The entries of $\sysForce$ are not displayed because they would fill several lines and are not relevant here.
-What is crucial, is that the model has singularities at $\pit=\pm\tfrac{\pi}{2}$: $\det\sysInertiaMat = \Jx\Jy\Jz\cpit^2$ and $\det\kinBasisMat = \cpit$.
+What is crucial is that the model has singularities at $\pit=\pm\tfrac{\pi}{2}$: $\det\sysInertiaMat = \Jx\Jy\Jz\cpit^2$ and $\det\kinBasisMat = \cpit$.
 The computed-torque method \eqref{eq:IntroComputedTorque} may mathematically be applied.
 However, it should be highly questionable whether a control law based on a model that is singular at certain points is suitable for real-world application.
 For example, the error therein, $\tuple{e} = \genCoord - \genCoordR$, consists of the differences between the individual Euler angles, which have no geometric meaning.

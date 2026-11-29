@@ -1,5 +1,5 @@
 \subsection{SCARA robot}\label{sec:CtrlScara}
-As a simple example of a multi-body system, we consider a SCARA robot as displayed in \autoref{fig:Scara}.
+As a simple example of a multibody system, we consider a SCARA robot as displayed in \autoref{fig:Scara}.
 For the sake of demonstration, we neglect the vertical axis and the tool orientation.
 The remaining two axes are sufficient to position a tool (red point in \autoref{fig:Scara}) in the workspace (green shaded area).
 
@@ -116,7 +116,7 @@ The resulting potential is
 \end{align}
 It obeys the transport map $\sysTransportMap = \idMat[2]$.
 
-The resulting controlled kinetics for the body- and energy-based approach are
+The resulting controlled kinetics for the body- and energy-based approaches are
 \begin{align}\label{eq:ScaraClosedLoop11}
  \bodyMOICoeffC{i-1}{i}{\idxZ} \jointAngleEdd[i]
  + \bodyMODCoeffC{i-1}{i}{\idxZ} \jointAngleEd[i]
@@ -227,7 +227,7 @@ This means that one cannot compute the control law if $\sin\jointAngle[2] = 0$.
 Recalling the mechanical model of the SCARA in \autoref{fig:Scara}, this singularity is evident from a geometric point of view:
 If $\sin\jointAngle[2] = 0$, the tool can only move tangentially to the boundary of the workspace but not radially.
 However, it should be stressed that this singularity is not a consequence of unsuitable configuration coordinates $\sysCoord = [\jointAngle[1], \jointAngle[2]]^\top$.
-It is rather an intrinsic singularity resulting from forcing dynamics suitable for $\RealNum^2$ on a system that has the configuration space $\Sphere^2$.
+It is rather an intrinsic singularity resulting from forcing dynamics suitable for $\RealNum^2$ on a system that has the configuration space $(\Sphere^1)^2$.
  
 
 % tool position \cite{Alshamasin:Scara}
@@ -258,7 +258,7 @@ It is rather an intrinsic singularity resulting from forcing dynamics suitable f
 \paragraph{Simulation result.}
 \autoref{fig:ScaraSimRes} and \autoref{fig:ScaraSimSnapshots} show simulation results for the SCARA robot with the two proposed parameterizations.
 The robot starts in an arbitrary initial configuration.
-The reference configuration is constant till $t=1\,\unit{s}$, then follows a straight line for the tool position till $t=4\,\unit{s}$ and remains constant thereafter.
+The reference configuration is constant until $t=1\,\unit{s}$, then follows a straight line for the tool position until $t=4\,\unit{s}$ and remains constant thereafter.
 
 For both parameterizations the controlled total energy $\totalEnergyC$ converges.
 The crucial difference between the two parameterizations is that, although the tool position $\toolPos$ tracks its reference in both cases, the joint angles $\jointAngle[1], \jointAngle[2]$ do not track their references for the second parameterization.

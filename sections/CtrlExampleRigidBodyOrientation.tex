@@ -9,7 +9,7 @@
 \paragraph{Model.}
 Consider a rigid body fixed at one point $\bodyPos{}{} = \const$ as illustrated in \autoref{fig:RigidBodyOrientation}.
 Its orientation may be parameterized by the coefficients of the rotation matrix $\R = [\Rx,\Ry,\Rz] \in \SpecialOrthogonalGroup(3)$.
-Using the angular velocity $\w = \veeMatOp(\R^\top\Rd)$ as velocity coordinates, and denoting the inertia matrix by $\J$ and the control torques about the body-fixed axes by $\tuple{\tau}$, the equations of motion may be written as
+Using the angular velocity $\w = \veeOp(\R^\top\Rd)$ as velocity coordinates, and denoting the inertia matrix by $\J$ and the control torques about the body-fixed axes by $\tuple{\tau}$, the equations of motion may be written as
 \begin{align}
  \Rd = \R \wedOp(\w)
 \qquad

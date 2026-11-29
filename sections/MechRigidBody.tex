@@ -497,7 +497,7 @@ Different volumes of the particles may motivate different drag coefficients $\pa
 \end{figure}
 
 \paragraph{General fluid motion.}
-Let the fluid at the position of the $\PidxI$-th particle position have the velocity $\tuple{v}_{\mathsf{D}\PidxI}(t)\in\RealNum^3$ and let its drag coefficient be $\particleDamping{\PidxI}\in\RealNumSP$.
+Let the fluid at the position of the $\PidxI$-th particle have the velocity $\tuple{v}_{\mathsf{D}\PidxI}(t)\in\RealNum^3$ and let its drag coefficient be $\particleDamping{\PidxI}\in\RealNumSP$.
 Overall, the dissipation function is
 \begin{align}
  \dissFkt &= \tfrac{1}{2} \sumParticles \!\particleDamping{\PidxI} \norm{\overbrace{\R(\v - \wedOp(\particleBodyPos{\PidxI})\w)}^{\particlePosd{\PidxI}} - \, \tuple{v}_{\mathsf{D}\PidxI})}^2
@@ -551,7 +551,7 @@ Instead of collecting the configuration coordinates in a tuple $\sysCoord = [\r^
 \end{align}
 which is commonly referred to as the \textit{homogeneous representation}, e.g.\ \cite[sec.\ 2.3.1]{Murray:Robotic}.
 The set $\SpecialEuclideanGroup(3)$ combined with matrix multiplication forms a Lie group which is called the \textit{special Euclidean group}.
-Euclidean denotes to the fact that its transformations preserve the Euclidean distance, while special denotes that it does not permit reflections (analogous to the special orthogonal group $\SpecialOrthogonalGroup(3)$).
+Euclidean refers to the fact that its transformations preserve the Euclidean distance, while special denotes that it does not permit reflections (analogous to the special orthogonal group $\SpecialOrthogonalGroup(3)$).
 
 \paragraph*{Operators.}
 This section already used the $\wedOp$ on $\RealNum^3$ quite extensively.
@@ -623,7 +623,7 @@ The notation is due to the established notation for the \textit{adjoint represen
 Using this background we have the obvious relations:
 \begin{subequations}\label{eq:IdentitiesAdjointRepresentation}
 \begin{align}
- \Ad{\G_1 \G_2} &= \Ad{\G_1} \Ad{\G_1},&
+ \Ad{\G_1 \G_2} &= \Ad{\G_1} \Ad{\G_2},&
  \Ad{\G}^{-1} &= \Ad{\G^{-1}},&
  \Ad{\idMat[4]} &= \idMat[6],
 \\

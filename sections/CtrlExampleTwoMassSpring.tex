@@ -9,14 +9,14 @@ two bodies in prismatic joints connected by a linear spring, where only one is d
 \end{figure}
 
 \paragraph{Model.}
-We choose the absolute positions of the bodies as configuration coordinates $\sysCoord = [z_1, z_2]^\top$ and their derivative as velocity coordinates $\sysVel = \sysCoordd$.
+We choose the absolute positions of the bodies as configuration coordinates $\sysCoord = [z_1, z_2]^\top$ and their derivatives as velocity coordinates $\sysVel = \sysCoordd$.
 With this, the body configurations are
 \begin{align}
  \bodyHomoCoord{0}{1} = \begin{bmatrix} 1 & 0 & 0 & z_1 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1\end{bmatrix},
 \qquad
  \bodyHomoCoord{0}{2} = \begin{bmatrix} 1 & 0 & 0 & z_2 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1\end{bmatrix}.
 \end{align}
-With the total mass $\bodyMass{0}{1}$, $\bodyMass{0}{2}$ of the individual bodies and the spring stiffness $\bodyStiffness{1}{2}$ the resulting equations of motion may be written as
+With the total masses $\bodyMass{0}{1}$, $\bodyMass{0}{2}$ of the individual bodies and the spring stiffness $\bodyStiffness{1}{2}$ the resulting equations of motion may be written as
 \begin{align}\label{eq:TwoMassSpringModel}
  \underbrace{\begin{bmatrix} \bodyMass{0}{1} & 0 \\ 0 & \bodyMass{0}{2} \end{bmatrix}}_{\sysInertiaMat}
  \begin{bmatrix} \ddot{z}_1 \\ \ddot{z}_2 \end{bmatrix}
@@ -38,7 +38,7 @@ With the total mass $\bodyMass{0}{1}$, $\bodyMass{0}{2}$ of the individual bodie
 
 \paragraph{Desired closed loop.}
 We assume general body inertia $\bodyInertiaMat{0}{1},\ldots$, damping and stiffness.
-The three proposed control approaches lead to identical desired closed loop dynamics:
+The three proposed control approaches lead to identical desired closed-loop dynamics:
 \begin{align}\label{eq:TwoMassSpringClosedLoop}
  \sysInertiaMatC \sysCoordEdd + \sysDissMatC \sysCoordEd + \sysStiffMatC \sysCoordE = \tuple{0},
 \qquad
@@ -113,7 +113,7 @@ The resulting control law is
 
 \paragraph{Pole placement.}
 Tuning the design parameters under the given matching conditions might not be intuitive for this example.
-To resolve this we can fall back to the classical approach of placing the eigenvalues of the closed loop system \eqref{eq:TwoMassSpringClosedLoop}.
+To resolve this we can fall back on the classical approach of placing the eigenvalues of the closed-loop system \eqref{eq:TwoMassSpringClosedLoop}.
 Taking into account the matching condition \eqref{eq:TwoMassSpringMatchingConditionSolution}, the characteristic polynomial of \eqref{eq:TwoMassSpringClosedLoop} is
 \begin{align}
  \tfrac{\det (\sysInertiaMatC \EigenVal^2 + \sysDissMatC \EigenVal + \sysStiffMatC)}{\det \sysInertiaMatC}

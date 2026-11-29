@@ -4,13 +4,13 @@
  \centering
 % \def\svgwidth{.5\textwidth}
  \input{graphics/MechModelBicopter.pdf_tex}
- \caption{Model of a bicopter (background image: \url{www.poppaper.net/80155164809})}
+ \caption{Model of a bicopter (background image: \texttt{www.poppaper.net/80155164809})}
  \label{fig:BicopterModel}
 \end{figure}
 
 \paragraph{Equations of motion.}
 The bicopter considered here is a single rigid body with two tiltable propellers as illustrated in \autoref{fig:BicopterModel}.
-With the same coordinates as in the previous examples, the equations of motion are identical except for the generalized force from the propellers.
+With the same coordinates as in the previous examples, the equations of motion are identical except for the generalized force from the propellers:
 \begin{align}
  \genForceInput
  =
@@ -22,10 +22,10 @@ With the same coordinates as in the previous examples, the equations of motion a
   \PropPosZ & 0 & \PropPosZ & 0 \\
   -\PropPosY & 0 & \PropPosY & 0 \\
  \end{bmatrix}}_{\sysInputMat}
- \underbrace{\begin{bmatrix} \PropForce[1] \sin\PropTilt[1] \\ \PropForce[1] \cos\PropTilt[1] \\ \PropForce[2] \sin\PropTilt[2] \\ \PropForce[2] \cos\PropTilt[2] \end{bmatrix}}_{\sysInput}
- .
+ \underbrace{\begin{bmatrix} \PropForce[1] \sin\PropTilt[1] \\ \PropForce[1] \cos\PropTilt[1] \\ \PropForce[2] \sin\PropTilt[2] \\ \PropForce[2] \cos\PropTilt[2] \end{bmatrix}}_{\sysInput},
+\qquad 
+ \PropPosY' = \PropPosY \cos\PropInc - \PropPosZ \sin\PropInc.
 \end{align}
-With $\PropPosY' = \PropPosY \cos\PropInc - \PropPosZ \sin\PropInc$.
 The transformation of the actual control inputs $\PropForce[1]$, $\PropForce[2]$ and $\PropTilt[1]$, $\PropTilt[2]$ to an auxiliary input $\sysInput$ is used to achieve the linear form $\genForceInput = \sysInputMat\sysInput$.
 Within the input constraints $2\,\unit{N} \leq \PropForce[i] \leq 14\,\unit{N}$, $-30^\circ \leq \PropTilt[i] \leq 30^\circ$, $i=1,2$ this transformation is bijective.
 To account for the original constraints in the transformed input $\sysInput\in \RealNum^4$, a convex approximation illustrated in \autoref{fig:BicopterInputConstraintApprox} is used.
@@ -66,8 +66,8 @@ where
 For the general case\footnote{Even in the case $\epsx=\epsy\neq0$ we would need $\Jx=\Jy=\Jz$ for $\r+\R \tuple{\eps}$ to be a flat output. The case $\epsx=0$ implies $\Jy=0$, which does not make physical sense.} 
 $\epsx\neq\epsy$, this system is probably not flat; parameterization of a feasible reference trajectory is not trivial.
 
-\paragraph{Closed loop template.}
-As for the quadcopter, the closed-loop templates are those of a free rigid body, i.e.\ \autoref{sec:CtrlApproachParticlesSingleBody}, \autoref{sec:CtrlApproachBodySingleBody} and \autoref{sec:CtrlApproachEnergySingleBody}.
+\paragraph{Closed-loop template.}
+As for the quadcopter, the closed-loop templates are those of a free rigid body, i.e.\ \autoref{sec:CtrlApproachParticlesSingleBody}, \ref{sec:CtrlApproachBodySingleBody} and \ref{sec:CtrlApproachEnergySingleBody}.
 However, in contrast to the quadcopter, there are no assumptions on symmetries in the constitutive parameters.
 
 \paragraph{Matching.}
@@ -101,22 +101,22 @@ The remaining matching force in the stabilization case $\sysVelR = \tuple{0}$ is
  \end{bmatrix}
 \end{align}
 
+\begin{figure}[htb]
+ \centering
+ \includegraphics[]{Bicopter/BicopterCircleSimSnapshots.pdf}
+ \caption{Snapshots for the simulation of the bicopter}
+ \label{fig:BicopterCircleSimSnapshots}
+\end{figure}
+
 \paragraph{Simulation result.}
 Since the bicopter model is probably not flat, generating a feasible reference trajectory is not trivial.
-For the simulation example here we exploited that if we set $\rRx = 0$ and $\RRxx=1$, the motion is constrained to the yz plane and the remaining model is essentially a PVTOL.
+For the simulation example here we exploited the fact that, if we set $\rRx = 0$ and $\RRxx=1$, the motion is constrained to the yz plane and the remaining model is essentially a PVTOL.
 The reference trajectory chosen for this example is a vertical circle with constant arc speed in the yz plane, similar to the examples presented in \cite{Konz:AT} and \cite{Konz:GaussTrackingControl}.
 As shown in \autoref{sec:CtrlExamplePVTOL}, the position trajectory determines the tilt trajectory through flatness.
 The circle arc speed was chosen such that the bicopter is upside down at the highest point of the circle.
 
 As the initial condition for the simulation, we chose a position error of $0.5\,\unit{m}$ in all directions and a heading error of $90^\circ$.
 This guarantees that all parts of the controller are excited.
-
-\begin{figure}[t]
- \centering
- \includegraphics[]{Bicopter/BicopterCircleSimSnapshots.pdf}
- \caption{Snapshots for the simulation of the bicopter}
- \label{fig:BicopterCircleSimSnapshots}
-\end{figure}
 
 The simulation result for the position trajectory with snapshots of a bicopter mockup for the first $3\,\unit{s}$ is shown in \autoref{fig:BicopterCircleSimSnapshots}.
 The red lines indicate the propeller tilt and the thrust magnitude.

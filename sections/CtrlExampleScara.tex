@@ -6,7 +6,7 @@ The remaining two axes are sufficient to position a tool (red point in \autoref{
 \begin{figure}[ht]
  \centering
  \input{graphics/Scara.pdf_tex}
- \caption{A Scara robot and its mechanical model (image \url{www.epson.com})}
+ \caption{A SCARA robot and its mechanical model (image \texttt{www.epson.com})}
  \label{fig:Scara}
 \end{figure}
 
@@ -116,7 +116,7 @@ The resulting potential is
 \end{align}
 It obeys the transport map $\sysTransportMap = \idMat[2]$.
 
-The resulting controlled kinetics for the body and energy-based approach are
+The resulting controlled kinetics for the body- and energy-based approach are
 \begin{align}\label{eq:ScaraClosedLoop11}
  \bodyMOICoeffC{i-1}{i}{\idxZ} \jointAngleEdd[i]
  + \bodyMODCoeffC{i-1}{i}{\idxZ} \jointAngleEd[i]
@@ -125,7 +125,7 @@ The resulting controlled kinetics for the body and energy-based approach are
 \end{align}
 %This result is similar (apart from the sine in the potential force which was \fixme{motivated in the example}) to the common approach with computed torque, but here there is a physical interpretation of the control parameters.
 %Note also that the consideration of an inertia $\bodyInertiaMat{1}{2}{}$ of arm 2 \wrt arm 1 (instead the inertial frame) is crucial to obtain the system inertia $\sysInertiaMat = \idMat[2]$.
-The controlled kinetics for the particle based approach yield
+The controlled kinetics for the particle-based approach yield
 \begin{multline}\label{eq:ScaraClosedLoop12}
  \bodyMOICoeffC{i-1}{i}{\idxZ} \big( \jointAngledd[i] - \jointAngleRdd[i]\cos\jointAngleE[i] - \jointAngleRd[i]^2 \sin\jointAngleE[i] \big)
  + \bodyMODCoeffC{i-1}{i}{\idxZ} \big( \jointAngled[i] - \jointAngleRd[i]\cos\jointAngleE[i] \big)
@@ -172,7 +172,7 @@ Using the \textit{tool position error} $\sysCoordE(\sysCoord, \sysCoordR) = \too
 % Note that the symbols $\jointAngleE[i]$ are used only for readability, they have nothing to do with the error velocity $\sysVelE = \sysVel - \sysTransportMap\sysVelR $ in this case.
 The determinant of the differential $\det\differential\toolPos(\sysCoord) = \sin\jointAngle[2]$ reflects the well known singularity of the SCARA inverse kinematics, see e.g.\ \cite[example 3.6]{Murray:Robotic}.
 
-The closed loop kinetics for the particle- and energy-based approaches, in terms of the model coordinates $\sysCoord$ and the error velocity $\sysVelE = \sysVel - \sysTransportMap\sysVelR$, are
+The closed-loop kinetics for the particle- and energy-based approaches, in terms of the model coordinates $\sysCoord$ and the error velocity $\sysVelE = \sysVel - \sysTransportMap\sysVelR$, are
 \begin{subequations}
 \begin{multline}
  \underbrace{\bodyMassC{0}{2} \begin{bmatrix}
@@ -219,12 +219,12 @@ In terms of the tool position error $\sysCoordE$ this is equivalent to the much 
 With the body-based approach we obtain a similar closed loop that is not displayed or discussed here.
 
 As mentioned above, the transport map $\sysTransportMap$ contains terms with $\sfrac{1}{\sin\jointAngle[2]}$. 
-Fortunately these terms cancel out in $\sysInertiaMatC\sysTransportMap$ and $\sysDissMatC\sysTransportMap$ in the closed loop equation \eqref{eq:ScaraParamTwo}, so this singularity actually does not hurt in practice.
-This could also be expected since the particle based approach, which does not rely on the transport map, leads to the same closed loop.
+Fortunately these terms cancel out in $\sysInertiaMatC\sysTransportMap$ and $\sysDissMatC\sysTransportMap$ in the closed-loop equation \eqref{eq:ScaraParamTwo}, so this singularity actually does not hurt in practice.
+This could also be expected since the particle-based approach, which does not rely on the transport map, leads to the same closed loop.
 
-A singularity that does hurt, is the inertia matrix with $\det\sysInertiaMatC = (\bodyMassC{0}{2} l_1 l_2 \sin\jointAngle[2])^2$.
+A singularity that does hurt is the inertia matrix with $\det\sysInertiaMatC = (\bodyMassC{0}{2} l_1 l_2 \sin\jointAngle[2])^2$.
 This means that one cannot compute the control law if $\sin\jointAngle[2] = 0$.
-Recalling the mechanical model of the SCARA \autoref{fig:Scara}, this singularity is evident from a geometric point of view:
+Recalling the mechanical model of the SCARA in \autoref{fig:Scara}, this singularity is evident from a geometric point of view:
 If $\sin\jointAngle[2] = 0$, the tool can only move tangentially to the boundary of the workspace but not radially.
 However, it should be stressed that this singularity is not a consequence of unsuitable configuration coordinates $\sysCoord = [\jointAngle[1], \jointAngle[2]]^\top$.
 It is rather an intrinsic singularity resulting from forcing dynamics suitable for $\RealNum^2$ on a system that has the configuration space $\Sphere^2$.
@@ -257,7 +257,7 @@ It is rather an intrinsic singularity resulting from forcing dynamics suitable f
 
 \paragraph{Simulation result.}
 \autoref{fig:ScaraSimRes} and \autoref{fig:ScaraSimSnapshots} show simulation results for the SCARA robot with the two proposed parameterizations.
-The robot starts in a rather random initial configuration.
+The robot starts in an arbitrary initial configuration.
 The reference configuration is constant till $t=1\,\unit{s}$, then follows a straight line for the tool position till $t=4\,\unit{s}$ and remains constant thereafter.
 
 For both parameterizations the controlled total energy $\totalEnergyC$ converges.

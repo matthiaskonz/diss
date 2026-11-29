@@ -2,7 +2,7 @@
 \begin{figure}[ht]
  \centering
  \input{graphics/RigidBodyOrientation.pdf_tex}
- \caption{rigid body fixed at one point}
+ \caption{Rigid body fixed at one point}
  \label{fig:RigidBodyOrientation}
 \end{figure}
 
@@ -17,7 +17,7 @@ Using the angular velocity $\w = \veeMatOp(\R^\top\Rd)$ as velocity coordinates,
 \end{align}
 
 \paragraph{Potential energy.}
-Only the parameters $\Jc$, $\sigc$, and $\bodyMOSC{}{}$ contribute to the closed loop kinetics.
+Only the parameters $\Jc$, $\sigc$, and $\bodyMOSC{}{}$ contribute to the closed-loop kinetics.
 Using the attitude error $\RE = \RR^\top \R$, the error potential, its differential, and its Hessian are
 \begin{subequations}
 \begin{align}
@@ -64,7 +64,7 @@ For the energy-based approach, \eqref{eq:CtrlApprochEnergyKineticsFirst} leads t
  \genForceDissC &= \sigc \wE.
 \end{align} 
 \end{subequations}
-The corresponding control law coincides with one proposed in \cite{Bullo:TrackingAutomatica}.
+The corresponding control law coincides with the one proposed in \cite{Bullo:TrackingAutomatica}.
 The total energy coincides with that of the body-based approach.
 The two approaches differ only in the gyroscopic terms.
 % \begin{align}

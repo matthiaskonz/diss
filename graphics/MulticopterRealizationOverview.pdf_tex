@@ -67,7 +67,7 @@
     \put(0,0){\includegraphics[width=\unitlength,page=6]{MulticopterRealizationOverview.pdf}}%
     \put(0.5717563,0.25184644){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}BLDC\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=7]{MulticopterRealizationOverview.pdf}}%
-    \put(0.20066847,0.49827413){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}Matlab\end{tabular}}}}%
+    \put(0.20066847,0.49827413){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}\textsc{Matlab}\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=8]{MulticopterRealizationOverview.pdf}}%
     \put(0.07937386,0.20256914){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}RC transm.\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=9]{MulticopterRealizationOverview.pdf}}%
@@ -81,16 +81,16 @@
     \put(0,0){\includegraphics[width=\unitlength,page=13]{MulticopterRealizationOverview.pdf}}%
     \put(0.93725961,0.25184644){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}markers\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=14]{MulticopterRealizationOverview.pdf}}%
-    \put(0.34400314,0.46648364){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}Vicon\end{tabular}}}}%
+    \put(0.34400314,0.46648364){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}\textsc{Vicon}\end{tabular}}}}%
     \put(0.20066847,0.53410776){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}\macGroundstation\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=15]{MulticopterRealizationOverview.pdf}}%
     \put(0.55025613,0.10851177){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}battery\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=16]{MulticopterRealizationOverview.pdf}}%
-    \put(0.05733384,0.4767739){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}xBee\end{tabular}}}}%
+    \put(0.05733384,0.4767739){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}XBee\end{tabular}}}}%
     \put(0.82259194,0.37368087){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}propeller\end{tabular}}}}%
     \put(0.06421203,0.34090278){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}WiFi AP\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=17]{MulticopterRealizationOverview.pdf}}%
-    \put(0.29225372,0.28768019){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}xBee\end{tabular}}}}%
+    \put(0.29225372,0.28768019){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}XBee\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=18]{MulticopterRealizationOverview.pdf}}%
     \put(0.94865196,0.50984884){\color[rgb]{0,0,0}\makebox(0,0)[t]{\lineheight{0}\smash{\begin{tabular}[t]{c}Bonita\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=19]{MulticopterRealizationOverview.pdf}}%

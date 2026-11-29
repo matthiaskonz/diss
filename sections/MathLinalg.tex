@@ -26,7 +26,7 @@ The following sets of real matrices are frequently used in this work:
  &\text{(special Euclidean)}&
  \SpecialEuclideanGroup(n) &= \left\{ \begin{bmatrix} \R & \r \\ \mat{0} & 1 \end{bmatrix} \, \bigg| \, \r \in \RealNum^n, \R \in \SpecialOrthogonalGroup(n) \right\},
 \\[2ex]
- &\text{(skew symmetric)}&
+ &\text{(skew-symmetric)}&
  \SpecialOrthogonalAlgebra(n) &= \{ \mat{\Omega} \in \RealNum^{n\times n} \, | \, \mat{\Omega}^\top = -\mat{\Omega} \},
 \\
  &\text{}&
@@ -64,7 +64,7 @@ For matrices $\mat{A}, \mat{B} \in \RealNum^{n\times m}$ and a symmetric, positi
 %  = \sum_{i=1}^n \tuple{a}_i^\top \mat{K} \tuple{b}_i.
 % \end{align}
 % With this the preceding properties should be clear.
-Setting $\mat{K} = \idMat[n]$ in the definition \eqref{eq:DefMatrixInnerProduct} is called the \textit{Frobenius inner product} in \cite[sec.\ 5.2]{Horn:MatrixAnalysis} or \textit{Hilbert-Schmidt inner product} in \cite[sec.\ A.6]{Hall:LieGroups}.
+With $\mat{K} = \idMat[n]$, \eqref{eq:DefMatrixInnerProduct} is called the \textit{Frobenius inner product} in \cite[sec.\ 5.2]{Horn:MatrixAnalysis} or \textit{Hilbert-Schmidt inner product} in \cite[sec.\ A.6]{Hall:LieGroups}.
 Furthermore, for $\mat{A}, \mat{B} \in \RealNum^{n\times 1}$ it coincides with the common \textit{dot product}.
 
 \paragraph{Norm.}
@@ -85,7 +85,7 @@ The inner product \eqref{eq:DefMatrixInnerProduct} induces the norm
 %  \norm[\mat{K}]{\mat{A}} &\geq 0, \quad \norm[\mat{K}]{\mat{A}} = 0 \ \Leftrightarrow \ \mat{A} = \mat{0}.
 % \end{align}
 % \end{subequations}
-Again for $\mat{K} = \idMat[n]$ this coincides with the established \textit{Frobenius norm}, e.g.\ \cite[p 55]{Golub:MatrixComputations}.
+Again for $\mat{K} = \idMat[n]$ this coincides with the established \textit{Frobenius norm}, e.g.\ \cite[p.\ 55]{Golub:MatrixComputations}.
 Furthermore, for $\mat{A}, \mat{B} \in \RealNum^{n\times 1}$ it coincides with the common \textit{Euclidean norm} or 2-norm.
 
 \paragraph{Metric.}
@@ -153,7 +153,7 @@ Noting that $\tr(\veeMatOp(\mat{M})) = 2\tr(\mat{M})$, we may write the inverse 
  \wedMatOp &: \RealNum^{3\times 3} \!\rightarrow\! \RealNum^{3\times3} \, : \mat{M} \mapsto \tfrac{1}{2}\tr(\mat{M}) \idMat[3] - \mat{M}.
 \end{align}
 
-These operators will appear frequently when working with problems on $\SpecialOrthogonalGroup(3)$, as, e.g., the next section.
+These operators will appear frequently when working with problems on $\SpecialOrthogonalGroup(3)$, as in, e.g., the next section.
 In \autoref{sec:RBSummary} we will derive the analogous operators for $\SpecialEuclideanGroup(3)$.
 
 \paragraph{Identities.}
@@ -194,12 +194,12 @@ For $\tuple{a}, \tuple{b}, \tuple{c} \in \RealNum^{3}$ and $\mat{M}\in\RealNum^{
 
 \subsection{Singular value decomposition}
 \paragraph{Definition}
-\cite[Theo.\ 2.5.2]{Golub:MatrixComputations}:
+\cite[Thm.\ 2.5.2]{Golub:MatrixComputations}:
 For any matrix $\mat{M} \in \RealNum^{n\times m}$ there exist orthonormal matrices $\mat{X} \in \OrthogonalGroup(n)$, $\mat{Y} \in \OrthogonalGroup(m)$ and a matrix $\mat{\varSigma} \in \RealNum^{n\times m}$ with $i\neq j : \varSigma_{ij} = 0$, $\varSigma_{ii} = \sigma_i$ for $i = 1, \ldots, p$ with $\sigma_1 \geq \ldots \geq \sigma_p \geq 0$, $p=\min(n,m)$ such that $\mat{M} = \mat{X} \mat{\varSigma} \mat{Y}^\top$.
 \begin{itemize}
  \item The columns of $\mat{X}$ are eigenvectors of $\mat{M} \mat{M}^\top = \mat{X} (\mat{\varSigma} \mat{\varSigma}^\top) \mat{X}^\top$
  \item The columns of $\mat{Y}$ are eigenvectors of $\mat{M}^\top \mat{M} = \mat{Y} (\mat{\varSigma}^\top \mat{\varSigma}) \mat{Y}^\top$
- \item The square of the non-zero singular values $\sigma_i^2$ coincide with the non-zero eigenvalues of $\mat{M} \mat{M}^\top$ and $\mat{M}^\top \mat{M}$
+ \item The squares of the non-zero singular values $\sigma_i^2$ coincide with the non-zero eigenvalues of $\mat{M} \mat{M}^\top$ and $\mat{M}^\top \mat{M}$
 \end{itemize}
 Due to the descending order of the singular values, the matrix $\mat{\varSigma}$ is unique.
 The matrices $\mat{X}$ and $\mat{Y}$ are unique up to orthogonal transformations of the subspaces of each singular value and the kernel and co-kernel of $\mat{M}$.

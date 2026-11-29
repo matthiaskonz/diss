@@ -1,6 +1,6 @@
 \section{State estimation}\label{sec:RealizationStateEstimation}
 The rigid body controller requires the current rigid body state (position, velocity, attitude and angular velocity) and the assumed offset force and torque.
-The subject of this section is the estimation of these values based on the available measurements from IMU and motion capturing system.
+The subject of this section is the estimation of these values based on the available measurements from IMU and motion capture system.
 
 \paragraph{Rigid body dynamics.}
 The rigid body attitude may be parameterized by a unit quaternion $\quat = [\quatw, \quatx, \quaty, \quatz] \in \Sphere^3$, which allows for a more efficient implementation on the microcontroller and is common in this field.
@@ -33,13 +33,13 @@ with
 \end{subequations}
 
 \paragraph{IMU measurements.}
-The \textsc{VectorNav VN100s} contains a 3-axis accelerometer, gyroscope and magnetometer connected to microcontroller which implements an extended Kalman filter to estimate the attitude quaternion and gyroscope biases.
-While the attitude estimate is used for outdoor applications with the multicopter, it is not used here because in the lab the more precise estimate from the motion capturing system is available.
+The \textsc{VectorNav VN100s} contains a 3-axis accelerometer, gyroscope and magnetometer connected to a microcontroller which implements an extended Kalman filter to estimate the attitude quaternion and gyroscope biases.
+While the attitude estimate is used for outdoor applications with the multicopter, it is not used here because in the lab the more precise estimate from the motion capture system is available.
 %Nevertheless, we will use the bias compensated gyroscope measurement.
 
 Gyroscope and accelerometer measure the \textit{inertial} angular velocity and acceleration.
-While for tactical and navigation grade IMUs the angular velocity of the Earth is an integral part of the navigation algorithms, see e.g.\ \cite{Savage:Strapdown1}, for the consumer grade IMU here, it cannot be distinguished from the reminiscent bias in gyroscope.
-Similarly, the coriolis acceleration on the accelerometer may be ignored and the only external parameter is Earth's gravity $\gravityAcc$ at the current position.
+While for tactical and navigation grade IMUs the angular velocity of the Earth is an integral part of the navigation algorithms, see e.g.\ \cite{Savage:Strapdown1}, for the consumer grade IMU here, it cannot be distinguished from the bias in the gyroscope measurements.
+Similarly, the Coriolis acceleration on the accelerometer may be ignored and the only external parameter is Earth's gravity $\gravityAcc$ at the current position.
 
 The IMU is mounted to the corresponding multicopter to roughly align with its body-fixed frame, more precisely the body-fixed frame determined by the reflective markers for the motion capture.
 We call the remaining constant misalignment $\RIMUBR \in \SpecialOrthogonalGroup(3)$.
@@ -53,13 +53,13 @@ Overall, with a constant sampling time $\Ts=0.005\,\unit{s}$, we assume the IMU 
  .
 \end{align}
 
-\paragraph{VICON measurements.}
-The \textsc{VICON} motion capturing system measures the position $\r$ and the attitude, reported as quaternion $\quat$, by means of tracking the reflective markers on the multicopters.
+\paragraph{\textsc{Vicon} measurements.}
+The \textsc{Vicon} motion capture system measures the position $\r$ and the attitude, reported as quaternion $\quat$, by means of tracking the reflective markers on the multicopters.
 The reference frame of the system was carefully adjusted to align with gravity using a pendulum with reflective markers.
 
-In contrast to the IMU measurements, there is no evidence for systematic errors in the VICON measurements.
+In contrast to the IMU measurements, there is no evidence for systematic errors in the \textsc{Vicon} measurements.
 However, their processing and transmission to the multicopter processor results in substantial latency, i.e.\ measurements corresponding to time $t$ are available to the controller only after time $t+\TVICD$.
-Furthermore, as non-realtime systems are involved, the latency varies slightly.
+Furthermore, as non-real-time systems are involved, the latency varies slightly.
 Mostly due to bandwidth limitations on the wireless transmission, the sampling time is only $\TsVIC=0.1\,\unit{s}$ while the main controller runs at $\Ts=0.005\,\unit{s}$.
 The measurements $\rVIC$ and $\qVIC$ are related to the rigid body state by
 \begin{align}
@@ -87,11 +87,11 @@ For a static $\sysCoord=\const$ multicopter the accelerometer model reads
 \begin{align}
  \aIMU[k] &=  -\RIMUBR \R^\top \gravityAcc + \aIMUB + \aIMUN[k].
 \end{align} 
-Here we are interested in the value $\RIMUBR$, but for the estimation proposed here we also need to estimate the accelerometer bias $\aIMUN$.
+Here we are interested in the misalignment $\RIMUBR \in \SpecialOrthogonalGroup(3)$, but for the estimation proposed here we also need to estimate the accelerometer bias $\aIMUB \in \RealNum^3$.
 For a short measurement interval ($\Delta t<10\,\unit{min}$), it can be assumed to be constant.
-Taking into account the carefully aligned reference frame and the official gravitational value for Saarland, we have $\gravityAcc = [0, 0, -9.8107]^\top \tfrac{\unit{m}}{\unit{s}^2}$.
+Taking into account a carefully aligned reference frame and the official gravitational value for Saarland, we have $\gravityAcc = [0, 0, -9.8107]^\top \tfrac{\unit{m}}{\unit{s}^2}$.
 
-The multicopter is placed in different random orientations while the accelerometer measurements $\aIMU$ and the attitude $\R$ are recorded.
+The multicopter is placed in several arbitrary orientations while the accelerometer measurements $\aIMU$ and the attitude $\R$ are recorded.
 To compensate for the noise $\aIMUN[k]$, we take the mean value $\bar{\tuple{a}}_{\idxText{M}}$ over $10\,\unit{s}$.
 For each measurement index $i$ and attitude $\bar{\R}[i]$, we obtain the mean accelerometer measurement $\bar{\tuple{a}}_{\idxText{M}}[i]$.
 With this, we estimate the values for misalignment $\RIMUBR$ and bias $\aIMUB$ as the ones that minimize the sum over the squared errors of the experiments:
@@ -131,7 +131,7 @@ The multicopters implement a simple Luenberger observer based on the forward Eul
  .
 \end{align}
 \end{subequations}
-In practice, the gains $L_\omega = 0.2$ and $L_\tau=0.01$ did yield good results.
+In practice, the gains $L_\omega = 0.2$ and $L_\tau=0.01$ yielded good results.
 The disturbance observer here takes the place of the integral controller, as the rigid body controller is "just" a PD controller.
 
 % side calculation
@@ -173,18 +173,18 @@ The disturbance observer here takes the place of the integral controller, as the
 % The term $S(\w[k])$ contains the time-variant part of the error dynamics.
 % However, for a reasonable gain $L_{\w}$ and typical working conditions (\eg $\norm{\w} < 10\,\sfrac{\unit{rad}}{\unit{s}}$) the gain $L_{\w}$ dominates over the time-variant part and the error dynamics are asymptotically stable.
 % Furthermore, for the linearization about the hover case, $\w \approx 0$, the matrix $S$ drops out completely.
-% This is used to compute the gains $L_{\w} = \diag(l_{\wx}, l_{\wy}, l_{\wz})$ and $L_{\tau} = \diag(l_{\taux}, l_{\tauy}, l_{\tauz})$ corresponding to given desired closed loop poles at this expansion point.
+% This is used to compute the gains $L_{\w} = \diag(l_{\wx}, l_{\wy}, l_{\wz})$ and $L_{\tau} = \diag(l_{\taux}, l_{\tauy}, l_{\tauz})$ corresponding to given desired closed-loop poles at this expansion point.
 
 
 \subsection{Configuration measurement latency}
-The configuration measurement $(\rVIC, \qVIC)$ is done by a \textsc{Vicon} motion capturing system.
-This measurement relies on the optical tracking of reflective markers fixed on the multicopters by infrared cameras mounted at the walls of the lab and connected to the ground station, a Windows 7 PC.
-The groundstation software is written in \textsc{Matlab}.
-It runs a timer at $\TsVIC = 0.1\,\unit{ms}$ which reads the measurement, validates and forwards it to the xBee radio module.
+The configuration measurement $(\rVIC, \qVIC)$ is done by a \textsc{Vicon} motion capture system.
+This measurement relies on the optical tracking of reflective markers fixed on the multicopters by infrared cameras mounted on the walls of the lab and connected to the ground station, a Windows 7 PC.
+The ground station software is written in \textsc{Matlab}.
+It runs a timer at $\TsVIC = 0.1\,\unit{s}$ which reads the measurement, validates and forwards it to the XBee radio module.
 Finally, the multicopter microcontroller receives the measurements through its radio module.
-The radio module also handles other transmissions like receiving commands and sending measurements to the groundstation.
+The radio module also handles other transmissions like receiving commands and sending measurements to the ground station.
 
-Because this chain involves non-realtime elements, the latency at which the configuration measurements are available to the multicopter is \textit{not} constant, but varies by several main sampling steps $\Ts$ in addition to its average value.
+Because this chain involves non-real-time elements, the latency at which the configuration measurements are available to the multicopter is \textit{not} constant, but varies by several main sampling steps $\Ts$ in addition to its average value.
 Actual timings of these measurements are presented in \autoref{fig:ViconDelayIllustrate} for actual measurements.
 The estimation of the resulting \textit{variable time delay} $\TVICD[k']$ is the subject of this subsection.
 
@@ -210,7 +210,7 @@ A multicopter is mounted on an incremental encoder directly connected to the mul
 It serves as a reference for the yaw-angle and is assumed to have negligible latency.
 The encoder signal and the yaw-angle from the motion capture system are recorded by the multicopter microcontroller.
 The experimental data here is about $1\,\unit{min}$ long and captures about $K' = 600$ \textsc{Vicon} frames.
-Now we can plot the reference encoder angle $\yaw[k]$ at the sampling points $t = k\Ts$ and the yaw angle $\yawVIC[k']$ received from the Vicon system at the shifted time $\tVICp[k'] + \text{mean}(\tRec[1,\ldots,K'] - \tVICp[1,\ldots,K'])$.
+Now we can plot the reference encoder angle $\yaw[k]$ at the sampling points $t = k\Ts$ and the yaw angle $\yawVIC[k']$ received from the \textsc{Vicon} system at the shifted time $\tVICp[k'] + \text{mean}(\tRec[1,\ldots,K'] - \tVICp[1,\ldots,K'])$.
 If the previous assumption \eqref{eq:meanTPC} holds, these signals should be similar up to a shift of the mean delay $\meanTVICD$.
 
 \begin{figure}[ht]
@@ -226,12 +226,12 @@ In order to achieve this resolution the measurements were up-sampled to $1\,\uni
 
 
 \paragraph{Clock offset estimation.}
-For the realtime implementation, \eqref{eq:meanTPC} is approximated by a slow ($\cTPC = 0.99$) low-pass filter
+For the real-time implementation, \eqref{eq:meanTPC} is approximated by a slow ($\cTPC = 0.99$) low-pass filter
 \begin{align}
  \TPCObs[k'] = \cTPC \TPCObs[k'\!-\!1] + (1-\cTPC) (\tRec[k'] - \tVICp[k'] - \meanTVICD)
 \end{align}
 yielding the estimate $\TPCObs$ for the constant clock offset $\TPC$.
-Finally, the estimated delay of the $k'$-th Vicon measurement is
+Finally, the estimated delay of the $k'$-th \textsc{Vicon} measurement is
 \begin{align}
  \TVICDObs[k'] = \tRec[k'] - \big( \tVICp[k'] + \TPCObs[k'] \big).
 \end{align}
@@ -260,7 +260,7 @@ The actual implementation uses the forward Euler discretization with the stabili
 \begin{align}\label{eq:QuaternionKinematicsDiscrete}
  \quat[k\!+\!1] = \quat[k] + \Ts \kinMatQuat(\quat[k]) \w[k] - (\norm{\quat[k]}^2-1) \quat[k].
 \end{align}
-Note that with this particular gain the stabilization coincides with the 1st order Taylor expansion of the normalization $\sfrac{\quat}{\norm{\quat}} \approx \quat - (\norm{\quat}^2-1) \quat$ for $\norm{\quat} \approx 1$.
+Note that with this particular gain the stabilization coincides with the first-order Taylor expansion of the normalization $\sfrac{\quat}{\norm{\quat}} \approx \quat - (\norm{\quat}^2-1) \quat$ for $\norm{\quat} \approx 1$.
 In contrast to the exact normalization, the approximation avoids the expensive computation of a square root and division.
 
 % \paragraph{Attitude integration.}
@@ -271,7 +271,7 @@ In contrast to the exact normalization, the approximation avoids the expensive c
 
 \subsection{Position, velocity and accelerometer bias}
 For the translational dynamics we have a similar situation as for the attitude kinematics:
-We have a accurate but low sampled and delayed position measurement $\rVIC$ and a biased and noisy measurement of the acceleration $\aIMU$.
+We have a accurate but low-rate and delayed position measurement $\rVIC$ and a biased and noisy measurement of the acceleration $\aIMU$.
 From this we want to estimate the current position $\r$ and velocity $\rd$ required for the controller implementation.
 
 The differential relation between position and accelerometer measurement is given in \eqref{eq:RealizationImuModel}. 
@@ -338,9 +338,9 @@ Finally, the state estimate \textit{for current time} is again integrated from \
 To choose reasonable correction gains $\mat{L}_r$, $\mat{L}_v$ and $\mat{L}_a$, we investigate the resulting error dynamics of the estimation algorithm above.
 Assuming the attitude is constant and perfectly known $\RObs = \bar{\R}$ the matrix $A$ in the continuous model \eqref{eq:AccelerometerDynamicsState} is constant and is denoted by $\bar{\mat{A}}$.
 
-From measurement time $\tVIC[k']$ till the next one at $\tVIC[k'+1]$ there are several prediction steps \eqref{eq:PosPredictor}:
-The first from the measurement time till the subsequent sampling step with integration time $T_\mathsf{I}$.
-Then several steps with integration time $\Ts$ till the sampling step before $\tVIC[k'+1]$, and finally a step integration time $T_\mathsf{F}$ till $\tVIC[k'+1]$.
+From measurement time $\tVIC[k']$ until the next one at $\tVIC[k'+1]$ there are several prediction steps \eqref{eq:PosPredictor}:
+The first from the measurement time until the subsequent sampling step with integration time $T_\mathsf{I}$.
+Then several steps with integration time $\Ts$ until the sampling step before $\tVIC[k'+1]$, and finally a step integration time $T_\mathsf{F}$ until $\tVIC[k'+1]$.
 Overall this results in the dynamic matrix 
 \begin{align}
  \bar{\mat{A}}'_\idxSamp = \exp(\bar{\mat{A}}\,T_\mathsf{I}) \exp(\bar{\mat{A}}\,\Ts) \cdots \exp(\bar{\mat{A}}\,\Ts) \exp(\bar{\mat{A}}\,T_\mathsf{F}) = \exp(\bar{\mat{A}}\,\Tsp), 
@@ -392,9 +392,9 @@ yields the characteristic polynomial with constant coefficients
   + l_r - 1
  \Big)^3.
 \end{align}
-However, it should be noted here that constant eigenvalues of the time varying matrix $\bar{A}'_e[k']$ can not conclude stability of the time-varying system.
+However, it should be noted here that constant eigenvalues of the time-varying matrix $\bar{A}'_e[k']$ do not imply stability of the time-varying system.
 
-In practice the eigenvalues $\eig(\bar{A}'_e) = \{ 0, 0.5, 0.9 \}$ and the resulting gains $l_r = 1$, $l_v = 0.575$, $l_a = -0.025$ did result in quite good estimation performance.
+In practice the eigenvalues $\eig(\bar{A}'_e) = \{ 0, 0.5, 0.9 \}$ and the resulting gains $l_r = 1$, $l_v = 0.575$, $l_a = -0.025$ resulted in quite good estimation performance.
 These rather fast eigenvalues also reflect a high confidence in the position measurement.
 
 
@@ -403,10 +403,10 @@ Combining the translational multicopter model \eqref{eq:RealizationStateDyn} and
 \begin{align}
  \FB &= m (\aIMU - \aIMUN - \aIMUB) + d \RT \rd - \bodyForce{}{}.
 \end{align}
-From the previous sections we have estimates for the all quantities on the right hand side except the measurement noise $\aIMUN$.
+From the previous sections we have estimates for all the quantities on the right-hand side except the measurement noise $\aIMUN$.
 This motivates a simple low-pass to obtain the estimate $\FBObs$ for the force bias
 \begin{align}
  \FBObs[\kPlusOne] = l_F \FBObs[k] + (1 - l_F) \big( m (\aIMU[k] - \aIMUBObs[k]) + d (\RObs[k])^\top \rdObs[k] - \FObs[k] \big)
  .
 \end{align}
-In practice the low-pass gain $l_F = 0.98$ did yield reasonable results.
+In practice the low-pass gain $l_F = 0.98$ yielded reasonable results.

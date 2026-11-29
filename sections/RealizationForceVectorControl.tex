@@ -29,7 +29,7 @@ For this, a simple forward Euler discretization of \eqref{eq:TriModelServoDynami
 In \autoref{fig:ServoSimRes} the simulation result is compared to the encoder measurement.
 To be close to the real application on the tricopter, the propeller on the test bench is spinning at about $70\,\unit{Hz}$ during the experiment.
 This explains the vibration seen in the encoder measurements.
-If the propeller is switched off, the estimation error remains within $\pm 0.5\,\unit{DEG}$.
+If the propeller is switched off, the estimation error remains within $\pm 0.5^\circ$.
 
 \begin{figure}
  \centering
@@ -104,7 +104,7 @@ Its characteristic polynomial is
 
 \paragraph*{Tracking controller.}
 Assume that we have a given trajectory $k \mapsto \PropVelDF[][k]$ and we want the trajectory of the propeller velocity $k \mapsto \PropVel[][k]$ (actually its estimate $\PropVelObs$) to converge to it.
-Being at the sampling step $k$ the available control input is the motor current $\BLDCCurr[][k\!+\!1]$ for the \textit{next} step.
+At sampling step $k$ the available control input is the motor current $\BLDCCurr[][k\!+\!1]$ for the \textit{next} step.
 From the observer \eqref{eq:PropObserver} we have estimates for the velocity $\PropVelObs[][k\!+\!1]$ and the friction $\PropParamObs[3][k\!+\!1]$ at the next sampling step.
 Taking this into account we propose the control law:
 \begin{subequations}\label{PropCtrlLaw}
@@ -148,17 +148,17 @@ For a given desired generalized force $\genForceD$ we can (partially) invert thi
 \end{align}
 In addition the computed values are saturated to $0.3\,\unit{N} \leq \PropForceD[i] \leq 7.0\,\unit{N}$ and $-45^\circ\leq \aServoD[i] \leq 45^\circ, i=1,2,3$ to incorporate the practical limitations of the actuators.
 The desired servo angles $\aServoD[i]$ are directly forwarded to the servo controllers.
-In contrast, for the desired thrusts $\PropForce[i]$ a first order filter is applied:
+In contrast, for the desired thrusts $\PropForce[i]$ a first-order low-pass filter is applied:
 \begin{align}\label{eq:PropPrefilter}
  \PropForceDF[][k\!+\!2] = c_F \PropForceDF[][k\!+\!1] + (1-c_F) \PropForceD[][k\!+\!1],
 \qquad
  \PropVelDF[][k\!+\!2] = \sqrt{\sfrac{\PropForceDF[][k\!+\!2]}{\kappaF}}.
 \end{align}
 This yields the desired propeller velocities $\PropVelDF[i][k+1]$ and $\PropVelDF[i][k+2]$ for the next \textit{two} sampling steps which are required for the propeller \textit{tracking} controller.
-After the propeller controller has converged, i.e.\ $\PropForce[i] = \PropForceDF[i]$, the thrust dynamic is completely determined by this filter.
+After the propeller controller has converged, i.e.\ $\PropForce[i] = \PropForceDF[i]$, the thrust dynamics are completely determined by this filter.
 
 Overall we can combine the discrete servo dynamics \eqref{eq:ServoSimulator}, the thrust filter \eqref{eq:PropPrefilter} and the static transformations \eqref{eq:TriActuatorTrafo} and \eqref{eq:TriInvActuatorTrafo} to obtain a nonlinear dynamic system with the input $\genForceD$ and the output $\genForce$, the \textit{tricopter actuator dynamics}.
-For a quantitative analysis its first order approximation about a general expansion point $(\PropForceStat[1], \PropForceStat[2], \PropForceStat[3], \aServoStat[1], \aServoStat[2], \aServoStat[3])$ is considered.
+For a quantitative analysis its first-order approximation about a general expansion point $(\PropForceStat[1], \PropForceStat[2], \PropForceStat[3], \aServoStat[1], \aServoStat[2], \aServoStat[3])$ is considered.
 Using the $z$-transformation $\ZTrafo{\cdot}$ the linearized dynamics between $\genForce$ and $\genForceD$ can be written as 
 \begin{align}
  \ZTrafo{\Delta \genForce} = \GenForceTransferFunction(z) \, \ZTrafo{\Delta \genForceD}.
@@ -238,12 +238,12 @@ The model of the generalized force on the quadcopter from \eqref{eq:QuadActuator
 \paragraph{Filter dynamics.}
 The task here is to design a filter which outputs the desired propeller velocities $\PropVel[][k]$ and $\PropVel[][k+1]$ for the next two sampling steps based on the given desired generalized force $\genForceQuadD[k]$.
 Note that $\genForceQuad$ is \textit{not} a flat output of \eqref{eq:QuadForceVelctorModel}, so a simple low-pass filter for $\genForceQuadD$ does not do the trick.
-However, the propeller velocities $\PropVel$ form a flat output and so we propose the following continuous time filter
+However, the propeller velocities $\PropVel$ form a flat output and so we propose the following continuous-time filter
 \begin{align}\label{eq:QuadActuatorFilterDesign}
  \tfrac{\d^2}{\d t^2} \big(\genForceQuadStat(\PropVelDF)\big) + K_1 \tfrac{\d}{\d t} \big(\genForceQuadStat(\PropVelDF)\big) + K_0 \big( \genForceQuad(\PropVelDF,\PropVelDFd) - \genForceQuadD \big) = 0
  .
 \end{align}
-With introduction of the auxiliary state $\hat{h} = \tfrac{\d}{\d t} \big(\genForceQuadStat(\PropVelDF)\big) + K_1 \genForceQuadStat(\PropVelDF)$ this can be rewritten in an explicit first order form
+With introduction of the auxiliary state $\hat{h} = \tfrac{\d}{\d t} \big(\genForceQuadStat(\PropVelDF)\big) + K_1 \genForceQuadStat(\PropVelDF)$ this can be rewritten in an explicit first-order form
 \begin{subequations}\label{eq:QuadcopterActuatorFilter}
 \begin{align}
  \PropVelDFd &= \diag(2 \kappaF \PropVelDF)^{-1} B^{-1} \big( \hat{h} - K_1 \genForceQuadStat(\PropVelDF) \big),
@@ -251,14 +251,14 @@ With introduction of the auxiliary state $\hat{h} = \tfrac{\d}{\d t} \big(\genFo
  \dot{\hat{h}} &= K_0 \big( \genForceQuadD - \genForceQuad(\PropVelDF,\PropVelDFd) \big).
 \end{align}
 \end{subequations}
-For the time discrete implementation we add the forward Euler approximation of the derivatives
+For the discrete-time implementation we add the forward Euler approximation of the derivatives
 \begin{align}\label{eq:QuadcopterActuatorFilterDiscretization}
  \PropVelDF[][k\!+\!1] = \PropVelDF[][k] + \Ts \PropVelDFd[][k],
 \qquad
  \hat{h}[k\!+\!1] = \hat{h}[k] + \Ts \dot{\hat{h}}[k].
 \end{align}
 With this representation of the filter dynamics it is very simple to add a saturation $\PropVelMin \leq \PropVelDF \leq \PropVelMax$ to take into account the practical limitations of the propellers.
-The combination of \eqref{eq:QuadcopterActuatorFilter} and \eqref{eq:QuadcopterActuatorFilterDiscretization} constitute a time discrete nonlinear system with the input $\genForceQuadD[k]$ and the output $\PropVelDF[][k]$, $\PropVelDF[][k+1]$, the \textit{quadcopter actuator dynamics}.  
+The combination of \eqref{eq:QuadcopterActuatorFilter} and \eqref{eq:QuadcopterActuatorFilterDiscretization} constitutes a time discrete nonlinear system with the input $\genForceQuadD[k]$ and the output $\PropVelDF[][k]$, $\PropVelDF[][k+1]$, the \textit{quadcopter actuator dynamics}.  
 
 \paragraph{Tuning.}
 The filter gains $K_1$ and $K_2$ are chosen as diagonal matrices and for symmetry considerations the gains corresponding to $\taux$ and $\tauy$ are identical, i.e.\
@@ -306,7 +306,7 @@ and the (expansion point dependent) model parameters
 The transfer behaviors for $\Fz$, $\taux$ and $\tauy$ are uncorrelated and independent of the expansion point.
 Their parameters are chosen to form a second order Butterworth filter.
 
-Unfortunately, the transfer behavior for $\tauz$ is not that nice:
+Unfortunately, the transfer behavior for $\tauz$ is less favorable:
 It is in general affected by all components of $\genForceD$ and the corresponding transfer functions $G_{4j}, j=1,\ldots,4$ depend on the expansion point.
 However, for the hover case $\PropVelStat[1] = \PropVelStat[2] = \PropVelStat[3] = \PropVelStat[4] = \sqrt{\sfrac{m \gravityAccConst}{4\kappaF}}$ we have $p_1=p_2=p_3=0$ and $p_4 = \tfrac{\PropInertia}{\kappaT}\sqrt{\sfrac{\kappaF}{m \gravityAccConst}}$.
 We choose $\kDHead = \sfrac{1}{p_4} = \tfrac{\kappaT}{\PropInertia}\sqrt{\sfrac{m \gravityAccConst}{\kappaF}}$ such that \textit{at this particular expansion point} we have a pole-zero cancellation.
@@ -328,11 +328,11 @@ Furthermore one can see that the influence of the off-diagonal entries is restri
 The proposed filter \eqref{eq:QuadActuatorFilterDesign} might seem complicated.
 In particular one might argue that the dynamic part $\genForceQuadDyn$ in the model \eqref{eq:QuadForceVelctorModel} is negligible, as is done in most publications on this subject.
 
-To answer this question we can replace \eqref{eq:QuadActuatorFilterDesign} by
+To test this argument, we can replace \eqref{eq:QuadActuatorFilterDesign} by
 \begin{align}\label{eq:QuadActuatorFilterDesignTraditional}
  \tfrac{\d^2}{\d t^2} \big(\genForceQuadStat(\PropVelDF)\big) + K_1 \tfrac{\d}{\d t} \big(\genForceQuadStat(\PropVelDF)\big) + K_0 \big( \genForceQuadStat(\PropVelDF) - \genForceQuadD \big) = 0
 \end{align}
-what essentially neglects the dynamics part $\genForceQuadDyn$ in the generalized force $\genForceQuad = \genForceQuadStat + \genForceQuadDyn$.
+which essentially neglects the dynamics part $\genForceQuadDyn$ in the generalized force $\genForceQuad = \genForceQuadStat + \genForceQuadDyn$.
 As before we now consider the transfer matrix $\GenForceTransferFunction$ for the linearized filter at a general expansion point.
 The components differing from \eqref{eq:QuadActuatorDynTransferComponents} are
 \begin{align}\label{eq:QuadActuatorDynTransferTraditionalComponents}
@@ -340,14 +340,14 @@ The components differing from \eqref{eq:QuadActuatorDynTransferComponents} are
 \qquad
  G_{4j}(z) = p_j\,\tfrac{z-1}{\Ts}\,G_{jj}(z), \ j=1,2,3.
 \end{align}
-Now one can chose the gains $K_0$ and $K_1$ such that \eqref{eq:QuadActuatorFilterDesignTraditional} forms 4 decoupled second order Butterworth filters with inputs $\genForceQuadD$ and outputs $\genForceQuadStat$.
+Now one can choose the gains $K_0$ and $K_1$ such that \eqref{eq:QuadActuatorFilterDesignTraditional} forms 4 decoupled second order Butterworth filters with inputs $\genForceQuadD$ and outputs $\genForceQuadStat$.
 However, since the real force on the quadcopter does contain the dynamic part as well the behavior from $\genForceQuadD$ to $\genForceQuad = \genForceQuadStat + \genForceQuadDyn$ is quite different, as can be seen in \eqref{eq:QuadActuatorDynTransferTraditionalComponents}.
 The Bode magnitude plot of the transfer functions is displayed in \autoref{fig:BodeQuadActorDynTraditional} on the left side.
-Even for the hover case (thick lines) the transfer function $G_{44}$ for $\tauz$ has an unacceptable overshot.
+Even for the hover case (thick lines) the transfer function $G_{44}$ for $\tauz$ has an unacceptable overshoot.
 
-In oder to improve the behavior we can do the same as before: adjust the parameters in $G_{44}$, i.e.\ $\kPHead$ and $\kDHead$, such that there is a pole-zero cancellation at the hover expansion point.
+In order to improve the behavior we can do the same as before: adjust the parameters in $G_{44}$, i.e.\ $\kPHead$ and $\kDHead$, such that there is a pole-zero cancellation at the hover expansion point.
 The resulting Bode magnitude plot is shown on the right side of \autoref{fig:BodeQuadActorDynTraditional}.
-It is already a significant improvement compared to the right side but is much worse as the previous result shown in \autoref{fig:BodeQuadActorDyn}.
+It is already a significant improvement compared to the left side but is much worse than the previous result shown in \autoref{fig:BodeQuadActorDyn}.
 Moreover, the magnitude of the off-diagonal transfer functions at low frequencies is much higher for both cases in \autoref{fig:BodeQuadActorDynTraditional} than in \autoref{fig:BodeQuadActorDyn}.
 
 \begin{figure}[ht]
@@ -357,5 +357,5 @@ Moreover, the magnitude of the off-diagonal transfer functions at low frequencie
  \label{fig:BodeQuadActorDynTraditional}
 \end{figure}
 
-Overall this discussion should justify the filter design in \eqref{eq:QuadActuatorFilterDesign} and justify the consideration of the dynamic model \eqref{eq:QuadForceVelctorModel} for the present case.
+Overall this discussion should justify the filter design in \eqref{eq:QuadActuatorFilterDesign} and the consideration of the dynamic model \eqref{eq:QuadForceVelctorModel} for the present case.
 For other quadcopters with smaller ratios $\sfrac{\PropInertia}{\kappaT}$ or less aggressively tuned multicopters like the previously discussed tricopter, however, the situation can be different.

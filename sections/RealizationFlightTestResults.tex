@@ -1,11 +1,11 @@
-\section{Experimental results}
+\section{Experimental results}\label{sec:RealizationFlightTestResults}
 This section finally discusses results of actual flight tests.
 The task for the experiments is to track different reference trajectories while using the same controller and parameter values.
 As the tracking errors for the following experiments were small, there was no distinguishable difference between the particle-, body-, and energy-based approaches.
 The data for the presented figures were recorded using the body-based control approach.
 
 The controller parameters for the following experiments are summarized in \autoref{tab:ParamTriQuadCtrl}.
-Note that the values for inertia etc.\ are with respect to the body-fixed frame and not with respect to the (closed loop) center of mass as in \autoref{sec:CtrlExampleQuadcopter}.
+Note that the values for inertia etc.\ are with respect to the body-fixed frame and not with respect to the closed-loop center of mass as in \autoref{sec:CtrlExampleQuadcopter}.
 Consequently, some values differ from what the matching conditions in \eqref{eq:CtrlExampleQuatMatchedParam} would suggest.
 
 \begin{table}
@@ -56,7 +56,7 @@ Consequently, some values differ from what the matching conditions in \eqref{eq:
 \end{table}
 
 
-\paragraph{Error quantization.}
+\paragraph{Error quantification.}
 In order to quantify the tracking performance we use the scalar quantities 
 %position error $e_{\r}$, attitude error $e_{\R}$ and heading error $e_{\head}$ defined as
 \begin{subequations}
@@ -92,7 +92,7 @@ and in the same way the maximal acceleration $\max(\norm{\vRd})$, the maximal an
 
 The resulting values for the following four experiments are collected in \autoref{tab:MulticopterExperimentStatistics}.
 Evidently, the quadcopter experiments are much more dynamic.
-This is due to the fact that the quadcopter has a much better thrust-to-mass and torque-to-inertia ratio.
+This is due to the fact that the quadcopter has much better thrust-to-mass and torque-to-inertia ratios.
 
 \begin{table}[htb]
  \centering
@@ -120,11 +120,11 @@ This is due to the fact that the quadcopter has a much better thrust-to-mass and
 
 \paragraph{Tricopter transitions.}
 \autoref{fig:TriManeuver42Result} shows measurements of the tricopter tracking polynomial transitions between constant configurations.
-A video of this experiment is available here\footnote{\url{https://youtu.be/oS5PHr6H0K4}}.
+A video of this experiment is available online\footnote{\url{https://youtu.be/oS5PHr6H0K4}}.
 
 In the first $10\,\unit{s}$ the tricopter performs horizontal movement while maintaining attitude and height.
 For the next $10\,\unit{s}$ it tracks similar trajectories, but this time uses body tilt to generate the necessary horizontal force.
-The difference between the approaches is obvious in the trajectories for the servo angles for the first case and the roll and pitch angle for the second case.
+The difference between the approaches is obvious in the trajectories for the servo angles for the first case and the roll and pitch angles for the second case.
 Furthermore a $90^\circ$ heading transition is added to the last two position transitions.
 In the last third of the maneuver, the tricopter tilts while maintaining its position.
 One can see that for a body tilt of $15^\circ$, the servos must tilt more than $30^\circ$.
@@ -132,12 +132,12 @@ The last transition is a $360^\circ$ heading rotation and $1\,\unit{m}$ height c
 This is where we observe the maximum attitude error of about $5^\circ$.
 Here in particular, the heading error $e_{\head}$ is the major part of the attitude error $e_{\R}$.
 
-Comparing the performance of this tricopter experiment with the following quadcopter experiments in \autoref{tab:MulticopterExperimentStatistics}, the tricopter has the lowest position and attitude error.
+Comparing the performance of this tricopter experiment with the following quadcopter experiments in \autoref{tab:MulticopterExperimentStatistics}, the tricopter has the lowest position and attitude errors.
 However, the comparison is not really fair, since the quadcopter trajectories are much more dynamic.
 
 \paragraph{Quadcopter transitions.}
 \autoref{fig:QuadManeuver42Result} shows measurements of the quadcopter tracking polynomial transitions between constant configurations.
-A video of this and the following experiments is available here\footnote{\url{https://youtu.be/x66sua3M6RQ}}.
+A video of this and the following experiments is available online\footnote{\url{https://youtu.be/x66sua3M6RQ}}.
 
 The reference trajectories are very similar to the previous transitions for the tricopter, but with reduced transition times.
 The maximal velocity and acceleration, see \autoref{tab:MulticopterExperimentStatistics}, are achieved at about $12\,\unit{s}$ for a $2\,\unit{m}$ horizontal transition in $1.5\,\unit{s}$.
@@ -163,7 +163,7 @@ The fact that it has the largest position and attitude errors could suggest that
 % \end{figure}
 
 \paragraph{Quadcopter flip.}
-\autoref{fig:QuadFlipResult} shows measurements of the quadcopter tracking six flip trajectories about different axis.
+\autoref{fig:QuadFlipResult} shows measurements of the quadcopter tracking six flip trajectories about different axes.
 A flip is a trajectory where the quadcopter does a $360^\circ$ tilt transition while trying to minimize translational movement.
 The maneuver here requires a vertical clearance of less than $1\,\unit{m}$ and just a few centimeters horizontally.
 The individual flip takes less than $2\,\unit{s}$ from rest to rest.

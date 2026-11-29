@@ -18,17 +18,17 @@ With the velocity coordinate $\sysVel = \jointAngled$ the equation of motion is
 \end{align}
 
 \paragraph{Potential energy.}
-Due to the geometry of the model, only the control parameters $\Jczz, \sigczz, \kapczz \in \RealNum > 0$ contribute to the closed loop kinetics.
+Due to the geometry of the model, only the control parameters $\Jczz, \sigczz, \kapczz \in \RealNum > 0$ contribute to the closed-loop kinetics.
 With the angle error $\jointAngleE = \jointAngle - \jointAngleR$ the potential may be written as
 \begin{align}
  \potentialEnergyC = \kapczz (1 - \cos\jointAngleE).
 \end{align}
 It has the obvious transport map $\sysTransportMap = 1$.
 The potential can be realized by attaching a single linear spring with stiffness $\sfrac{\kapczz}{\hcz^2}$ between the desired configuration and the actual configuration at a distance $\hcz$, as illustrated on the right side of \autoref{fig:RevoluteJoint}.
-This also gives a vivid interpretation of the maximum on the potential at $\jointAngleE = \pm\pi$.
+This also gives a vivid interpretation of the maximum of the potential at $\jointAngleE = \pm\pi$.
 
 \paragraph{Approach 1.}
-The particle based approach leads to the following closed loop kinetics
+The particle-based approach leads to the following closed-loop kinetics
 \begin{align}
  \label{eq:RevoluteJointClosedLoopApproachParticles}
 %  \dissFktC = \tfrac{1}{2} \sigcz (\jointAngled^2 - 2\jointAngled \jointAngleRd \cos\jointAngleE + \jointAngleRd^2 ),
@@ -68,7 +68,7 @@ The linear approximation $\jointAngle \approx \jointAngleR$ of \eqref{eq:Revolut
 So even for the special case of constant reference velocity $\jointAngleRdd(t) = 0$, we need $\tfrac{\kapcz}{\Jcz} > \jointAngleRd^2$ to ensure local stability.
 
 \paragraph{Approach 2 \& 3.}
-For this example the body-based and energy-based approaches lead to identical energies and closed loop kinetics:
+For this example the body-based and energy-based approaches lead to identical energies and closed-loop kinetics:
 \begin{align}
  \dissFktC = \tfrac{1}{2} \sigczz \jointAngleEd^2,
 \qquad
@@ -97,11 +97,11 @@ As a physical interpretation, the controlled dynamics coincide with the dynamics
 
 
 \paragraph{Linear control.}
-Since the model \eqref{eq:RevoluteJointModel} is a linear differential equation, the following linear closed loop equation might also be reasonable
+Since the model \eqref{eq:RevoluteJointModel} is a linear differential equation, the following linear closed-loop equation might also be reasonable
 \begin{align}\label{eq:RevoluteJointCtrlLin}
  \Jczz \jointAngleEdd + \sigczz \jointAngleEd + \kapczz \jointAngleE = 0.
 \end{align}
-The difference between the closed loop \eqref{eq:RevoluteJointClosedLoopApproachEnergy} and \eqref{eq:RevoluteJointCtrlLin} can be visualized by the corresponding phase plots in \autoref{fig:PhasePlotSO2}.
+The difference between the closed loops \eqref{eq:RevoluteJointClosedLoopApproachEnergy} and \eqref{eq:RevoluteJointCtrlLin} can be visualized by the corresponding phase plots in \autoref{fig:PhasePlotSO2}.
 The linear control law leads to non-smooth phase curves at $\jointAngle = \pm\pi$, which is a consequence of the linear design for a system whose configuration space is actually $\Sphere^1$, not $\RealNum$.
 See \cite[sec.\ 1.2]{Konz:AT} for a deeper discussion.
 

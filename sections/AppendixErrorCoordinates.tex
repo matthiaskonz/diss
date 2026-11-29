@@ -1,7 +1,7 @@
 \section{On error coordinates}
 
 This work uses a scalar potential/metric $\potentialEnergyC(\sysCoord, \sysCoordR)$ to quantify the control objective.
-Many control approaches use a set of error coordinates, e.g.\ $\sysCoord_\textsf{E} = \sysCoord - \sysCoordR$ on $\RealNum^n$ for the computed torque approach shown in \autoref{sec:ComputedTorque}, or $\RE=\RR^\top \R$ on $\SpecialOrthogonalGroup(n)$.
+Many control approaches use a set of error coordinates, e.g.\ $\sysCoord_\textsf{E} = \sysCoord - \sysCoordR$ on $\RealNum^n$ for the computed-torque approach shown in \autoref{sec:ComputedTorque}, or $\RE=\RR^\top \R$ on $\SpecialOrthogonalGroup(n)$.
 Here, we show how these are related and how the transport map $\sysTransportMap$ can be derived using error coordinates.
 
 \paragraph{Error coordinates.}
@@ -71,7 +71,7 @@ With a constant inertia $\sysInertiaMatC$ and damping matrix $\sysDissMatC$ we m
 \begin{align}\label{eq:ErrorCoordKinetics}
  \sysInertiaMatC \sysVelEd + \ad{\sysVelE{}{}}^\top \sysInertiaMatC{}{} \sysVelE{}{} + \sysDissMatC \sysVelE + \kinMat_\idxErr^\top \pdiff[\potentialEnergyC_\idxErr]{\sysCoordE} = \tuple{0}.
 \end{align}
-The combination of error kinematics \eqref{eq:ErrorCoordKinematics} and kinetics \eqref{eq:ErrorCoordKinetics} may serve as a closed loop template similarly to the proposed approaches.
+The combination of error kinematics \eqref{eq:ErrorCoordKinematics} and kinetics \eqref{eq:ErrorCoordKinetics} may serve as a closed-loop template similarly to the proposed approaches.
 Assuming $\sysInertiaMatC$, $\sysDissMatC$, and $\potentialEnergyC_\idxErr$ are positive definite, the error dynamics is globally asymptotically stable with a Lyapunov function $\totalEnergyC_\idxErr(\sysCoordE, \sysVelE) = \frac{1}{2} \sysVelE^\top \sysInertiaMatC \sysVelE + \potentialEnergyC_\idxErr(\sysCoordE)$.
 
 We have seen a special case of this for the free rigid body in \autoref{sec:CtrlApproachBodySingleBody}.

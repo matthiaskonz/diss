@@ -185,7 +185,7 @@ We may conclude that the function $\bar{\potentialEnergy}$ has a minimum at $\ba
 The minimum is strict if, and only if, $\lambda_1 > 0$. 
 The maximum is strict if, and only if, $\lambda_3 > \lambda_2$.
 
-It should also be noted that the results of this paragraph would be more ``symmetric'' if we would not have required the descending order of the singular values $\sigma_i$.
+It should also be noted that the results of this paragraph would be more ``symmetric'' had we not required the descending order of the singular values $\sigma_i$.
 This did however reduce the number of cases to distinguish.
 
 \paragraph{Original coordinates.}
@@ -212,7 +212,7 @@ Using the \textit{special singular value decomposition} from \eqref{eq:DefSSVD} 
 \end{align}
 From this we may conclude:
 For any matrix $\mat{M} \in\RealNum^{3\times3}$ there is a matrix $\R \in \SpecialOrthogonalGroup(3)$ and a unique, positive semidefinite matrix $\mat{K} \in \SymMatSP(3)$ such that $\mat{M} = \R \wedMatOp(\mat{K})$.
-The results above imply that the matrix $\R$ is unique if and only if $\mat{K}$ is positive definite.
+The results above imply that the matrix $\R$ is unique if, and only if, $\mat{K}$ is positive definite.
 Within this work, this will be called the \textit{special polar decomposition}.
 Note that the matrix $\wedMatOp(\mat{K})$ is, in general, indefinite.
 
@@ -246,6 +246,6 @@ Using the results from above we have
 \end{align}
 So $\potentialEnergy_{\text{rot}}(\R)$ is a positive function with a unique minimum at $\R=\R_0$ with curvature $\mat{K}$.
 In contrast to $\potentialEnergy_{\text{pos}}$, $\potentialEnergy_{\text{rot}}$ is only convex around the minimum, as extensively discussed above.
-This should not be regarded as a drawback, due to compactness of $\SpecialOrthogonalGroup(3)$ there is no globally convex function on $\SpecialOrthogonalGroup(3)$.
+This should not be regarded as a flaw; due to the compactness of $\SpecialOrthogonalGroup(3)$, there is no globally convex function on $\SpecialOrthogonalGroup(3)$.
 
 So if one asks what the $\SpecialOrthogonalGroup(3)$ analogue of the ubiquitous quadratic potential $\potentialEnergy_{\text{pos}}$ on $\RealNum^\dimConfigSpace$ is, then $\potentialEnergy_{\text{rot}}$ is probably as close as it gets.

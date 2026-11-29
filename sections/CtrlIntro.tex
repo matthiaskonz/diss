@@ -23,8 +23,8 @@ We may assume any model of the form
  \sysInertiaMat(\sysCoord) \sysVeld + \sysForce(\sysCoord,\sysVel) = \sysInputMat(\sysCoord)\sysInput
 \end{align}
 where $\kinMat(\sysCoord) \in \RealNum^{\numCoord\times\dimConfigSpace}$ and $\sysInputMat(\sysCoord) \in \RealNum^{\dimConfigSpace\times\numInputs}$ are full rank, the system inertia matrix $\sysInertiaMat(\sysCoord) \in \SymMatP(\dimConfigSpace)$ is symmetric, positive definite, and $\sysForce(\sysCoord, \sysVel) \in \RealNum^{\dimConfigSpace}$ collects the remaining terms of the kinetic equation.
-The system is called \textit{fully-actuated} for $\numInputs = \dimConfigSpace$ and \textit{underactuated} for $0 < \numInputs < \dimConfigSpace$.
-First, we will restrict to fully-actuated systems and later try to expand the approach to underactuated systems.
+The system is called \textit{fully actuated} for $\numInputs = \dimConfigSpace$ and \textit{underactuated} for $0 < \numInputs < \dimConfigSpace$.
+First, we will restrict to fully actuated systems and later try to expand the approach to underactuated systems.
 
 % \paragraph{Reference trajectory.}
 % The goal of a \textit{tracking controller} is to achieve controlled dynamics for which the actual configuration $\sysCoord(t)$ converges to a predefined \textit{reference trajectory} $t \mapsto \sysCoordR(t)$.
@@ -36,27 +36,27 @@ It must be feasible, i.e.\ $\sysCoordR(t)\in\configSpace$, and sufficiently smoo
 For the underactuated case we also require the kinetic equation $\sysInertiaMat(\sysCoordR) \sysVelRd + \sysForce(\sysCoordR,\sysVelR) = \sysInputMat(\sysCoordR)\sysInputR$ to have a solution for $\sysInputR$.
 
 The design task for a \textit{tracking controller} is: 
-Find a function $\sysInput = \sysInput(\sysCoord, \sysVel, \sysCoordR, \sysVelR, \sysVelRd)$ (the controller) such that $t \mapsto \sysCoordR(t)$ is a stable and attractive trajectory of the closed-loop which is the combination of model \eqref{eq:CtrlSysMdl2} and controller.
+Find a function $\sysInput = \sysInput(\sysCoord, \sysVel, \sysCoordR, \sysVelR, \sysVelRd)$ (the controller) such that $t \mapsto \sysCoordR(t)$ is a stable and attractive trajectory of the closed loop which is the combination of model \eqref{eq:CtrlSysMdl2} and controller.
 
 \paragraph{State of the art.}
-This is a pretty general task and may be tackled by various standard approaches from control theory, see e.g.\ \cite[chap.\ 7-10]{Spong:RobotModelingAndControl} for some overview.
-For fully actuated systems a popular approach is \textit{computed torque}, see e.g.\ \cite[sec.\ 4.5.2]{Murray:Robotic}, also called \textit{inverse dynamics} in \cite[sec.\ 8.3]{Spong:RobotModelingAndControl}.
+This is a very general task and may be tackled by various standard approaches from control theory, see e.g.\ \cite[ch.\ 7-10]{Spong:RobotModelingAndControl} for an overview.
+For fully actuated systems a popular approach is the \textit{computed-torque method}, see e.g.\ \cite[sec.\ 4.5.2]{Murray:Robotic}, also called \textit{inverse dynamics} in \cite[sec.\ 8.3]{Spong:RobotModelingAndControl}.
 It can be regarded as a particularly simple case of feedback linearization utilizing the fact that any set of minimal generalized coordinates $\genCoord(t)\in\RealNum^{\dimConfigSpace}$ is a \textit{flat output} of a fully actuated mechanical system \cite[sec.\ 7.1]{Martin:FlatSystems}.
 
 For underactuated systems there is no standard textbook approach.
-Examples for the flatness-based approach can be found in e.g.\ \cite{RathinamFlatness}, \cite{MurrayFlatCataloge} or \cite[sec.\ 7.1]{Martin:FlatSystems}.
+Examples for the flatness-based approach can be found in e.g.\ \cite{RathinamFlatness}, \cite{MurrayFlatCataloge} or \cite{Rodolph:FlatnessBasedControl}.
 General Lyapunov designs can be found in \cite{OlfatiSaberDiss} and an approach called \textit{controlled Lagrangian} is proposed in \cite{bloch2000controlled}.
 
 \paragraph{Outline for this chapter.}
-With the computed torque method one might consider the topic to be solved for fully actuated systems.
+With the computed-torque method one might consider the topic to be solved for fully actuated systems.
 However, for systems whose configuration space is not isomorphic to $\RealNum^{\dimConfigSpace}$ it is only local due to the requirement of minimal coordinates $\genCoord(t)\in\RealNum^{\dimConfigSpace}$.
-Furthermore, applying linear dynamics in these coordinates may result in intrinsic singularities for the closed-loop.
-Recalling the satellite example from \autoref{sec:MotivationRigidBodyAttitude}, it should be clear that linear dynamics for the Euler angles would probably not be a good choice, also see \cite{Konz:AT} for further examples.
+Furthermore, applying linear dynamics in these coordinates may result in intrinsic singularities for the closed loop.
+Recalling the rigid body orientation example from \autoref{sec:MotivationRigidBodyAttitude}, it should be clear that linear dynamics for the Euler angles would probably not be a good choice, also see \cite{Konz:AT} for further examples.
 
-If linear dynamics are not a general choice, what \textit{is} a good choice for the closed-loop dynamics?
-This chapter motivates three approaches for designing a closed-loop for fully actuated systems which are each motivated by the underlying rigid body structure.
+If linear dynamics are not a good choice in general, what \textit{is} a good choice for the closed-loop dynamics?
+This chapter motivates three approaches for designing a closed loop for fully actuated systems which are each motivated by the underlying rigid body structure.
 In addition, the result will be extended to underactuated systems.
-Finally, the approach will be applied to several example systems including the tricopter (fully-actuated), the quadcopter (underactuated but flat) and the bicopter (underactuated and probably not flat).
+Finally, the approach will be applied to several example systems including the tricopter (fully actuated), the quadcopter (underactuated but flat) and the bicopter (underactuated and probably not flat).
 
 
 % In the next three sections we will motivate three possible answers which all share the structure

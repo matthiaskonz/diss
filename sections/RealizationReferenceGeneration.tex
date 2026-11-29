@@ -3,8 +3,8 @@ There are two ways for the user to interact with the multicopters: with a two-jo
 For each approach we need to generate reasonable reference values $(\rR, \RR, \vR, \wR, \vRd, \wRd)[k]$ for the multicopter controller.
 
 \paragraph{Euler angles and flat output.}
-For the vast majority of multicopter maneuvers it is tilted less than $45^\circ$, so a minimal parameterization with singularities outside this working domain is tolerable.
-A very popular parameterization for the rigid body attitude are the Euler angles in the roll-pitch-yaw convention $\tuple{\varepsilon} = [\rol, \pit, \yaw]^\top$:
+For the vast majority of maneuvers, the multicopter is tilted less than $45^\circ$, so a minimal parameterization with singularities outside this working domain is tolerable.
+A very popular parameterization for the rigid body attitude is the Euler angles in the roll-pitch-yaw convention $\tuple{\varepsilon} = [\rol, \pit, \yaw]^\top$:
 \begin{align}\label{eq:RealizationEulerAngles}
  \R(\tuple{\varepsilon}) \!=\!
  \begin{bmatrix}
@@ -44,7 +44,7 @@ The multicopter firmware includes a real-time trajectory generator for the corre
 It knows the current reference $\tuple{y}_\idxRef(t), \ldots, \tuple{y}^{(4)}_\idxRef(t)$ and, when receiving a new static setpoint $\tuple{y}_\idxRef(t+T) = \const$ with a given transition time $T$, it computes and evaluates interpolating polynomials of sufficient degree.
 The actual reference values $(\rR, \RR, \vR, \wR, \vRd, \wRd)[k]$ for the main rigid body controller are computed from \eqref{eq:RealizationQuatFlatness}, \eqref{eq:RealizationEulerAngles} and their derivatives.
 
-The set points are the standard command interface for the multicopter GUI on the groundstation PC.
+The set points are the standard command interface for the multicopter GUI on the ground-station PC.
 The results in \autoref{fig:TriManeuver42Result} and \autoref{fig:QuadManeuver42Result} which are discussed in the next section utilized these trajectories.
 
 \paragraph{Precomputed position trajectories.}
@@ -79,8 +79,8 @@ Instead a human pilot is tasked with controlling the multicopter with a two joys
 
 The parameters of the rigid body controller, see \autoref{chap:Ctrl}, are set as follows:
 The desired inertia coincides with the model inertia, i.e.\ $\mc = m, \Jc = \J, \sc=\tuple{0}$.
-The center of damping and stiffness coincides with the center of mass $\lc=\hc=\tuple{0}$.
-As previously discussed in \autoref{sec:DecouplingRigidBody}, this decouples the rotational part of the closed loop dynamics.
+The center of damping and stiffness coincide with the center of mass $\lc=\hc=\tuple{0}$.
+As previously discussed in \autoref{sec:DecouplingRigidBody}, this decouples the rotational part of the closed-loop dynamics.
 As the pilot is tasked with controlling the position, we set vanishing translational stiffness $\kc=0$ and damping $\dc=0$.
 For the particle-based approach (see \autoref{sec:CtrlApproachParticlesSingleBody}), this results in the trivial closed-loop dynamics $\rdd = \rRdd$ and the translational part of the explicit control law reads
 \begin{align}\label{eq:RealizationPilotTranslationControl}
@@ -112,7 +112,7 @@ In order to smooth the RC signals $\uRC$ and obtain the required derivatives at 
 \end{align}
 The filter coefficients $a_i$ are chosen to resemble a continuous Bessel filter with cutoff frequency $7\,\unit{Hz}$, see e.g.\ \cite[sec.\,13.1.3]{TietzeSchenk:Halbleiter-Schaltungstechnik}.
 A Bessel filter is characterized by having a maximally flat group delay, i.e.\ it preserves the time-domain shape of the signal in the passband (as opposed to a Butterworth filter, which preserves amplitude in the frequency domain).
-With increasing order, the IIR Bessel filter converges to a FIR Gaussian filter \cite[sec.\ 4.9.2]{Rabiner:DSP}.
+With increasing order, the IIR Bessel filter converges to an FIR Gaussian filter \cite[sec.\ 4.9.2]{Rabiner:DSP}.
 
 The actual implementation is the exact discretization of \eqref{eq:RealizationRCFilter}.
 \autoref{fig:RCFilter} shows the impulse response and application to a measured example RC-channel of the used Bessel filter and a corresponding Gaussian filter (window length 43).

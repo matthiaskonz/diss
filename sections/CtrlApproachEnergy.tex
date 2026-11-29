@@ -1,10 +1,10 @@
 \section{Approach 3: Inspired by total energy}\label{sec:CtrlApproachEnergy}
 The previous approaches for the design of a closed loop also motivated a formulation of total energy $\totalEnergyC$.
 Unfortunately, it only served as a Lyapunov function for a constant reference or for specific systems.
-In this section we like to motivate yet another approach for the design of a closed loop dynamics for the tracking problem which is based on the total energy as Lyapunov function.
+In this section we would like to motivate yet another approach for the design of a closed-loop dynamics for the tracking problem which is based on the total energy as Lyapunov function.
 
 \subsection{Overall structure}
-The general structure of this approach mostly motivated by \cite{Bullo:TrackingAutomatica}.
+The general structure of this approach is mostly motivated by \cite{Bullo:TrackingAutomatica}.
 
 \paragraph*{Total energy.}
 Initially we drop the rigid body structure of the system and only consider the coordinates $\sysCoord, \sysVel$ and their kinematic relation $\sysCoordd = \kinMat(\sysCoord) \sysVel$.
@@ -36,12 +36,12 @@ The second term vanishes if we require the transport map $\sysTransportMap$ to f
  \differentialR\potentialEnergyC = -\sysTransportMap^\top \differential\potentialEnergyC
  .
 \end{align}
-To tackle the first term we set the closed loop kinetics as
+To tackle the first term we set the closed-loop kinetics as
 \begin{align}\label{eq:CtrlApprochEnergyKineticsFirst}
  \sysInertiaMatC \sysVelEd + \tfrac{1}{2}\sysInertiaMatCd \sysVelE + \differential\potentialEnergyC = -(\sysDissMatC + \accCtrl{\mat{S}})\sysVelE.
 \end{align}
-with a positive definite damping matrix $\sysDissMatC \in \SymMatP(\dimConfigSpace)$ and a yet to define skew symmetric matrix $\accCtrl{\mat{S}} = -\accCtrl{\mat{S}}^\top \in \RealNum^{\dimConfigSpace\times\dimConfigSpace}$.
-Plugging the closed loop kinetics \eqref{eq:CtrlApprochEnergyKineticsFirst} and the requirement on the transport map \eqref{eq:ReqTransportMap} into the change of energy \eqref{eq:CtrlApprochEnergyBalanceOfEnergyFirst} we obtain
+with a positive definite damping matrix $\sysDissMatC \in \SymMatP(\dimConfigSpace)$ and a yet-to-be-defined skew-symmetric matrix $\accCtrl{\mat{S}} = -\accCtrl{\mat{S}}^\top \in \RealNum^{\dimConfigSpace\times\dimConfigSpace}$.
+Plugging the closed-loop kinetics \eqref{eq:CtrlApprochEnergyKineticsFirst} and the requirement on the transport map \eqref{eq:ReqTransportMap} into the change of energy \eqref{eq:CtrlApprochEnergyBalanceOfEnergyFirst} we obtain
 \begin{align}
  \totalEnergyCd = -\sysVelE^\top \sysDissMatC \sysVelE = -\norm[\sysDissMatC]{\sysVelE}^2.
 \end{align}
@@ -49,12 +49,12 @@ Since $\tdiff{t} \totalEnergyC$ is only negative semidefinite, we can only concl
 One may pursue the proof of attractiveness by adding a cross term as done in \cite[sec.\ 4.2]{Bullo:TrackingAutomatica}.
 
 \paragraph{Covariance of the closed loop.}
-The skew symmetric matrix $\accCtrl{\mat{S}}$ cancels out in the balance of energy, so is of no interest for tuning purposes.
+The skew-symmetric matrix $\accCtrl{\mat{S}}$ cancels out in the balance of energy, so it is of no interest for tuning purposes.
 Instead it is used to ensure that the closed loop \eqref{eq:CtrlApprochEnergyKineticsFirst} is \textit{covariant}, i.e.\ its definition is unchanged under a change of coordinates.
 While the stiffness force $\genForceStiffCoeffC{\LidxI} = \dirDiff{\LidxI} \potentialEnergyC$ and the dissipative force $\genForceDissCoeffC{\LidxI} = \sysDissMatCoeffC{\LidxI\LidxII} \sysVelCoeffE{\LidxII}$ are tensors, the inertia force $\genForceInertiaCoeffC{\LidxI} = \sysInertiaMatCoeffC{\LidxI\LidxII} \sysVelCoeffEd{\LidxII} + \tfrac{1}{2} \dirDiff{\LidxIII} \sysInertiaMatCoeffC{\LidxI\LidxII} \sysVelCoeff{\LidxIII} \sysVelCoeffE{\LidxII} + \accCtrl{S}_{\LidxI\LidxII} \sysVelCoeffE{\LidxII}$ is not.
 A universal way is to derive a transformation law and put it as an additional requirement for the closed loop.
 For this case here, this would still not lead to a unique definition for $\accCtrl{\mat{S}}$.
-However, regarding $\sysInertiaMatCoeffC{\LidxI\LidxII}$ as the coefficients of a Riemannian metric, there are the coefficients of the unique Levi Civita connection already encountered in \eqref{eq:DefConnCoeffL}:
+However, regarding $\sysInertiaMatCoeffC{\LidxI\LidxII}$ as the coefficients of a Riemannian metric, there are the coefficients of the unique Levi-Civita connection already encountered in \eqref{eq:DefConnCoeffL}:
 \begin{align}
  \ConnCoeffLC{\LidxI}{\LidxII}{\LidxIII} &= \tfrac{1}{2}\big( \partial_\LidxIII \sysInertiaMatCoeffC{\LidxI\LidxII} + \partial_\LidxII \sysInertiaMatCoeffC{\LidxI\LidxIII} - \partial_\LidxI \sysInertiaMatCoeffC{\LidxII\LidxIII} + \BoltzSym{\LidxV}{\LidxI}{\LidxII} \sysInertiaMatCoeffC{\LidxV\LidxIII} + \BoltzSym{\LidxV}{\LidxI}{\LidxIII} \sysInertiaMatCoeffC{\LidxV\LidxII} - \BoltzSym{\LidxV}{\LidxII}{\LidxIII} \sysInertiaMatCoeffC{\LidxV\LidxI} \big),
 \quad
@@ -115,7 +115,7 @@ This error potential obviously has the transport map $\sysTransportMap = \idMat[
 Furthermore it is reasonable to choose a constant dissipation matrix $\sysDissMatC \in \SymMatP(\dimConfigSpace)$.
 
 \paragraph{Joint PD-Control.}
-Choosing the desired inertia identical to the model inertia $\sysInertiaMatC = \sysInertiaMat$, which also implies $\ConnMatC = \ConnMat$, yields the closed loop kinetics
+Choosing the desired inertia identical to the model inertia $\sysInertiaMatC = \sysInertiaMat$, which also implies $\ConnMatC = \ConnMat$, yields the closed-loop kinetics
 \begin{align}
  \sysInertiaMat(\genCoord) \genCoordEdd + \ConnMat(\genCoord, \genCoordd) \genCoordEd + \sysDissMatC \genCoordEd + \sysStiffMatC \genCoordE = \tuple{0}.
 \end{align}
@@ -125,8 +125,8 @@ The resulting control law is
 \end{align} 
 This approach is commonly called \textit{joint proportional derivative controller} \cite[sec.\,9.1.1]{Slotine:AppliedNonlinearControl} or \textit{augmented PD control law} \cite[sec.\,4.5.3]{Murray:Robotic}, \cite[sec.\,8.2]{Spong:RobotModelingAndControl}.
 
-\paragraph{Computed torque.}
-Choosing the desired inertia as $\sysInertiaMatC = \idMat[{\dimConfigSpace}]$, which implies $\ConnMatC = \mat{0}$ leads to the closed loop kinetics
+\paragraph{Computed-torque method.}
+Choosing the desired inertia as $\sysInertiaMatC = \idMat[{\dimConfigSpace}]$, which implies $\ConnMatC = \mat{0}$ leads to the closed-loop kinetics
 \begin{align}
  \genCoordEdd + \sysDissMatC \genCoordEd + \sysStiffMatC \genCoordE = \tuple{0}.
 \end{align}
@@ -134,10 +134,10 @@ The resulting control law is
 \begin{align}
  \genForceImpressed = \sysInertiaMat(\genCoord) \big( \genCoordRdd - \sysDissMatC \genCoordEd - \sysStiffMatC \genCoordE \big) + \ConnMat(\genCoord, \genCoordd) \genCoordd.
 \end{align}
-This approach is commonly called \textit{computed torque} \cite[sec.\,4.5.2]{Murray:Robotic}, \cite[sec.\,9.1.2]{Slotine:AppliedNonlinearControl} or \textit{inverse dynamics control} \cite[sec.\,8.3]{Spong:RobotModelingAndControl}.
+This approach is commonly called the \textit{computed-torque method} \cite[sec.\,4.5.2]{Murray:Robotic}, \cite[sec.\,9.1.2]{Slotine:AppliedNonlinearControl} or \textit{inverse dynamics control} \cite[sec.\,8.3]{Spong:RobotModelingAndControl}.
 
 These well established approaches are contained within the derived framework.
-However, as argued in the introduction of this chapter, the use of the Euclidean metric \eqref{eq:EuclideanMetricPotential} only makes sense if the configuration space is indeed an Euclidean space.
+However, as argued in the introduction of this chapter, the use of the Euclidean metric \eqref{eq:EuclideanMetricPotential} only makes sense if the configuration space is indeed a Euclidean space.
 Application of this approach to e.g.\ the rigid body orientation would lead to quite awkward motion.
 
 
@@ -168,7 +168,7 @@ One can check by direct calculation that the following matrix also fulfills the 
  \sysTransportMap = \begin{bmatrix} \R^\top\RR & \wedOp\hc\,\R^\top\RR - \R^\top\RR \wedOp\hc \\ \mat{0} & \R^\top\RR \end{bmatrix}.
 \end{align}
 }.
-The potential $\potentialEnergyC$ and the resulting force $\genForceStiffC = \differential \potentialEnergyC $ coincides with the ones given for the previous approaches, already explicitly stated in \eqref{eq:GenForceStiffRigidBodyCtrl}.
+The potential $\potentialEnergyC$ and the resulting force $\genForceStiffC = \differential \potentialEnergyC $ coincide with the ones given for the previous approaches, already explicitly stated in \eqref{eq:GenForceStiffRigidBodyCtrl}.
 % \begin{align}\label{eq:TransportMapRigidBody}
 %  \differentialR \potentialEnergyC = \tpdiff[\dot{\potentialEnergyC}]{\bodyVelR{}{}}
 %  = -(\Ad{\bodyHomoCoord{}{}^{-1}\bodyHomoCoordR{}{}})^\top \tpdiff[\dot{\potentialEnergyC}]{\bodyVel{}{}}
@@ -187,17 +187,17 @@ The potential $\potentialEnergyC$ and the resulting force $\genForceStiffC = \di
 % \end{align}
 
 \paragraph{Damping.}
-Using the same damping matrix $\sysDissMatC = \veeMatOp\bodyDissMatCp{}{}$ with $\bodyDissMatCp{}{} \in \SymMatP(4)$ as with the body based approach, we find the same damping force $\genForceDissC$ as is \eqref{eq:RBCtrlBodyDiss}. 
+Using the same damping matrix $\sysDissMatC = \veeMatOp\bodyDissMatCp{}{}$ with $\bodyDissMatCp{}{} \in \SymMatP(4)$ as with the body-based approach, we find the same damping force $\genForceDissC$ as in \eqref{eq:RBCtrlBodyDiss}. 
 
 \paragraph{Inertia.}
-Using the same inertia matrix as for the body based approach $\sysInertiaMatC = \veeMatOp\bodyInertiaMatCp{}{}$ with $\bodyInertiaMatCp{}{} \in \SymMatP(4)$ we find the controlled inertial force $\genForceInertiaC$ as
+Using the same inertia matrix as for the body-based approach $\sysInertiaMatC = \veeMatOp\bodyInertiaMatCp{}{}$ with $\bodyInertiaMatCp{}{} \in \SymMatP(4)$ we find the controlled inertial force $\genForceInertiaC$ as
 \begin{align}\label{eq:RBCtrlEnergy}
  \genForceInertiaC
  &= \underbrace{\begin{bmatrix} \mc \idMat[3] & \!\!\mc (\wedOp\sc)^\top \\ \mc \wedOp\sc & \Jc \end{bmatrix}}_{\sysInertiaMatC} \underbrace{\begin{bmatrix} \vEd \\ \wEd \end{bmatrix}}_{\sysVelEd}
  +  \underbrace{\begin{bmatrix} \mc \wedOp\w & -\mc \wedOp\w \wedOp\sc \\ \mc \wedOp\sc \wedOp\w & \wedOp(\wedMatOp\Jc\,\w) \end{bmatrix}}_{\ConnMatC(\sysVel) = -\ConnMatC^\top\!(\sysVel)} \underbrace{\begin{bmatrix} \vE \\ \wE \end{bmatrix}}_{\sysVelE}.
 \end{align}
-This result is similar to the previous body based approach \eqref{eq:ClosedLoopRBApproach2}, only differing by replacing $\ConnMatC(\sysVel)$ with $\ConnMatC(\sysVelE)$.
-Consequently with this approach the closed loop dynamics are not autonomous.
+This result is similar to the previous body-based approach \eqref{eq:ClosedLoopRBApproach2}, only differing by replacing $\ConnMatC(\sysVel)$ with $\ConnMatC(\sysVelE)$.
+Consequently with this approach the closed-loop dynamics are not autonomous.
 
 \paragraph{Total energy.}
 The total error energy from \eqref{eq:DefTotalErrorEnergy} for the controlled free rigid body is
@@ -266,7 +266,7 @@ Assigning stiffness, damping and inertia $\bodyStiffMatCp{\BidxI}{\BidxII}, \bod
 Note that the body matrices do not have to be positive definite, only the resulting system matrices and the potential have to be positive definite to ensure stability.
 
 \begin{RedBox}
-Overall, the desired controlled system for the energy based approach takes the form
+Overall, the desired controlled system for the energy-based approach takes the form
 \begin{subequations}\label{eq:CtrlApproachEnergyRBS}
 \begin{align}
  \genForceInertiaC + \genForceDissC + \genForceStiffC = \tuple{0}
@@ -305,7 +305,7 @@ The total error energy $\totalEnergyC$ is a Lyapunov function for any feasible r
 
 \paragraph{Transport map.}
 The potential $\potentialEnergyC$ and the resulting force $\differential \potentialEnergyC$ are identical to the previous approaches, see e.g.\ \eqref{eq:GenForceStiffControlParticles}.
-For this energy based approach we require the existence of a transport map.
+For this energy-based approach we require the existence of a transport map.
 The condition \eqref{eq:ReqTransportMap} for the transport map $\sysTransportMap$ with the given potential \eqref{eq:GenForceStiffControlEnergy} may be expanded to
 \begin{align}
 %\sum_{\BidxI, \BidxII} \big( \bodyJac{\BidxI}{\BidxII}(\sysCoord) \sysTransportMap(\sysCoord, \sysCoordR) - \Ad{\bodyHomoCoord{\BidxI}{\BidxII}^{-1}(\sysCoord)\, \bodyHomoCoord{\BidxI}{\BidxII}(\sysCoordR)} \bodyJac{\BidxI}{\BidxII}(\sysCoordR)\big)^\top \bodyGenForceStiffC{\BidxI}{\BidxII}(\sysCoord, \sysCoordR) &= \tuple{0}.
@@ -313,4 +313,4 @@ The condition \eqref{eq:ReqTransportMap} for the transport map $\sysTransportMap
 \end{align}
 with the shorthand notation $\bodyHomoCoordE{\BidxI}{\BidxII} = \bodyHomoCoord{\BidxI}{\BidxII}^{-1}(\sysCoordR) \bodyHomoCoordE{\BidxI}{\BidxII}(\sysCoord)$ and $\bodyJacR{\BidxI}{\BidxII} = \bodyJac{\BidxI}{\BidxII}(\sysCoordR)$.
 There is no general solution for this, the transport map $\sysTransportMap$ has to be computed for each example individually.
-A major caveat of this approach is that there is no general guaranty on the existence of a transport map.
+A major caveat of this approach is that there is no general guarantee on the existence of a transport map.

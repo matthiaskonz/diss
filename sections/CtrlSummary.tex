@@ -33,12 +33,12 @@ Given these ingredients, we may use the rules from \autoref{sec:RBSParameterizat
 The computation of the model kinetics $\sysInertiaMat \sysVeld + \sysForce = \sysInputMat \sysInput$ from the kinematic terms $\{\bodyHomoCoord{\BidxI}{\BidxII}, \bodyJac{\BidxI}{\BidxII}, \bodyJacd{\BidxI}{\BidxII}\}$ and the constitutive parameters $\{\bodyInertiaMat{0}{\BidxII}, \bodyDissMat{\BidxI}{\BidxII}, \bodyStiffMat{\BidxI}{\BidxII}, \bodyHomoCoord{\BidxI}{\BidxII}_0\}$ and $\gravityAcc$ was already summarized in \autoref{sec:MechRBSSummary}.
 
 \item \textbf{Desired kinetics.}
-The terms $\sysInertiaMatC, \sysForceC$ of the desired kinetics $\sysInertiaMatC\sysVeld + \sysForceC=\tuple{0}$ are computed by the particle based approach \eqref{eq:CtrlApproachParticles}, the body based approach \eqref{eq:CtrlApproachBody} or the energy based approach \eqref{eq:CtrlApproachEnergyRBS}.
+The terms $\sysInertiaMatC, \sysForceC$ of the desired kinetics $\sysInertiaMatC\sysVeld + \sysForceC=\tuple{0}$ are computed by the particle-based approach \eqref{eq:CtrlApproachParticles}, the body-based approach \eqref{eq:CtrlApproachBody} or the energy-based approach \eqref{eq:CtrlApproachEnergyRBS}.
 In each case they are completely determined by the kinematic terms $\{\bodyHomoCoord{\BidxI}{\BidxII}, \bodyJac{\BidxI}{\BidxII}, \bodyJacd{\BidxI}{\BidxII}\}$, the desired rigid body parameters $\{\bodyInertiaMatC{\BidxI}{\BidxII}, \bodyDissMatC{\BidxI}{\BidxII}, \bodyStiffMatC{\BidxI}{\BidxII}\}$ and the reference trajectory $t\mapsto(\sysCoordR, \sysVelR, \sysVelRd)(t)$.
 Only the energy-based approach additionally requires a transport map $\sysTransportMap$.
 
-Furthermore, these ingredients determine the total energy $\totalEnergyC$ that may be regarded as a metric of how good the tracking task is fulfilled.
-For the energy based approach it is a Lyapunov function.
+Furthermore, these ingredients determine the total energy $\totalEnergyC$ that may be regarded as a metric of how well the tracking task is fulfilled.
+For the energy-based approach it is a Lyapunov function.
 
 \item \textbf{Compute controller.}
 The actual control $\sysInput = \sysInput_0$ is computed from the model and the desired kinematics as discussed in \autoref{sec:CtrlUnderactuated}.
@@ -51,15 +51,15 @@ For a given left complement $\sysInputMatLComp$ we may also compute the matching
 
 
 % We have proposed three approaches for a control law for rigid body systems.
-% Each of them formulated a sightly different template for the desired closed loop dynamics.
+% Each of them formulated a sightly different template for the desired closed-loop dynamics.
 % The actual control law results from its combination with the model dynamics.
 % For a fully actuated system the desired closed loop is achieved exactly.
-% For an underactuated system or in the presence of input constraints one achieves closed loop dynamics that are ``as close as possible`` to the desired dynamics in the sense that the resulting acceleration differs in the least squares sense.
+% For an underactuated system or in the presence of input constraints one achieves closed-loop dynamics that are ``as close as possible`` to the desired dynamics in the sense that the resulting acceleration differs in the least squares sense.
 
 % The implementation of the controller is determined by the rigid body parameterization $\bodyHomoCoord{\BidxI}{\BidxII}(\sysCoord)$, the kinematics $\sysCoordd = \kinMat(\sysCoord) \sysVel$ and the \textit{desired} constitutive parameters $\bodyInertiaMatC{\BidxI}{\BidxII}$, $\bodyDissMatC{\BidxI}{\BidxII}$, $\bodyStiffMatC{\BidxI}{\BidxII}$.
 % It is crucial to note that the resulting controlled system is invariant to the chosen coordinates $\sysCoord, \sysVel$ in the same way as the system model:
-% Though the describing equations depend explicitly on the coordinates, the resulting motion of the closed loop system is the same for any choice of coordinates.
-% This can be validated by checking the covariance of the closed loop equations.
+% Though the describing equations depend explicitly on the coordinates, the resulting motion of the closed-loop system is the same for any choice of coordinates.
+% This can be validated by checking the covariance of the closed-loop equations.
 
 % What does affect the motion of the controlled system are the constitutive parameters, i.e. the values within $\bodyInertiaMatC{\BidxI}{\BidxII}$, $\bodyDissMatC{\BidxI}{\BidxII}$, $\bodyStiffMatC{\BidxI}{\BidxII}$.
 % These are associated with the rigid bodies and are completely independent of the system coordinates.
@@ -125,7 +125,7 @@ For a given left complement $\sysInputMatLComp$ we may also compute the matching
 %    \sysInertiaMat \sysVeld + \underbrace{\gyroForce + \genForceImpressed}_{\sysForce} = \sysInputMat \sysInput
 %   \end{align}
 %  \end{subequations}\end{itemize}
-%  \item Closed loop template
+%  \item Closed-loop template
 %  \begin{itemize}\begin{subequations}
 %   \item The template is computed from the body configurations $\bodyHomoCoord{\BidxI}{\BidxII}$, the body Jacobians $\bodyJac{\BidxI}{\BidxII}$ and the control parameters $\bodyStiffMatCp{\BidxI}{\BidxII}, \bodyDissMatCp{\BidxI}{\BidxII}, \bodyInertiaMatCp{\BidxI}{\BidxII}$:
 %   \begin{align}
@@ -159,14 +159,14 @@ For a given left complement $\sysInputMatLComp$ we may also compute the matching
 %   \\
 %    \gyroForceC &= \ConnMatC \sysVelE - \sysInertiaMatC(\sysTransportMap\sysVelRd + \sysTransportMapd\sysVelR),
 %   \end{align}
-%   \item The desired closed loop kinetics are
+%   \item The desired closed-loop kinetics are
 %   \begin{align}
 %    \sysInertiaMatC \sysVeld + \underbrace{\gyroForceC + \genForceDissC + \genForceStiffC}_{\sysForceC} = \tuple{0}
 %   \end{align}
 %  \end{subequations}\end{itemize}
 %  \item Control law:
 %  \begin{itemize}\begin{subequations}
-%   \item For the fully actuated case, the desired closed loop is realized by  
+%   \item For the fully actuated case, the desired closed-loop is realized by  
 %   \begin{align}
 %    \sysInput = \sysInputMat^{-1} (\sysForce - \sysInertiaMat \sysInertiaMatC^{-1}\sysForceC)
 %   \end{align}

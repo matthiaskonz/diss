@@ -1,4 +1,4 @@
-\chapter{Summary and Conclusions}
+\chapter{Summary and conclusions}
 
 \paragraph{Summary.}
 This treatise has presented a comprehensive, unified framework for the modeling and tracking control of general rigid body systems.
@@ -10,9 +10,9 @@ These are the established inertia parameters (total mass, center of mass, and mo
 While suitable closed-loop dynamics for a static reference are evident, natural closed-loop dynamics for tracking an accelerated reference trajectory are not.
 This work presented three possible formulations, motivated by a particle distribution, the individual rigid bodies, and the total error energy.
 For fully actuated systems, the desired closed-loop dynamics can be realized exactly.
-For the case of underactuated systems or the presence of input inequality constraints, a static optimization approach inspired by Gauss' principle of least constraint still leads to an explicit control law.
+For the case of underactuated systems or the presence of input inequality constraints, a static optimization approach inspired by Gauss's principle of least constraint still leads to an explicit control law.
 
-The proposed modeling and control approach is demonstrated and discussed using academic examples such as a prismatic joint, a rotary joint, or the PVTOL.
+The proposed modeling and control approach is demonstrated and discussed using academic examples such as a prismatic joint, a revolute joint, or the PVTOL.
 However, the true benefit of a systematic framework becomes apparent for larger systems whose equations of motion are far too cumbersome to be analyzed individually.
 The examples of a 6-DoF robotic arm and a bicopter concept were discussed through simulation results.
 Finally, the practical feasibility was demonstrated through flight tests with the custom-developed tricopter and quadcopter while tracking aerobatic maneuvers.
@@ -20,8 +20,8 @@ Finally, the practical feasibility was demonstrated through flight tests with th
 %\clearpage
 
 \paragraph{Contribution.}
-This work did not pursue a singular goal, but rather reviewed the path to the control of generic rigid body systems.
-Despite the rich existing literature on the subject, this work offeres a different point of view and contributes some new concepts to this field:
+This work did not pursue a single goal, but rather reviewed the path to the control of generic rigid body systems.
+Despite the rich existing literature on the subject, this work offers a different point of view and contributes some new concepts to this field:
 
 \begin{itemize}
 \item \textit{Coordinates in mechanics:}
@@ -37,7 +37,7 @@ Many of these tools, such as the directional derivative, the Hessian matrix, or 
 \item \textit{Rigid body damping and stiffness:}
 While inertia is arguably the most crucial part of kinetics, this work investigated damping and stiffness with equal focus.
 It was shown that any constellation of linear springs between two rigid bodies can be represented by a potential with 10 parameters that are defined completely analogously to the established inertia parameters.
-From the point of view of this text, if the very established formulation of the rigid body kinetic energy in terms of total mass, center of mass, and moment of inertia is standard, then the proposed formulation of the stiffness potential in terms of total stiffness, center of stiffness, and moment of stiffness should be equally standard.
+From the point of view of this text, if the well-established formulation of the rigid body kinetic energy in terms of total mass, center of mass, and moment of inertia is standard, then the proposed formulation of the stiffness potential in terms of total stiffness, center of stiffness, and moment of stiffness should be equally standard.
 
 The rigid body potential can generally be useful as a natural cost function for optimization problems over $\SpecialEuclideanGroup(3)$, e.g.\ in an extension of Wahba's problem that is omnipresent in navigation.
 
@@ -57,24 +57,24 @@ One may also regard the results of this part as one possible answer to the quest
 
 \item \textit{Control of underactuated systems.}
 For the case of underactuated systems and/or input constraints, this work proposed an optimization scheme for the system acceleration to be as close as possible to the acceleration computed by the closed-loop template in the sense of minimizing the Gaussian constraint.
-This essentially yields a control law for any rigid body system, though stability must be analysed and tuned for each system individually.
+This essentially yields a control law for any rigid body system, though stability must be analyzed and tuned for each system individually.
 Simulation results with the PVTOL and the bicopter, as well as the actual flight tests with the quadcopter show the feasibility of this approach.
 For each of these cases, it was crucial to allow for inertial and stiffness cross-couplings, parameterized by distinct values for the center of mass and center of stiffness, as introduced above in the rigid body potential.
 
 \item \textit{Multicopter realization.}
-While the focus of this treatise is clearly the theory of rigid body control, the experimental realization of the tricopter and quadcopter is equally challenging.
-The fifth chapter shows just an excerpt of the many little topics that have to be addressed until they may be used as a test bench for rigid body dynamics.
+While the focus of this treatise is clearly the theory of rigid body control, the experimental realization of the tri and quadcopter is equally challenging.
+The fifth chapter shows just an excerpt of the practical issues that have to be addressed until they may be used as a test bench for rigid body dynamics.
 
 \end{itemize}
 
 
 \paragraph{Conclusions, open questions and possible extensions.}
 This work advocated for a parameterization $(\sysCoord, \kinMat(\sysCoord) \sysVel) \in \Tangent \configSpace$ using (possibly) redundant configuration coordinates $\sysCoord \in \configSpace \subseteq \RealNum^\numCoord$ and minimal velocity coordinates $\sysVel \in \RealNum^\dimConfigSpace$.
-While the Whitney embedding theorem states that any smooth manifold may be globally embedded in $\RealNum^\numCoord$, a remaining question is when it is possible to find a $\kinMat(\sysCoord)$ such that this parameterization is global.
+While the Whitney embedding theorem states that any smooth manifold may be globally embedded in $\RealNum^\numCoord$, a remaining question is when it is possible to find an $\kinMat(\sysCoord)$ such that this parameterization is global.
 For the rigid body examples in this work we had a configuration space $\configSpace \subseteq (\SpecialEuclideanGroup(3))^\numRigidBodies$ and always found a global parameterization.
 An obvious counterexample is the 2-sphere $\Sphere^2$, for which the hairy ball theorem implies that it is impossible to find global, minimal velocity coordinates.
 This motivates the conjecture that a global parameterization is only possible if the configuration space is also a Lie group.
-For these systems, one may resort to the general constraints from \autoref{sec:MechGenConstraints}.
+For systems whose configuration space is not a Lie group, one may resort to the general constraints from \autoref{sec:MechGenConstraints}.
 
 The control task was addressed by defining geometrically inspired closed-loop dynamics and deriving the actual control law through static optimization.
 %In each of the three cases, the closed-loop dynamics were derived from distinct energy functions.
@@ -83,11 +83,11 @@ The motivated rigid body energy formulations could be useful as cost functions t
 In essence, this work gives one possible answer to the question: ``What is a natural potential with adjustable weights on the given configuration manifold $\configSpace \subseteq (\SpecialEuclideanGroup(3))^\numRigidBodies$?''
 
 The most crucial open question concerning the proposed control is the question of stability.
-While the proposed energy-based control approach guaranteed stability of an arbitrary accelerated reference trajectory, the total energy of the particle and body-based approaches could only guarante stability of a constant reference.
+While the proposed energy-based control approach guaranteed stability of an arbitrary accelerated reference trajectory, the total energy of the particle- and body-based approaches could only guarantee stability of a constant reference.
 
 The three proposed control approaches lead to identical terms for the stiffness, which resemble a force that may result from an actual mechanical model.
 The difference in the approaches is in the inertial part: 
-In the modelling part, we showed that the sum of inertial and gravitational force may be derived from a modified kinetic energy $\kineticEnergyInertial = \sumParticles \tfrac{1}{2} \particleMass{\PidxI} \norm[]{\particlePosd{\PidxI} - \gravityAcc t}^2$ i.e., the square of a metric that measures how much the system deflects from its natural motion, the free fall.
+In the modeling part, we showed that the sum of inertial and gravitational force may be derived from a modified kinetic energy $\kineticEnergyInertial = \sumParticles \tfrac{1}{2} \particleMass{\PidxI} \norm[]{\particlePosd{\PidxI} - \gravityAcc t}^2$ i.e., the square of a metric that measures how much the system deflects from its natural motion, the free fall.
 For the control part, this motivated using the same metric, but replacing free fall with the reference motion.
 Unfortunately, Galilean gravity only gives the answer for homogeneous and constant acceleration, so the extension to a general reference motion is not obvious.
 %Some more physical insight, like Newtonian gravity or general relativity might be of interest here. 

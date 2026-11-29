@@ -30,14 +30,14 @@ As the next best thing we can get as close as possible by formulation of the fol
  \end{array}.
 \end{align}
 Note that we also replaced the particle masses $\particleMass{\PidxI}$ by \textit{desired masses} $\particleMassC{\PidxI}$ as additional design parameters.
-This will turn out crucial for control of underactuated systems.
+This will turn out to be crucial for control of underactuated systems.
 
 % But we can get as close as possible in the sense of minimizing the corresponding Gaussian with the free particle acceleration $\particlePosdd{\PidxI}^{\idxText{F}}$ given by \eqref{eq:MotivationGaussianCtrl}.
 % The desired closed loop is then completely determined by the minimization problem
 
 \paragraph{The controlled system.}
 The constrained problem \eqref{eq:CtrlGaussPrinciple} can be transformed to an unconstrained one by formulating the particle accelerations $\particlePosdd{\PidxI} = \particlePosdd{\PidxI}(\sysCoord, \sysVel, \sysVeld)$, $\PidxI=1\ldots\numParticles$ in terms of minimal acceleration coordinates $\sysVeld$.
-Analogous, let the reference particle positions be formulated in terms of the reference coordinates $\sysCoordR, \sysVelR, \sysVelRd$, i.e.\ $\particlePosR{\PidxI} = \particlePos{\PidxI}(\sysCoordR)$, $\particlePosRd{\PidxI} = \particlePosd{\PidxI}(\sysCoordR, \sysVelR)$, $\particlePosRdd{\PidxI} = \particlePosdd{\PidxI}(\sysCoordR, \sysVelR, \sysVelRd)$, and the position error $\particlePosE{\PidxI} = \particlePosE{\PidxI}(\sysCoord, \sysCoordR) = \particlePos{\PidxI}(\sysCoord) - \particlePos{\PidxI}(\sysCoordR)$, etc..
+Analogously, let the reference particle positions be formulated in terms of the reference coordinates $\sysCoordR, \sysVelR, \sysVelRd$, i.e.\ $\particlePosR{\PidxI} = \particlePos{\PidxI}(\sysCoordR)$, $\particlePosRd{\PidxI} = \particlePosd{\PidxI}(\sysCoordR, \sysVelR)$, $\particlePosRdd{\PidxI} = \particlePosdd{\PidxI}(\sysCoordR, \sysVelR, \sysVelRd)$, and the position error $\particlePosE{\PidxI} = \particlePosE{\PidxI}(\sysCoord, \sysCoordR) = \particlePos{\PidxI}(\sysCoord) - \particlePos{\PidxI}(\sysCoordR)$, etc.
 With this, the solution of \eqref{eq:CtrlGaussPrinciple} can be computed from
 \begin{align}
  \pdiff[\GaussianConstraintC]{\sysVelCoeffd{\LidxI}}
@@ -94,7 +94,7 @@ So we can rewrite \eqref{eq:SolCtrlGaussPrinciple} as
 \end{multline}
 
 \paragraph{Total energy.}
-Having a definition for a kinetic energy $\kineticEnergyC$ and a potential energy $\potentialEnergyC$ it is worth investigating the total energy $\totalEnergyC = \kineticEnergyC + \potentialEnergyC$ and its change along the solutions of closed loop \eqref{eq:SolCtrlGaussPrincipleExplicit}.
+Having a definition for a kinetic energy $\kineticEnergyC$ and a potential energy $\potentialEnergyC$ it is worth investigating the total energy $\totalEnergyC = \kineticEnergyC + \potentialEnergyC$ and its change along the solutions of the closed loop \eqref{eq:SolCtrlGaussPrincipleExplicit}.
 Using the substitutions defined in \eqref{eq:CtrlGaussPrincipleForces} and $\mat{\varPsi}(\sysCoord, \sysCoordR) \in \RealNum^{\dimConfigSpace\times\dimConfigSpace}$ defined through $\sysInertiaMatCoeffC{\LidxI\LidxII}'(\sysCoord, \sysCoordR) = \varPsi_{\LidxI}^{\LidxV}(\sysCoord, \sysCoordR) \sysInertiaMatCoeffC{\LidxV\LidxII}(\sysCoord)$ we have
 \begin{align}
  \totalEnergyC &= \overbrace{\tfrac{1}{2} \sysInertiaMatCoeffC{\LidxI\LidxII}(\sysCoord) \sysVelCoeff{\LidxI} \sysVelCoeff{\LidxII}
@@ -256,15 +256,15 @@ or more explicitly
  - \begin{bmatrix} \mc\RE^\top\wedOp(\wR) & -\mc\RE^\top\wedOp(\wR)\wedOp(\sc) \\ \mc\wedOp(\sc)\RE^\top\wedOp(\wR) & \wedMatOp(\RE^\top\wedOp(\wR)\veeMatOp(\Jc))\RE^\top \end{bmatrix}  \begin{bmatrix} \vR \\ \wR \end{bmatrix}
 \end{align}
 \end{subequations}
-The closed loop kinetic equation is $\genForceInertiaC + \genForceDissC + \genForceStiffC = \tuple{0}$ and the actual controller can be solved by combining this with the model kinetics.
+The closed-loop kinetic equation is $\genForceInertiaC + \genForceDissC + \genForceStiffC = \tuple{0}$ and the actual controller can be solved by combining this with the model kinetics.
 The total energy $\totalEnergyC = \kineticEnergyC + \potentialEnergyC$ can be obtained from \eqref{eq:CtrlApproachParticleRBEnergies}.
 Even though it contains more structure than the general approach above, it still is not a Lyapunov function for arbitrary reference trajectories.
 
 The closed loop contains 30 tuning parameters within the matrices $\bodyInertiaMatCp{}{}$, $\bodyDissMatCp{}{}$, $\bodyStiffMatCp{}{} \in \SymMatP(4)$.
-The characteristic polynomial of the first order approximation of the system about any constant configuration $\sysCoordR=\const$ is $\det(\bodyInertiaMatC{}{} \lambda^2 + \bodyDissMatC{}{} \lambda + \bodyStiffMatC{}{})$ where $\bodyInertiaMatC{}{} = \veeMatOp(\bodyInertiaMatCp{}{})$, etc..
-In contrast to this, the characteristic polynomial resulting from the computed torque method (see \autoref{sec:ComputedTorque}) for this system is $\det(\idMat[6] \lambda^2 + \mat{K}_1 \lambda + \mat{K}_2)$, which has $\dimConfigSpace(\dimConfigSpace+1) = 42$ tuning parameters within the matrixes $\mat{K}_1,\mat{K}_2\in\SymMatP(6)$.
+The characteristic polynomial of the first-order approximation of the system about any constant configuration $\sysCoordR=\const$ is $\det(\bodyInertiaMatC{}{} \lambda^2 + \bodyDissMatC{}{} \lambda + \bodyStiffMatC{}{})$ where $\bodyInertiaMatC{}{} = \veeMatOp(\bodyInertiaMatCp{}{})$, etc..
+In contrast to this, the characteristic polynomial resulting from the computed-torque method (see \autoref{sec:ComputedTorque}) for this system is $\det(\idMat[6] \lambda^2 + \mat{K}_1 \lambda + \mat{K}_2)$, which has $\dimConfigSpace(\dimConfigSpace+1) = 42$ tuning parameters within the matrices $\mat{K}_1,\mat{K}_2\in\SymMatP(6)$.
 A possible generalization of the rigid body potential $\potentialEnergyC$ which works with all $\tfrac{1}{2}n(n+1) = 21$ tuning parameters in a matrix $\bodyStiffMatC{}{} \in \SymMatP(6)$ is given in \autoref{sec:GenRigidBodyPotential}.
-Unfortunatly, this generalization breaks the symmetry and has no obvious physical interpretation.
+Unfortunately, this generalization breaks the symmetry and has no obvious physical interpretation.
 Therefore, it will not be used in this work.
 
 % \paragraph{Total energy.}
@@ -313,7 +313,7 @@ Therefore, it will not be used in this work.
 
 \subsection{Rigid body systems}\label{sec:CtrlApproachParticlesRBS}
 Let the particles belong to a system of $\numRigidBodies$ rigid bodies with the body configurations $\bodyHomoCoord{\BidxI}{\BidxII}$ as discussed in \autoref{sec:RBSRigidBodySys}.
-The potential energy from \eqref{eq:SolCtrlGaussPrinciple} may be formulated as $\potentialEnergyC = \sum_{\BidxII=1}^{\numRigidBodies} \tfrac{1}{2} \norm[\bodyStiffMatCp{0}{\BidxII}]{\big(\bodyHomoCoord{0}{\BidxII} - \bodyHomoCoordR{0}{\BidxII}\big)^\top}^2$ with a body stiffness matrices $\bodyStiffMatCp{0}{\BidxII}$ for each body.
+The potential energy from \eqref{eq:SolCtrlGaussPrinciple} may be formulated as $\potentialEnergyC = \sum_{\BidxII=1}^{\numRigidBodies} \tfrac{1}{2} \norm[\bodyStiffMatCp{0}{\BidxII}]{\big(\bodyHomoCoord{0}{\BidxII} - \bodyHomoCoordR{0}{\BidxII}\big)^\top}^2$ with body stiffness matrices $\bodyStiffMatCp{0}{\BidxII}$ for each body.
 This potential only captures stiffness w.r.t.\ the absolute configurations $\bodyHomoCoord{0}{\BidxII}$.
 Depending on the control objective it may be equally reasonable to consider a stiffness associated with the relative configurations $\bodyHomoCoord{\BidxI}{\BidxII}$ as illustrated in \autoref{fig:DoublePendulumPotentials}.
 \begin{figure}[ht]
@@ -358,7 +358,7 @@ With the shorthand notations $\bodyHomoCoordE{\BidxI}{\BidxII} = \bodyHomoCoordE
 
 Plugging this into the original definition of the closed loop \eqref{eq:CtrlGaussPrincipleForces} we find:
 \begin{RedBox}
-The desired closed loop system for the particle based approach is given by 
+The desired closed-loop system for the particle-based approach is given by 
 \begin{subequations}\label{eq:CtrlApproachParticles}
 \begin{align}
  \genForceInertiaC + \genForceDissC + \genForceStiffC = \tuple{0}

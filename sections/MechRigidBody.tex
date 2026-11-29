@@ -33,41 +33,41 @@
 % }
 
 \section{A single free rigid body}\label{sec:RB}
-Established textbooks on physics (e.g.\ \cite[chap. 4]{Goldstein:ClassicalMechanics}, \cite[§31]{Landau:Mechanics} or \cite[§44]{Boltzmann:PrincipeDerMechanik}) define a \textit{rigid body} as a system of a \textit{finite} number $\numParticles$ particles such that the distances $d_{\PidxI\PidxII} = \norm{\particlePos{\PidxI} - \particlePos{\PidxII}}$ between their positions $\particlePos{\PidxI}$ are constant.
+Established textbooks on physics (e.g.\ \cite[ch.\ 4]{Goldstein:ClassicalMechanics}, \cite[§31]{Landau:Mechanics} or \cite[§44]{Boltzmann:PrincipeDerMechanik}) define a \textit{rigid body} as a system of a \textit{finite} number $\numParticles$ particles such that the distances $d_{\PidxI\PidxII} = \norm{\particlePos{\PidxI} - \particlePos{\PidxII}}$ between their positions $\particlePos{\PidxI}$ are constant.
 Textbooks that are more focused on engineering like \cite[sec.\ 8, § 1]{Hamel:TheoretischeMechanik}, \cite[sec.\ 4.1]{Bremer:ElasticMultibodyDynamics} or \cite[sec.\ 6.1.1]{Schwertassek:MultibodySystems} rather define a rigid body as a rigid volume over which mass is continuously distributed.
 Both modeling assumptions eventually lead to the same equations of motion when using the same generalized coordinates.
 They differ in the computation of the inertial parameters of total mass, center of mass and moment of inertia:
 The physics perspective uses a finite sum over the particles, whereas the engineering point of view requires an integral over the body volume.
 This work will consider a finite number of particles.
 
-In contrast to the sources mentioned above, this section will investigate apart from inertia and gravitation, also stiffness and damping for a rigid body.
-In particular, for the latter two parts, the model of concentrated particles is more intuitive in the author's humble opinion.
+In contrast to the sources mentioned above, apart from rigid-body inertia and gravitation, this section also investigates stiffness and damping.
+In particular, for the latter two parts, the model of concentrated particles is more intuitive in the author's view.
 
 
 \subsection{Coordinates}
 \begin{figure}[ht]
  \centering
  \input{graphics/RBCoordinates.pdf_tex}
- \caption{body fixed frame and particle positions}
+ \caption{Body-fixed frame and particle positions}
  \label{fig:RigidBodyIllustration}
 \end{figure}
 
-\paragraph*{Body fixed frame.}
-A common approach for modeling the rigid body (used in all sources above) is the use of a \textit{body fixed frame}.
-This is the choice of a position $\r\in \RealNum^3$ and a triple of orthonormal, right handed vectors $[\Rx,\Ry,\Rz] = \R \in \SpecialOrthogonalGroup(3)$ which are rigidly attached to the body, i.e.\ move with it, see \autoref{fig:RigidBodyIllustration}.
+\paragraph*{Body-fixed frame.}
+A common approach for modeling the rigid body (used in all sources above) is the use of a \textit{body-fixed frame}.
+This is the choice of a position $\r\in \RealNum^3$ and a triple of orthonormal, right-handed vectors $[\Rx,\Ry,\Rz] = \R \in \SpecialOrthogonalGroup(3)$ which are rigidly attached to the body, i.e.\ move with it, see \autoref{fig:RigidBodyIllustration}.
 With this, the position of any particle of the body may then be written as
 \begin{align}\label{eq:RBParticlePos}
  \particlePos{\PidxI} = \r + \R \particleBodyPos{\PidxI}, \quad \PidxI=1,\ldots,\numParticles
 \end{align}
-where the relative particle positions $\particleBodyPos{\PidxI} \in \RealNum^3$ to the body fixed frame are \textit{constant}.
-Consequently, the motion of the rigid body is completely captured by the position $\r(t) \in \RealNum^3$ and orientation $\R(t) \in \SpecialOrthogonalGroup(3)$ of the body fixed frame.
+where the relative particle positions $\particleBodyPos{\PidxI} \in \RealNum^3$ to the body-fixed frame are \textit{constant}.
+Consequently, the motion of the rigid body is completely captured by the position $\r(t) \in \RealNum^3$ and orientation $\R(t) \in \SpecialOrthogonalGroup(3)$ of the body-fixed frame.
 
 \paragraph*{Usefulness of these particular coordinates.}
 This is an example par excellence for the use of redundant parameters as discussed in the previous chapter:
 The system of particles has $\numParticles$ particles with $\numCoord = 3\numParticles$ coordinates, the coefficients of the particle positions $\particlePos{\PidxI}, \PidxI=1,\ldots,\numParticles$, and $\numGeoConst = \tfrac{1}{2} \numParticles(\numParticles-1)$ fixing their distances to each other.
 Actually, just fixing the distances between the particles still allows a mirroring of the rigid body, which from a physical perspective is not permitted. 
 To resolve this there should be additional constraints on the ``handedness'' of the particles to each other.
-Even without the ``handedness'' constraints, the number of distance constraints $\numGeoConst$ surpasses the number of coordinates $\numCoord$ for larger number of particles.
+Even without the ``handedness'' constraints, the number of distance constraints $\numGeoConst$ surpasses the number of coordinates $\numCoord$ for a larger number of particles.
 Consequently, the distance constraints cannot be independent.
 All these issues discourage us from working with the particle positions as configuration parameters.
 
@@ -75,10 +75,10 @@ On the other hand, since the configuration space of the rigid body $\configSpace
 
 This particular choice of coordinates $(\r, \R)$ may be regarded as a trade-off between these two extremes:
 It uses a fixed number of $\numCoord=12$ coordinates and constraints and respects the topology of the configuration space.
-Furthermore, the interpretation of $\r$ and the columns of $\R$ as a body fixed frame are quite intuitive for practical applications.
+Furthermore, the interpretation of $\r$ and the columns of $\R$ as a body-fixed frame is quite intuitive for practical applications.
 
 \paragraph*{Velocity.}
-For parameterization of the velocity of the rigid body, we will use the body fixed velocity $\v(t)\in \RealNum^3$ and the angular velocity $\w(t)\in \RealNum^3$ which are related to the configuration by
+For parameterization of the velocity of the rigid body, we will use the body-fixed velocity $\v(t)\in \RealNum^3$ and the angular velocity $\w(t)\in \RealNum^3$ which are related to the configuration by
 \begin{align}\label{eq:RBKinematicEq1}
  \rd = \R \v, \qquad \Rd = \R \wedOp(\w).
 \end{align}
@@ -113,7 +113,7 @@ The vector form of the kinematic relation \eqref{eq:RBKinematicEq1} is
 \end{align}
 
 \paragraph*{Commutation coefficients.}
-Plugging the kinematic matrix $\kinMat$ from \eqref{eq:RBKinematicEq2} into the definition \eqref{eq:DefCommutationCoeff} of the commutation symbols $\bodyBoltzSym{}{}{}$ yields
+Plugging the kinematic matrix $\kinMat$ from \eqref{eq:RBKinematicEq2} into the definition \eqref{eq:DefCommutationCoeff} of the commutation coefficients $\bodyBoltzSym{}{}{}$ yields
 \begin{align}\label{eq:RBCommutationCoeff}
  \bodyBoltzSym{1}{2}{6} = \bodyBoltzSym{1}{5}{3} = 
  \bodyBoltzSym{2}{3}{4} = \bodyBoltzSym{2}{6}{1} =
@@ -162,17 +162,17 @@ Assuming that the particle masses are positive $\particleMass{\PidxI} > 0, \Pidx
 Furthermore, if the rigid body has at least three particles that do not lie on a line, the inertia matrix is positive definite $\bodyMOI{}{} > 0$.
 It is important to notice that the inertia matrix $\bodyInertiaMat{}{}$ for the chosen coordinates is \textit{constant}%
 \footnote{
-One reason for the choice of $\v$ as velocity coordinates it the fact that the inertia matrix $\bodyInertiaMat{}{}$ is \textit{constant}.
+One reason for the choice of $\v$ as velocity coordinates is the fact that the inertia matrix $\bodyInertiaMat{}{}$ is \textit{constant}.
 If we choose instead $\rd$ as velocity coordinates we have
 \begin{align*}
  \kineticEnergy = \tfrac{1}{2} [\rd^\top, \w^\top] \begin{bmatrix} \bodyMass{}{} \idMat[3] & \bodyMass{}{} \R \wedOp(\bodyCOM{}{})^\top \\ \bodyMass{}{} \wedOp(\bodyCOM{}{}) \R^\top & \bodyMOI{}{} \end{bmatrix} \begin{bmatrix} \rd \\ \w \end{bmatrix}.
 \end{align*}
 Obviously the body inertia matrix depends on the orientation $\R$ of the body and is not constant unless the reference position $\r$ coincides with the \textit{center of mass}, i.e.\ $\bodyCOM{}{}{} = 0$.
 Actually many textbooks, e.g.\ \cite[p.\,167]{Murray:Robotic} or \cite[p.\,153]{Shabana:MultibodySystems}, restrict to this case for their expressions of the kinetic energy.
-In the next section on rigid body systems we will see that it can be quite useful to use \textit{geometrically} meaningful body fixed frames rather than restricting to the center of mass.
+In the next section on rigid body systems we will see that it can be quite useful to use \textit{geometrically} meaningful body-fixed frames rather than restricting to the center of mass.
 }.
 
-Plugging the kinetic energy \eqref{eq:RigidBodyKineticEnergy} into the corresponding formulation \eqref{eq:InertiaForceKinEnergy} of the generalized inertia force and using the commutation symbols from \eqref{eq:RBCommutationCoeffAd} yields
+Plugging the kinetic energy \eqref{eq:RigidBodyKineticEnergy} into the corresponding formulation \eqref{eq:InertiaForceKinEnergy} of the generalized inertia force and using the commutation coefficients from \eqref{eq:RBCommutationCoeffAd} yields
 \begin{align}\label{eq:InertiaForceRB}
  \genForceInertia &=
  \underbrace{\begin{bmatrix} \bodyMass{}{}\idMat[3] & \bodyMass{}{} \wedOp(\bodyCOM{}{})^\top \\ \bodyMass{}{} \wedOp(\bodyCOM{}{}) & \bodyMOI{}{} \end{bmatrix}}_{\bodyInertiaMat{}{}}
@@ -202,7 +202,7 @@ With the particle accelerations $\particlePosdd{\PidxI}$ in terms of the coordin
 \nonumber\\
  &\qquad+ \tfrac{1}{2} \tr \Big( \underbrace{\sumParticles \particleMass{\PidxI} \particleBodyPos{\PidxI} \particleBodyPos{\PidxI}^\top}_{\bodyMOIp{}{} = \wedMatOp(\bodyMOI{}{})} \wedOp(\w)^4 \Big)
 \end{align}
-Not at all surprisingly, we found the same inertia parameters $\bodyMass{}{}$, $\bodyCOM{}{}$ and $\bodyMOI{}{}$ as for the kinetic energy $\kineticEnergy$ in \eqref{eq:RigidBodyKineticEnergy}.
+As expected, the same inertia parameters $\bodyMass{}{}$, $\bodyCOM{}{}$ and $\bodyMOI{}{}$ appear as for the kinetic energy $\kineticEnergy$ in \eqref{eq:RigidBodyKineticEnergy}.
 Collecting these further in the inertia matrix $\bodyInertiaMat{}{}$ we have
 \begin{multline}\label{eq:RigidBodyAccEnergyMatrix}
  \accEnergy = \tfrac{1}{2} \underbrace{\big[ \vd^\top \ \wdot^\top \big]}_{\bodyVeld{}{}^\top}
@@ -250,7 +250,7 @@ Consequently, since $\dirDiff{\LidxIII}\sysInertiaMatCoeff{\LidxI\LidxII} \equiv
  \bodyConnCoeffL{}{}{\LidxI}{\LidxII}{\LidxIII} &= \tfrac{1}{2}\big(\bodyBoltzSym{\LidxV}{\LidxI}{\LidxII} \bodyInertiaMatCoeff{}{}{\LidxV\LidxIII} + \bodyBoltzSym{\LidxV}{\LidxI}{\LidxIII} \bodyInertiaMatCoeff{}{}{\LidxV\LidxII} - \bodyBoltzSym{\LidxV}{\LidxII}{\LidxIII} \bodyInertiaMatCoeff{}{}{\LidxV\LidxI} \big)
  = -\bodyConnCoeffL{}{}{\LidxII}{\LidxI}{\LidxIII}.
 \end{align}
-Using the commutation coefficients $\bodyBoltzSym{}{}{}$ given in \eqref{eq:RBCommutationCoeff} and taking into account the skew symmetry above, the non-zero connection coefficients are
+Using the commutation coefficients $\bodyBoltzSym{}{}{}$ given in \eqref{eq:RBCommutationCoeff} and taking into account the skew-symmetry above, the non-zero connection coefficients are
 \begin{subequations}\label{eq:RBConnCoeffRes}
 \begin{align}
  \bodyConnCoeffL{}{}{3}{2}{4} = \bodyConnCoeffL{}{}{1}{3}{5} = \bodyConnCoeffL{}{}{2}{1}{6} \ &= \ \bodyMass{}{},
@@ -305,7 +305,7 @@ The resulting generalized force is
 \begin{figure}[ht]
  \centering
  \input{graphics/RBStiffness.pdf_tex}
- \caption{springs attached to a rigid body}
+ \caption{Springs attached to a rigid body}
  \label{fig:RBStiffness}
 \end{figure}
 Assume that every particle of the rigid body with position $\particlePos{\PidxI}$ is connected to a position $\springHubPos{\PidxI} \in \RealNum^3$ by a linear spring with stiffness $\particleStiffness{\PidxI} \in \RealNumSP$, see \autoref{fig:RBStiffness}.
@@ -487,17 +487,17 @@ The rigid body stiffness matrix $\bodyStiffMat{}{} = \differential^2\potentialSt
 Due to these analogies to the established inertia parameters, we refer to the rigid body stiffness parameters in the following as: total stiffness $\bodyStiffness{}{}$, center of stiffness $\bodyCOS{}{}$, moment of stiffness $\bodyMOS{}{}$, and moment of stiffness at the center of stiffness $\bodyMOSs{}{}$.
 
 \subsection{Dissipation}\label{sec:DampingSE3}
-As motivated in the previous section we may motivate damping as particles moving within a viscous fluid which produce a drag force proportional to the particles velocity $\particlePosd{\PidxI}$.
+As motivated in the previous section we may motivate damping as particles moving within a viscous fluid which produce a drag force proportional to the particle's velocity $\particlePosd{\PidxI}$.
 Different volumes of the particles may motivate different drag coefficients $\particleDamping{\PidxI}$, see \autoref{fig:RBdamping}.
 \begin{figure}[ht]
  \centering
  \input{graphics/RBDamping.pdf_tex}
- \caption{rigid body within viscous fluid}
+ \caption{Rigid body within viscous fluid}
  \label{fig:RBdamping}
 \end{figure}
 
 \paragraph{General fluid motion.}
-Let the fluid at the position of $\PidxI$-th particle position have the velocity $\tuple{v}_{\mathsf{D}\PidxI}(t)\in\RealNum^3$ and let its drag coefficient be $\particleDamping{\PidxI}\in\RealNumSP$.
+Let the fluid at the position of the $\PidxI$-th particle position have the velocity $\tuple{v}_{\mathsf{D}\PidxI}(t)\in\RealNum^3$ and let its drag coefficient be $\particleDamping{\PidxI}\in\RealNumSP$.
 Overall, the dissipation function is
 \begin{align}
  \dissFkt &= \tfrac{1}{2} \sumParticles \!\particleDamping{\PidxI} \norm{\overbrace{\R(\v - \wedOp(\particleBodyPos{\PidxI})\w)}^{\particlePosd{\PidxI}} - \, \tuple{v}_{\mathsf{D}\PidxI})}^2
@@ -524,7 +524,7 @@ In analogy to them we call $\bodyDamping{}{}\in\RealNumSP$ the total damping, $\
 \paragraph{Rigid fluid motion.}
 Let us consider a special case in which the fluid velocity also obeys a rigid body motion parameterized by $(\rR,\RR)$ and the velocity $(\vR,\wR)$, see \autoref{fig:RBdamping}.
 The absolute fluid velocity at the particle position is then $\tuple{v}_{\mathsf{D}\PidxI} = \RR(\vR + \wedOp(\wR)\RR^\top(\particlePos{\PidxI} - \rR))$.
-The we have the dissipation function
+Then we have the dissipation function
 \begin{align}\label{eq:RBDissFkt}
  \dissFkt &= \tfrac{1}{2} \sumParticles \!\particleDamping{\PidxI} \norm{\overbrace{\R(\v - \wedOp(\particleBodyPos{\PidxI})\w)}^{\particlePosd{\PidxI}} - \overbrace{\RR(\vR + \wedOp(\wR)\RR^\top(\r + \R\particleBodyPos{\PidxI} - \rR))}^{\tuple{v}_{\mathsf{D}\PidxI}}}^2
 \nonumber\\
@@ -551,7 +551,7 @@ Instead of collecting the configuration coordinates in a tuple $\sysCoord = [\r^
 \end{align}
 which is commonly referred to as the \textit{homogeneous representation}, e.g.\ \cite[sec.\ 2.3.1]{Murray:Robotic}.
 The set $\SpecialEuclideanGroup(3)$ combined with matrix multiplication forms a Lie group which is called the \textit{special Euclidean group}.
-Euclidean denotes to the fact that its transformations preserve the Euclidean distance, while special denotes to the fact that it does not permit reflections (analog to the special orthogonal group $\SpecialOrthogonalGroup(3)$).
+Euclidean denotes to the fact that its transformations preserve the Euclidean distance, while special denotes that it does not permit reflections (analogous to the special orthogonal group $\SpecialOrthogonalGroup(3)$).
 
 \paragraph*{Operators.}
 This section already used the $\wedOp$ on $\RealNum^3$ quite extensively.
@@ -568,7 +568,7 @@ On $\RealNum^6$ we define it as
 Its inverse is denoted $\veeOp(\cdot)$, i.e.\ $\veeOp(\wedOp(\sysVel))=\sysVel$.
 The $\wedOp$ and $\veeOp$ operators are well established in the literature, see e.g.\ \cite[sec.\ 2.3.2]{Murray:Robotic}.
 
-Using the $\wedOp$ operator may rewrite the rigid body kinematics from \eqref{eq:RBKinematicEq1} in matrix form as:
+Using the $\wedOp$ operator, we may rewrite the rigid body kinematics from \eqref{eq:RBKinematicEq1} in matrix form as:
 \begin{align}
  \underbrace{\begin{bmatrix} \Rd & \rd \\ \mat{0} & 0 \end{bmatrix}}_{\dot{\G}} &= \underbrace{\begin{bmatrix} \R & \r \\ \mat{0} & 1 \end{bmatrix}}_{\G} \underbrace{\begin{bmatrix} \wedOp(\w) & \v \\ \mat{0} & 0 \end{bmatrix}}_{\wedOp(\bodyVel{}{})}
 \end{align}
@@ -699,7 +699,7 @@ Furthermore, for the special case $\protoXi = \wedOp \bodyVel{}{}$ we have due t
 \begin{align}
  \norm[\bodyInertiaMatp{}{}]{\wedOp(\bodyVel{}{})^\top}^2 = \norm[\veeMatOp\bodyInertiaMatp{}{}]{\bodyVel{}{}}^2,
 \end{align}
-Using this, we may rewrite the kinetic energy $\kineticEnergy$ of a free rigid body \eqref{eq:RigidBodyKineticEnergy}, the acceleration energy $\accEnergy$ from \eqref{eq:RigidBodyAccEnergy}, the dissipation function $\dissFkt$ in \eqref{eq:RBDissFkt}, the potential energy $\potentialEnergy$ due to linear springs \eqref{eq:RBStiffnessPotential3} and the potential energy $\potentialGravity$ due to earth's gravitation from \eqref{eq:RBPotentialEnergyGravity} as
+Using this, we may rewrite the kinetic energy $\kineticEnergy$ of a free rigid body \eqref{eq:RigidBodyKineticEnergy}, the acceleration energy $\accEnergy$ from \eqref{eq:RigidBodyAccEnergy}, the dissipation function $\dissFkt$ in \eqref{eq:RBDissFkt}, the potential energy $\potentialEnergy$ due to linear springs \eqref{eq:RBStiffnessPotential3} and the potential energy $\potentialGravity$ due to Earth's gravitation from \eqref{eq:RBPotentialEnergyGravity} as
 \begin{subequations}
 \begin{align}
  \kineticEnergy
@@ -760,10 +760,10 @@ where
 \end{subequations}
 Note that $\bodyMass{}{}$, $\bodyMass{}{}\bodyCOM{}{}{}$ and $\bodyMOIp{}{}{}$ correspond to the zeroth, first and second \textit{mathematical moments} of the distribution $\particleMass{\PidxI} \particleBodyPos{\PidxI}, \PidxI=1,\ldots,\numParticles$.
 Their collection in the matrix $\bodyInertiaMatp{}{} \in \SymMat(4)$ is bijective to the previously encountered inertia matrix $\bodyInertiaMatp{}{} = \wedMatOp(\bodyInertiaMat{}{}) \Leftrightarrow \bodyInertiaMat{}{} = \veeMatOp(\bodyInertiaMatp{}{})$.
-Obviously, the same holds for the damping $\bodyStiffMatp{}{}$ and stiffness matrix $\bodyDissMatp{}{}$.
+Obviously, the same holds for the damping $\bodyDissMatp{}{}$ and stiffness matrix $\bodyStiffMatp{}{}$.
 
 \paragraph{Rigid body forces.}
-The corresponding forces forces which were already derived in the previous subsections can be written in a more compact form:
+The corresponding forces which were already derived in the previous subsections can be written in a more compact form:
 \begin{subequations}
 \begin{align}
  \genForceInertia = \pdiff[\accEnergy]{\bodyVeld{}{}}

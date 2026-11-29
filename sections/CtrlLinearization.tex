@@ -23,7 +23,7 @@ The total energy $\totalEnergyC = \tfrac{1}{2} \sysVel^\top \sysInertiaMatC \sys
 
 \paragraph{Linearization.}
 Assume that the configuration of the system is close to its reference, i.e.\ $\sysCoord \approx \sysCoordR$.
-The first order approximation (see \autoref{sec:LinAboutTraj}) of \eqref{eq:ClosedLoopStab} with $\LinErrorCoord = \kinMat^+(\sysCoordR) (\sysCoord - \sysCoordR)$ is
+The first-order approximation (see \autoref{sec:LinAboutTraj}) of \eqref{eq:ClosedLoopStab} with $\LinErrorCoord = \kinMat^+(\sysCoordR) (\sysCoord - \sysCoordR)$ is
 \begin{subequations}\label{eq:ClosedLoopLin}
 \begin{align}
  \sysInertiaMatC_{\!0} \LinErrorCoorddd + \sysDissMatC_{\!0} \LinErrorCoordd + \sysStiffMatC_{\!0} \LinErrorCoord = \tuple{0}
@@ -41,4 +41,4 @@ where
 \end{alignat} 
 \end{subequations}
 This demonstrates the structural similarities among inertia, damping and stiffness.
-Furthermore, the first order approximation can be insightful for parameter tuning purposes.
+Furthermore, the first-order approximation can be insightful for parameter tuning purposes.

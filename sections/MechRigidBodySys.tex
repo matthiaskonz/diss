@@ -4,7 +4,7 @@ As before, this section restricts to geometric constraints.
 
 There are many established textbooks on this subject e.g.\ \cite{Schwertassek:MultibodySystems}, \cite{Murray:Robotic}, \cite{Kane:Dynamics}.
 However, all these excellent texts restrict to \textit{minimal} generalized coordinates or are even more restrictive by requiring Denavit–Hartenberg parameters \cite{DenavitHartenbergParam}.
-While this is just fine when dealing only with one-dimensional joints, it may be too restrictive when dealing with multidimensional joints as e.g.\ mobile robots.
+While this is adequate for systems with only one-dimensional joints, it may be too restrictive when dealing with multidimensional joints, e.g.\ mobile robots.
 Furthermore, the texts mentioned above mostly focus on inertia but not dissipation and stiffness.
 
 This section deals with the derivation of equations of motion for rigid body systems subject to inertia, gravity, linear springs and viscous friction.
@@ -16,12 +16,12 @@ It allows for a quite general parameterization as motivated in the previous sect
  \centering
 % \def\svgwidth{.7\linewidth}
  \input{graphics/RBSConfigurations.pdf_tex}
- \caption{reference frame and body fixed frames}
+ \caption{Reference frame and body-fixed frames}
  \label{fig:RBSConfigurations}
 \end{figure}
 
 \paragraph{Configuration coordinates.}
-As motivated in the single rigid body case, let there be a body fixed frame for each body of the system as illustrated in \autoref{fig:RBSConfigurations}.
+As motivated in the single rigid body case, let there be a body-fixed frame for each body of the system as illustrated in \autoref{fig:RBSConfigurations}.
 The components of the position of the $\BidxII\text{-th}$ body w.r.t.\ the inertial frame are $\bodyPos{0}{\BidxII} \in \RealNum^3$ and the components of its attitude are $\bodyRot{0}{\BidxII} = [\bodyRotx{0}{\BidxII}, \bodyRoty{0}{\BidxII}, \bodyRotz{0}{\BidxII}] \in \SpecialOrthogonalGroup(3)$.
 
 The configuration can also be expressed w.r.t.\ any other body: $\bodyPos{\BidxI}{\BidxII}$ is the position of the $\BidxII\text{-th}$ frame w.r.t.\ the frame of the $\BidxI\text{-th}$ body and analog for the attitude $\bodyRot{\BidxI}{\BidxII}$.
@@ -57,9 +57,9 @@ Then \eqref{eq:rigidBodyRelCoordRules} is equivalent to
  \BidxI, \BidxII, \BidxIII &= 0,\ldots,\numRigidBodies.
 \end{align}
 \end{subequations}
-For a system of $\numRigidBodies$ body fixed frames and a reference frame there are $(\numRigidBodies+1)^2$ transformations, but due to the rules \eqref{eq:rigidBodyRelCoordRules2}, only $\numRigidBodies$ of them can be independent.
+For a system of $\numRigidBodies$ body-fixed frames and a reference frame there are $(\numRigidBodies+1)^2$ transformations, but due to the rules \eqref{eq:rigidBodyRelCoordRules2}, only $\numRigidBodies$ of them can be independent.
 Thus, an RBS can have at most $6\numRigidBodies$ degrees of freedom, which is only the case if there are no constraints (like joints) between the bodies.
-Constraints of a joint between body $a$ and $b$ can be captured inside the corresponding transformation $\bodyHomoCoord{\BidxI}{\BidxII}{}{}$.
+Constraints of a joint between bodies $a$ and $b$ can be captured inside the corresponding transformation $\bodyHomoCoord{\BidxI}{\BidxII}{}{}$.
 %The description of a rigid body system by a set of transformations is shown in the following example.
 We will discuss this in the following example.
 
@@ -67,17 +67,17 @@ We will discuss this in the following example.
  \centering
 % \def\svgwidth{0.95\textwidth}
  \input{graphics/TriV3ConfigGraph.pdf_tex}
- \caption{Frames attached to the Tricopter bodies (top) and the configuration graph (bottom)}
+ \caption{Frames attached to the tricopter bodies (top) and the configuration graph (bottom)}
  \label{fig:TriV3ConfigGraph}
 \end{figure}
 
 \begin{Example}\label{exp:TricopterWithLoadConfiguration}
 \textbf{Tricopter with suspended load: configuration.}
-Consider the Tricopter with a suspended load as shown in \autoref{fig:TriV3ConfigGraph}.
-The top part of the figure shows the body fixed frames which are attached to geometrically meaningful points.
+Consider the tricopter with a suspended load as shown in \autoref{fig:TriV3ConfigGraph}.
+The top part of the figure shows the body-fixed frames which are attached to geometrically meaningful points.
 The numbering of the bodies is rather arbitrary.
 
-The Tricopter flies freely in space, i.e.\ there are no constraints between the reference frame and any body of the system.
+The tricopter flies freely in space, i.e.\ there are no constraints between the reference frame and any body of the system.
 So we chose to describe the configuration of the central body w.r.t. the reference frame as
 \begin{subequations}\label{eq:configurationMatricesTricopterExample}
 \begin{align}
@@ -90,8 +90,8 @@ So we chose to describe the configuration of the central body w.r.t. the referen
  \end{bmatrix}.
 \end{align}
 The suspended load is a rigid body that is attached by a spherical joint to the central body.
-The body fixed frame of the load is placed in the center of this spherical joint.
-As a consequence, the position of the load (the position of its body fixed frame not the position of its center of mass) w.r.t.\ the central body is constant.
+The body-fixed frame of the load is placed in the center of this spherical joint.
+As a consequence, the position of the load (the position of its body-fixed frame not the position of its center of mass) w.r.t.\ the central body is constant.
 This is reflected by the configuration
 \begin{align}
  \bodyHomoCoord{1}{2} =
@@ -103,8 +103,8 @@ This is reflected by the configuration
  \end{bmatrix}.
 \end{align}
 The three arms are connected to the central body each by revolute joints with tilt angles $\aServo[k],\,k=1,2,3$.
-The joint axis lie in the plane spanned by $\bodyRotx{0}{1}$ and $\bodyRoty{0}{1}$ and their angles to $\bodyRotx{0}{1}$ are $\ArmAngle[1] = \tfrac{\pi}{3}, \ArmAngle[2] = \pi, \ArmAngle[3] = -\tfrac{\pi}{3}$.
-The body fixed axes are placed such that $\bodyRotx{0}{2k+1}$ coincide with the tilt axis and $\bodyRotz{0}{2k+1},\,k=1,2,3$ coincide with the propeller spinning axis.
+The joint axes lie in the plane spanned by $\bodyRotx{0}{1}$ and $\bodyRoty{0}{1}$ and their angles to $\bodyRotx{0}{1}$ are $\ArmAngle[1] = \tfrac{\pi}{3}, \ArmAngle[2] = \pi, \ArmAngle[3] = -\tfrac{\pi}{3}$.
+The body-fixed axes are placed such that $\bodyRotx{0}{2k+1}$ coincide with the tilt axis and $\bodyRotz{0}{2k+1},\,k=1,2,3$ coincide with the propeller spinning axis.
 The configuration of the $k\text{-th}$ arm w.r.t.\ the central body is
 \begin{align}
  \bodyHomoCoord{1}{2k+1} &= 
@@ -118,7 +118,7 @@ The configuration of the $k\text{-th}$ arm w.r.t.\ the central body is
  k = 1,\ldots,3.
 \end{align}
 The propellers are connected by revolute joints to the arms.
-The body fixed frame is attached to the geometric center of the propeller (which will be an important point for its aerodynamic model).
+The body-fixed frame is attached to the geometric center of the propeller (which will be an important point for its aerodynamic model).
 The configuration w.r.t.\ the corresponding arm is
 \begin{align}
  \bodyHomoCoord{2k+1}{2k+2} &= 
@@ -163,12 +163,12 @@ The configuration space of the rigid body system is
  \configSpace = \{ \sysCoord \in \RealNum^{30} \, | \, \geoConstraint(\sysCoord) = 0 \} \ \cong \ \SpecialEuclideanGroup(3) \times \SpecialOrthogonalGroup(3) \times \RealNum^3 \times (\Sphere^1)^3.
 \end{align}
 
-This example was mainly chosen because the Tricopter will be discussed in the following chapters.
+This example was mainly chosen because the tricopter will be discussed in the following chapters.
 However, it is also complex enough that one probably does not want to derive the equations of motion without a formalism.
 It also covers the most common manifolds encountered in rigid body mechanics.
-Even though the revolute joints for the propeller tilt and the propeller spinning axes both imply a $\Sphere^1$ manifold, the local parameterization by the angle $\aServo[k],k=1,2,3$ is chosen.
+Even though the revolute joints for the propeller tilt and the propeller spinning axes both imply an $\Sphere^1$ manifold, the local parameterization by the angle $\aServo[k],k=1,2,3$ is chosen.
 This has a practical motivation: The tilt mechanism also twists the cables to the propeller motor and so $\aServo[k] = 0$ and $\aServo[k] = 2\pi$ are really different situations in practice.
-On the other hand it should also show that the following algorithm handles minimal coordinates just as fine.
+On the other hand it should also show that the following algorithm handles minimal coordinates just as well.
 \end{Example}
 
 A generalization of the example states:
@@ -181,7 +181,7 @@ However, we will not go any deeper into this.
 All we need for the following is that any configuration $\bodyHomoCoord{\BidxI}{\BidxII}(\sysCoord), \BidxI,\BidxII = 0\ldots\numRigidBodies$ can be expressed in terms of the configuration coordinates $\sysCoord$.
 
 \paragraph{Body velocity.}
-The previous section motivated particular velocity coordinates $\bodyVel{}{} = [\v^\top, \w^\top]^\top$ for the free rigid body, which did lead to a convenient mathematical expressions.
+The previous section motivated particular velocity coordinates $\bodyVel{}{} = [\v^\top, \w^\top]^\top$ for the free rigid body, which led to a convenient mathematical expressions.
 In the context of rigid body systems we may associate a \textit{body velocity} $\bodyVel{\BidxI}{\BidxII} = [\bodyLinVel{\BidxI}{\BidxII}^\top, \bodyAngVel{\BidxI}{\BidxII}^\top]^\top$ with any configuration $\bodyHomoCoord{\BidxI}{\BidxII}, \BidxI,\BidxII = 0,\ldots,\numRigidBodies$, defined by 
 \begin{align}\label{eq:DefBodyVelocityMulti}
  \bodyVel{\BidxI}{\BidxII} = \veeOp\big(\bodyHomoCoord{\BidxII}{\BidxI} \bodyHomoCoordd{\BidxI}{\BidxII}{}{} \big), \quad \BidxI,\BidxII = 0,\ldots,\numRigidBodies.
@@ -305,11 +305,11 @@ Combining this with the kinetic energy \eqref{eq:RigidBodyKineticEnergy} of a si
  = \sumBodies \tfrac{1}{2} \bodyVel{0}{\BidxII}^\top \bodyInertiaMat{0}{\BidxII}\bodyVel{0}{\BidxII}
  = \tfrac{1}{2} \sysVel^\top \underbrace{\sumBodies \bodyJac{0}{\BidxII}^\top \bodyInertiaMat{0}{\BidxII} \bodyJac{0}{\BidxII}}_{\sysInertiaMat} \sysVel.
 \end{align}
-Recall from the previous section, that the constant \textit{body} inertia matrix $\bodyInertiaMat{0}{\BidxII} \in \RealNum^{6\times6}$ collects the inertia parameters of the rigid body with index $\BidxII$ and w.r.t.\ its body fixed frame. 
+Recall from the previous section that the constant \textit{body} inertia matrix $\bodyInertiaMat{0}{\BidxII} \in \RealNum^{6\times6}$ collects the inertia parameters of the rigid body with index $\BidxII$ and w.r.t.\ its body-fixed frame. 
 The matrix $\sysInertiaMat(\sysCoord) \in \RealNum^{\dimConfigSpace\times\dimConfigSpace}$ is called the \textit{system} inertia matrix.
 
 \paragraph{Connection coefficients.}
-With a quite cumbersome computation that is not stated here, one may show that the connection coefficients $\ConnCoeffL{\LidxI}{\LidxII}{\LidxIII}$ associated to the system inertia matrix $\sysInertiaMat$ from \eqref{eq:RBSKineticEnergy} and the commutation coefficients $\BoltzSym{\LidxI}{\LidxII}{\LidxIII}$ of the chosen parmeterisation, can also be expressed as
+With a quite cumbersome computation that is not stated here, one may show that the connection coefficients $\ConnCoeffL{\LidxI}{\LidxII}{\LidxIII}$ associated with the system inertia matrix $\sysInertiaMat$ from \eqref{eq:RBSKineticEnergy} and the commutation coefficients $\BoltzSym{\LidxI}{\LidxII}{\LidxIII}$ of the chosen parameterization, can also be expressed as
 \begin{subequations}\label{eq:RBSConnCoeff}
 \begin{align}
  \ConnCoeffL{\LidxI}{\LidxII}{\LidxIII} 
@@ -327,7 +327,7 @@ in terms of the body inertia $\bodyInertiaMat{0}{\BidxII}$, the body Jacobians $
 As $\bodyInertiaMat{0}{\BidxII}$, $\bodyBoltzSym{}{}{}$, $\bodyConnCoeffL{0}{\BidxII}{}{}{}$ are constants, this shows again that the body Jacobians $\bodyJac{0}{\BidxII}$ completely capture the geometric information about the system.
 
 The individual sum terms in \eqref{eq:RBSConnCoeffL3} resemble the basis transformation rule for connection coefficients (see e.g.\ \cite[Vol.\,2, p.\,221]{Spivak:DiffGeo} or \cite[p.\,145]{Abraham:FoundationsOfMechanics} for the special case of Christoffel symbols).
-Loosly speaking: If we regard $\bodyJac{0}{\BidxII}^\top$ as the projection from $\Tangent[\bodyHomoCoord{0}{\BidxI}(\sysCoord)] \SpecialEuclideanGroup(3)$ to $\Tangent[\sysCoord]\configSpace$, then \eqref{eq:RBSConnCoeffL3} resembles the sum of the projections of the body connection coefficients $\bodyConnCoeffL{0}{\BidxII}{}{}{}$.
+Loosely speaking: If we regard $\bodyJac{0}{\BidxII}^\top$ as the projection from $\Tangent[\bodyHomoCoord{0}{\BidxI}(\sysCoord)] \SpecialEuclideanGroup(3)$ to $\Tangent[\sysCoord]\configSpace$, then \eqref{eq:RBSConnCoeffL3} resembles the sum of the projections of the body connection coefficients $\bodyConnCoeffL{0}{\BidxII}{}{}{}$.
 We have seen this above for the inertia matrix $\sysInertiaMat$ in \eqref{eq:RBSKineticEnergy}, and will see it for the inertial forces $\genForceInertia$ in \eqref{eq:RBSInertiaForceProj}.
 
 \paragraph{Acceleration energy.}
@@ -356,7 +356,7 @@ Note that $\accEnergy_0$ is independent of $\sysVeld$, so it does not contribute
 
 \paragraph{Inertia force.}
 As before, there are several equivalent ways for computing the inertia force $\genForceInertia$ of a rigid body system:
-We may use the Lagrange operator on the kinetic energy from \eqref{eq:RBSKineticEnergy}, use the inertia matrix and connection coefficients from \eqref{eq:RBSConnCoeff}, or taking the differential of the acceleration energy from \eqref{eq:RBSAccEnergy}.
+We may use the Lagrange operator on the kinetic energy from \eqref{eq:RBSKineticEnergy}, use the inertia matrix and connection coefficients from \eqref{eq:RBSConnCoeff}, or take the differential of the acceleration energy from \eqref{eq:RBSAccEnergy}.
 % \begin{itemize}
 %  \item $\genForceInertiaCoeff{\LidxI} = \sysInertiaMatCoeff{\LidxI\LidxII} \sysVelCoeffd{\LidxII} + \ConnCoeffL{\LidxI}{\LidxII}{\LidxIII} \sysVelCoeff{\LidxIII} \sysVelCoeff{\LidxII}$ using the inertia matrix $\sysInertiaMatCoeff{\LidxI\LidxII}$ from \eqref{eq:RBSKineticEnergy} and the connection coefficients $\ConnCoeffL{\LidxI}{\LidxII}{\LidxIII}$ from \eqref{eq:RBSConnCoeff}.
 %  \item $\genForceInertiaCoeff{\LidxI} = \diff{t} \pdiff[\kineticEnergy]{\sysVelCoeff{\LidxI}} + \BoltzSym{\LidxIII}{\LidxI}{\LidxII} \sysVelCoeff{\LidxII} \pdiff[\kineticEnergy]{\sysVelCoeff{\LidxIII}} - \dirDiff{\LidxI} \kineticEnergy$ with the kinetic energy $\kineticEnergy$ from \eqref{eq:RBSKineticEnergy}.
@@ -369,7 +369,7 @@ Each of these approaches will yield
  = \underbrace{\sumBodies \bodyJac{0}{\BidxII}^\top \bodyInertiaMat{0}{\BidxII} \bodyJac{0}{\BidxII}}_{\sysInertiaMat} \sysVeld
  + \underbrace{\sumBodies \bodyJac{0}{\BidxII}^\top \big(\bodyInertiaMat{0}{\BidxII} \bodyJacd{0}{\BidxII} - \ad{\bodyJac{0}{\BidxII}\sysVel}^\top \bodyInertiaMat{0}{\BidxII}\bodyJac{0}{\BidxII} \big) \sysVel}_{\gyroForce}.
 \end{align}
-For interpretation, we may rearange this to
+For interpretation, we may rearrange this to
 \begin{align}\label{eq:RBSInertiaForceProj}
  \genForceInertia = \sumBodies \bodyJac{0}{\BidxII}^\top \underbrace{\Big( \bodyInertiaMat{0}{\BidxII} \ddt(\bodyJac{0}{\BidxII} \sysVel) - \ad{\bodyJac{0}{\BidxII}\sysVel}^\top \bodyInertiaMat{0}{\BidxII}\bodyJac{0}{\BidxII} \sysVel \Big)}_{\bodyGenForceInertia{0}{\BidxII}}
  .
@@ -377,12 +377,12 @@ For interpretation, we may rearange this to
 So the generalized inertia force $\genForceInertia$ of the rigid body system can be regarded as the sum of the projections of the individual body inertia forces $\bodyGenForceInertia{0}{\BidxII}$, see \eqref{eq:InertiaForceRB}, using the body Jacobians $\bodyJac{0}{\BidxII}$.
 This resembles the original definition \eqref{eq:ConstraintReleaseEliminated} of the generalized inertia force $\genForceInertiaCoeff{\LidxI} = \sumParticles \sProd{\dirDiff{\LidxI} \particlePos{\PidxI}}{\particleMass{\PidxI} \particlePosdd{\PidxI}}$ as the sum over the projections of the inertial force of the individual particles.
 
-Similar results \eqref{eq:RBSInertiaForce} are called \textit{the projection equation} in \cite[sec.\ 4.2.5]{Bremer:ElasticMultibodyDynamics} and \textit{the Kane equations} \cite[chap.\ 6]{Kane:Dynamics}.
+Similar results \eqref{eq:RBSInertiaForce} are called \textit{the projection equation} in \cite[sec.\ 4.2.5]{Bremer:ElasticMultibodyDynamics} and \textit{the Kane equations} \cite[ch.\ 6]{Kane:Dynamics}.
 There is some controversy (starting in \cite{Desloge:KaneAppell}) about the naming, since the equations result rather directly (as shown above) from the Gibbs-Appell formulation.
 See \cite{Lesser:GeometricInterpretationOfKanesEquations} or \cite[p.\ 714]{Papastavridis:AnalyticalMechanics} for an overview.
 
 In contrast to the sources above, the derivation here does allow for redundant configuration coordinates $\sysCoord$ and general velocity coordinates $\sysVel$.
-This is mostly due to the underlying more general formulation \eqref{eq:DefBodyJacobian} of the body jacobian $\bodyJac{0}{\BidxII}$, whereas the formulation of the inertia matrix $\sysInertiaMat$ and gyroscopic terms $\gyroForce$ should look familiar.
+This is mostly due to the underlying more general formulation \eqref{eq:DefBodyJacobian} of the body Jacobian $\bodyJac{0}{\BidxII}$, whereas the formulation of the inertia matrix $\sysInertiaMat$ and gyroscopic terms $\gyroForce$ should look familiar.
 
 \subsection{Gravitation}
 The potential energy of gravitation of a rigid body system is the sum of the potentials of the individual bodies \eqref{eq:RBGravityEnergyHomo}.
@@ -433,7 +433,7 @@ Using the results from \autoref{sec:RBStiffness} it may be shown that each poten
  \bodyPotentialStiff{\BidxI}{\BidxII} &= \tfrac{1}{2} \norm[\bodyStiffMatp{\BidxI}{\BidxII}]{(\bodyHomoCoord{\BidxI}{\BidxII} - \bodyHomoCoordR{\BidxI}{\BidxII})^\top}^2
  = \tfrac{1}{2} \norm[\bodyStiffMatp{\BidxI}{\BidxII}]{(\bodyHomoCoordR{\BidxI}{\BidxII}^{-1} \bodyHomoCoord{\BidxI}{\BidxII} - \idMat[4])^\top}^2
 \end{align}
-with the constant parameters $\bodyStiffMatp{\BidxI}{\BidxII} \in \SymMat(4)$ and $\bodyHomoCoordR{\BidxI}{\BidxII}\in \SpecialEuclideanGroup(3)$ resulting from the particular spring distribution between body $\BidxI$ and $\BidxII$.
+with the constant parameters $\bodyStiffMatp{\BidxI}{\BidxII} \in \SymMat(4)$ and $\bodyHomoCoordR{\BidxI}{\BidxII}\in \SpecialEuclideanGroup(3)$ resulting from the particular spring distribution between bodies $\BidxI$ and $\BidxII$.
 Finally, the generalized force due to an arbitrary constellation of linear springs on a rigid body \textit{system} may be formulated as
 \begin{multline}\label{eq:RBSGenForceStiff}
  \genForceStiff = \differential\potentialStiff
@@ -476,7 +476,7 @@ Given a rigid body system subject to inertia, gravity, dissipation and linear sp
 The description of the system consists of:
 \begin{enumerate}
  \item the chosen parameterization in the configuration coordinates $\sysCoord$, the velocity coordinates $\sysVel$ and their relation captured by the kinematics matrix $\kinMat$.
- \item a set of transformation matrices $\bodyHomoCoord{\BidxI}{\BidxII}(\sysCoord)$ that maps the coordinates to the chosen rigid body frames. 
+ \item a set of transformation matrices $\bodyHomoCoord{\BidxI}{\BidxII}(\sysCoord)$ that map the coordinates to the chosen rigid body frames. 
  They must form a connected graph including all body frames and the reference frame.
  \item the constitutive parameters merged into the inertia matrices $\bodyInertiaMatp{0}{\BidxII}$, dissipation matrices $\bodyDissMatp{\BidxI}{\BidxII}$, stiffness matrices $\bodyStiffMatp{\BidxI}{\BidxII}$, their corresponding minimum $\bodyHomoCoordR{\BidxI}{\BidxII}$ and the gravity vector $\gravityAcc$.
  It should be stressed that these only depend on the body frames, but are independent of the chosen coordinates.
@@ -540,7 +540,7 @@ The explicit equations of motion read
  \sysVeld &= \sysInertiaMat^{-1}(\genForceEx - \gyroForce - \sysDissMat\sysVel - \genForceStiff - \genForceGravity).
 \end{align}
 \end{subequations} 
-The first step \eqref{eq:RBSAlgoJacobian} requires differentiation, so must be performed symbolically.
+The first step \eqref{eq:RBSAlgoJacobian} requires differentiation, so it must be performed symbolically.
 The remaining steps only require basic linear algebra, so can be performed numerically.
-For small systems it might be still reasonable to compute $\sysInertiaMat(\sysCoord)$ symbolically, but for larger systems the explicit expressions can be overwhelming even for contemporary computers.
+For small systems it might still be reasonable to compute $\sysInertiaMat(\sysCoord)$ symbolically, but for larger systems the explicit expressions can be overwhelming even for contemporary computers.
 

@@ -4,7 +4,7 @@
  \centering
 % \def\svgwidth{.5\textwidth}
  \input{graphics/QuadMechModel.pdf_tex}
- \caption{Model of the Quadcopter}
+ \caption{Model of the quadcopter}
  \label{fig:QuadModel}
 \end{figure}
 
@@ -51,21 +51,21 @@ An obvious left complement for $\sysInputMat$ is
 \begin{align}
  (\sysInputMatLComp)^\top = \begin{bmatrix} 1 & 0 & 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 & 0 & 0 \end{bmatrix}.
 \end{align}
-With this, the matching condition for the reference from \eqref{eq:MatchingForceZeroError} are just the two first equations of \eqref{eq:QuadcopterKinetics}:
+With this, the matching condition for the reference from \eqref{eq:MatchingForceZeroError} is just the first two equations of \eqref{eq:QuadcopterKinetics}:
 \begin{align}
  \tuple{\lambda}^{\text{ZeroError}} = m \begin{bmatrix} \vxRd + \vzR\wyR-\vyR\wzR + \RRzx\gravityAccConst \\ \vyRd + \vxR\wzR-\vzR\wxR + \RRzy \gravityAccConst \end{bmatrix} = \tuple{0}
  .
 \end{align}
 This may be easily resolved by formulating the reference trajectory in terms of the system's flat output $\r$ and a parameterization of the orientation about the body-fixed z-axis, as done in \cite{Konz:QuadrotorMovingFrame}.
 
-\paragraph{Closed loop template.}
-As the quadcopter is just a free rigid body with a particular actuation, the closed loop templates coincide with the ones given in \autoref{sec:CtrlApproachParticlesSingleBody}, \autoref{sec:CtrlApproachBodySingleBody} and \autoref{sec:CtrlApproachEnergySingleBody}.
+\paragraph{Closed-loop template.}
+As the quadcopter is just a free rigid body with a particular actuation, the closed-loop templates coincide with the ones given in \autoref{sec:CtrlApproachParticlesSingleBody}, \autoref{sec:CtrlApproachBodySingleBody} and \autoref{sec:CtrlApproachEnergySingleBody}.
 Due to symmetry considerations we set $\scx = \scy = 0$, $\Jcxx=\Jcyy$, $\Jcxy=\Jcxz=\Jcyz=0$, and analogously for the stiffness and damping parameters.
 
 \paragraph{Matching.}
 The explicit matching conditions are too cumbersome to be displayed here.
 Instead we start again with the linearized version:
-The linearized system matrices for model and closed loop template are
+The linearized system matrices for model and closed-loop template are
 \begin{subequations}
 \allowdisplaybreaks
 \begin{align*}
@@ -169,10 +169,11 @@ The first set of parameters $\mc, \dc, \kc, \scz, \hcz$ may be tuned just as pre
 The parameters associated with the heading control may be set to $\sigcz=2\Jcz\zeta\omega_0$ and $\kapcz=\Jcz\omega_0^2$ to obtain a desired bandwidth $\omega_0$ and damping ratio $\zeta$.
 The corresponding moment of inertia $\Jcz > 0$ may be adjusted in relation to $\Jcx$ as a priority factor between heading control and tilt control.
 This is most crucial if the quadcopter propellers are at their constraints and the control has to trade off maintaining its tilt (and consequently its position) against the heading.
-For most applications, heading is less important than tilt, so one may set $\Jcz = 0.1\,\Jcx$ as was done for the experiments with the LSR quadcopter presented in the next section.
+For most applications, heading is less important than tilt, so one may set $\Jcz = 0.1\,\Jcx$.
+A full list of the control parameters used for the practical realization of the LSR quadcopter is given in the next chapter in \autoref{tab:ParamTriQuadCtrl}.
 
 
 \paragraph{Simulation results.}
-The body based approach proposed here was also discussed in \cite{Konz:GaussTrackingControl} which also showed simulation results for a looping trajectory.
+The body-based approach proposed here was also discussed in \cite{Konz:GaussTrackingControl} which also showed simulation results for a looping trajectory.
 Furthermore, this approach was implemented for the experimental setup in the LSR quadcopter.
-The results are discussed in detail in the next chapter.
+The results are discussed in detail in \autoref{sec:RealizationFlightTestResults}.

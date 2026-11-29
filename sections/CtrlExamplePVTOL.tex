@@ -1,6 +1,6 @@
 \subsection{PVTOL}\label{sec:CtrlExamplePVTOL}
-The planar vertical take-off and landing aircraft (PVTOL), as depicted in \autoref{fig:PVTOLModel}, is a common benchmark problem discussed in, e.g., \cite{Hauser:PVTOL} and \cite{Fliess:LieBacklund}.
-\begin{figure}
+The planar vertical take-off and landing aircraft (PVTOL), as depicted in \autoref{fig:PVTOLModel}, is a common benchmark problem discussed in, e.g., \cite{Hauser:PVTOL}, \cite{Fliess:LieBacklund} or \cite[sec.\ 4.4]{Rodolph:FlatnessBasedControl}.
+\begin{figure}[htb]
  \centering
 % \def\svgwidth{.5\textwidth}
  \input{graphics/PVTOLModel.pdf_tex}
@@ -67,7 +67,7 @@ For symmetry reasons, we set the parameters $\hcx=\lcx=\scx=0$.
 %  \qquad
 %  \sysInertiaMatC = \begin{bmatrix} \mc & 0 & -\mc \scy \\ 0 & \mc & 0 \\ -\mc \scy & 0 & \Jcz + \mc \scy^2 \end{bmatrix}
 % \end{align}
-% This leads to the desired closed loop kinetics
+% This leads to the desired closed-loop kinetics
 % \begin{multline}
 %  \underbrace{\begin{bmatrix} \mc & 0 & -\mc \scy \\ 0 & \mc & 0 \\ -\mc \scy & 0 & \Jcz + \mc \scy^2 \end{bmatrix}}_{\sysInertiaMatC}
 %  \underbrace{\begin{bmatrix} \vExd \\ \vEyd \\ \wEzd \end{bmatrix}}_{\sysVelEd}
@@ -150,7 +150,7 @@ Note that for a constant reference motion $\vRd = 0$ (which implies $\tiltAngleR
 \end{figure}
 
 \paragraph{Mechanical interpretation.}
-The closed loop template is a planar rigid body with attached springs and dampers as motivated in \autoref{sec:RB} but without gravity.
+The closed-loop template is a planar rigid body with attached springs and dampers as motivated in \autoref{sec:RB} but without gravity.
 Taking into account the parameter constraints \eqref{eq:PVTOLMatchingSolution}, the controlled PVTOL corresponds to the mechanical system illustrated in \autoref{fig:PVTOLPendulum}.
 The condition $\hcy > \scy$ implies that the center of mass must be below the center of stiffness.
 As discussed in \autoref{sec:DecouplingRigidBody}, $\hcy \neq \scy$ results in a coupling between translational and rotational motion.

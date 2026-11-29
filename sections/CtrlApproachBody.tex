@@ -1,4 +1,4 @@
-\section{Approach 2: Body based approach}\label{sec:CtrlApproachBody}
+\section{Approach 2: Body-based approach}\label{sec:CtrlApproachBody}
 The previous approach for the design of a closed loop has a vivid interpretation for the control energies and parameters.
 However, the total energy $\totalEnergy$ does not, in general, serve as a Lyapunov function.
 In this section we attempt to modify the energies to account for this.
@@ -30,7 +30,7 @@ Using the rigid body configuration error $\bodyHomoCoordE{}{} = \bodyHomoCoordR{
 \end{align}
 \end{subequations}
 with usual substitution $\bodyInertiaMatC{}{} = \veeMatOp(\bodyInertiaMatCp{}{})$.
-The closed loop forces are again defined as the derivatives of their corresponding energies.
+The closed-loop forces are again defined as the derivatives of their corresponding energies.
 Using $\spdiff[\bodyVelE{}{}]{\bodyVel{}{}} = \idMat[6]$ we have
 \begin{subequations}\label{eq:RBCtrlBody}
 \begin{align}
@@ -64,10 +64,10 @@ Using $\spdiff[\bodyVelE{}{}]{\bodyVel{}{}} = \idMat[6]$ we have
 %  +  \underbrace{\begin{bmatrix} \mc \wedOp(\wE) & -\mc \wedOp(\wE) \wedOp(\sc) \\ \mc \wedOp(\sc) \wedOp(\wE) & \wedOp(\veeMatOp(\Jc)\wE) \end{bmatrix}}_{\ConnMatC(\sysVelE)} \begin{bmatrix} \vE \\ \wE \end{bmatrix}
 % \end{align} 
 % \end{subequations}
-Note that the stiffness potential and force are identical to the previous, particle based approach.
-The dissipation function and corresponding force differ from the particle based approach, but coincide with the model of a body moving inside a viscous fluid, see \autoref{sec:DampingSE3} and \eqref{eq:RBDissFkt}.
+Note that the stiffness potential and force are identical to the previous, particle-based approach.
+The dissipation function and corresponding force differ from the particle-based approach, but coincide with the model of a body moving inside a viscous fluid, see \autoref{sec:DampingSE3} and \eqref{eq:RBDissFkt}.
 
-A crucial result of this approach is that the resulting closed loop equations can be written as \textit{autonomous} equations for the configuration $\bodyHomoCoordE{}{}$ and velocity error $\sysVelE{}{}$ as
+A crucial result of this approach is that the resulting closed-loop equations can be written as \textit{autonomous} equations for the configuration $\bodyHomoCoordE{}{}$ and velocity error $\sysVelE{}{}$ as
 \begin{align}\label{eq:ClosedLoopRBApproach2}
  \bodyHomoCoordEd{}{} = \bodyHomoCoordE{}{} \wedOp(\bodyVelE{}{}),
 \qquad
@@ -87,7 +87,7 @@ The change of the total energy $\totalEnergyC = \kineticEnergyC + \potentialEner
 Note that $\bodyStiffMatCp{}{}, \bodyDissMatCp{}{}, \bodyInertiaMatCp{}{} \in \SymMatP(4)$ imply the positive definiteness of the total energy $\totalEnergyC$ and the dissipation function $\dissFktC$.
 Using this with the techniques from \cite{Koditschek:TotalEnergy}, one can show that ``almost'' all solutions of \eqref{eq:ClosedLoopRBApproach2} converge to $\bodyHomoCoordE{}{} = \idMat[4]$ and $\bodyVelE{}{} = \tuple{0}$.
 The remaining solutions are the constant ($\bodyVelE{}{} = \tuple{0}$) configurations $\bodyHomoCoordE{}{} \neq \idMat[4]$ which are critical points of the potential $\potentialEnergyC$, see \autoref{sec:AppendixAttitudePotential}.
-Roughly speaking, the configuration in which the body is $180^\circ$ rotated to its reference.
+Roughly speaking, these are the configurations in which the body is rotated by $180^\circ$ relative to its reference.
 
 
 \subsection{Rigid body systems}\label{sec:CtrlApproachBodyRBS}
@@ -121,7 +121,7 @@ As done in \autoref{sec:CtrlApproachParticlesRBS}, the system energies are simpl
 %The resulting force vectors (using $\spdiff[\bodyVelE{\BidxI}{\BidxII}]{\sysVel} = \bodyJac{\BidxI}{\BidxII}$) are
 
 \begin{RedBox}
-Overall, the desired controlled system for the body based approach takes the form
+Overall, the desired controlled system for the body-based approach takes the form
 \begin{subequations}\label{eq:CtrlApproachBody}
 \begin{align}
  \genForceInertiaC + \genForceDissC + \genForceStiffC = \tuple{0}
@@ -147,4 +147,4 @@ where
 
 The change of the total energy $\totalEnergyC = \kineticEnergyC + \potentialEnergyC$ along the solutions of \eqref{eq:CtrlApproachBody} does \textit{not} take a similar form as for the free rigid body \eqref{eq:CtrlTotalEnergyRBAppraoch2}.
 Consequently there is no simple conclusion about stability.
-For a constant reference $\sysCoordR = \const$ this approach \eqref{eq:CtrlApproachBody} coincides with the particle based approach \eqref{eq:CtrlApproachParticles} and, as shown above, $\totalEnergyC$ is a Lyapunov function.
+For a constant reference $\sysCoordR = \const$ this approach \eqref{eq:CtrlApproachBody} coincides with the particle-based approach \eqref{eq:CtrlApproachParticles} and, as shown above, $\totalEnergyC$ is a Lyapunov function.

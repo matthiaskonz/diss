@@ -5,10 +5,10 @@ However, this illustrates some benefits of the proposed control approach: one do
 
 \paragraph{Model.}
 
-\begin{figure}
+\begin{figure}[htb]
  \centering
  \input{graphics/KukaRobotModel.pdf_tex}
- \caption{A model of a robot arm (background image from www.kuka.de)}
+ \caption{A model of a robot arm (background image from \texttt{www.kuka.de})}
  \label{fig:RobotArmModel}
 \end{figure}
 
@@ -65,7 +65,7 @@ This, together with the body inertia matrices, the gravity vector $\gravityAcc$,
 
 \paragraph{Controller parameterization 1: Joint space control.}
 As above, we consider two different sets of controller parameterizations.
-For the first case, the nonzero control parameters are
+For the first case, the non-zero control parameters are
 \begin{align}
  \bodyMOSCoeffC{0}{1}{\idxZ\idxZ}, \bodyMOSCoeffC{1}{2}{\idxY\idxY}, \bodyMOSCoeffC{2}{3}{\idxY\idxY}, \bodyMOSCoeffC{3}{4}{\idxX\idxX}, \bodyMOSCoeffC{4}{5}{\idxY\idxY}, \bodyMOSCoeffC{5}{6}{\idxX\idxX} &\in \RealNum > 0
 \nonumber\\
@@ -76,7 +76,7 @@ For the first case, the nonzero control parameters are
 A transport map for the resulting potential energy is $\sysTransportMap = \idMat[6]$.
 The resulting closed-loop kinetics are six decoupled equations identical to those for the SCARA \eqref{eq:ScaraClosedLoop11} and \eqref{eq:ScaraClosedLoop12}.
 
-\paragraph{Controller parameterization 2: Work space control.}
+\paragraph{Controller parameterization 2: Workspace control.}
 As a second case, consider that for many applications the task of the robot arm is to control the position and orientation of a tool mounted at the end of its kinematic chain.
 This tool might have a particularly meaningful center point (TCP) and principal axes.
 Let the configuration $\bodyHomoCoord{6}{7} = \const$ capture these tool-specific parameters, for example the tip position and direction of a welding electrode as shown in \autoref{fig:WeldingTool}.
@@ -84,12 +84,12 @@ Let the configuration $\bodyHomoCoord{6}{7} = \const$ capture these tool-specifi
 \begin{figure}[ht]
  \centering
  \input{graphics/WeldingTool.pdf_tex}
- \caption{Welding tool attached to the robot arm (background image from www.kuka.de)}
+ \caption{Welding tool attached to the robot arm (background image from \texttt{www.kuka.de})}
  \label{fig:WeldingTool}
 \end{figure}
 
-For this example it could be useful to control the tool as if it is a free rigid body (with its center of mass, damping and stiffness at the TCP) and not care about the particular mechanism that is used to give it this degree of freedom.
-This is achieved by the following nonzero control parameters:
+For this example it could be useful to control the tool as if it were a free rigid body (with its center of mass, damping and stiffness at the TCP) regardless of the particular mechanism that is used to realize this degree of freedom.
+This is achieved by the following non-zero control parameters:
 \begin{align}
  \bodyStiffnessC{0}{7}, \bodyDampingC{0}{7}, \bodyMassC{0}{7} \in \RealNumP,
 \qquad
@@ -109,7 +109,7 @@ The resulting potential and corresponding transport map are:
 % % = \big( \bodyJac{0}{7}(\sysCoord) \big)^{-1} \Ad{(\bodyHomoCoord{0}{7}(\sysCoord))^{-1} \bodyHomoCoord{0}{7}(\sysCoordR)} \bodyJac{0}{7}(\sysCoordR)
 %  = \big( \bodyJac{7}{0}(\sysCoord) \big)^{-1} \, \bodyJac{7}{0}(\sysCoordR)
 % \end{align}
-The resulting closed loop dynamics of the robot arm may be written by plugging the absolute tool configuration $\bodyHomoCoord{0}{7}(\sysCoord)$ and its reference $\bodyHomoCoord{0}{7}(\sysCoordR)$ into the dynamics of a single rigid body for either of the three proposed approaches \eqref{eq:RBCtrlParticles}, \eqref{eq:RBCtrlBody} or \eqref{eq:RBCtrlEnergy}.
+The resulting closed-loop dynamics of the robot arm may be written by plugging the absolute tool configuration $\bodyHomoCoord{0}{7}(\sysCoord)$ and its reference $\bodyHomoCoord{0}{7}(\sysCoordR)$ into the dynamics of a single rigid body for either of the three proposed approaches \eqref{eq:RBCtrlParticles}, \eqref{eq:RBCtrlBody} or \eqref{eq:RBCtrlEnergy}.
 
 The determinant of the transport map is
 \begin{align}
@@ -121,7 +121,7 @@ If the term in the brackets vanishes, it means that the wrist lies on the axis o
 The condition $\cos\jointAngle[3] = 0$ occurs when the arm is completely straight; this is the singularity we already encountered with the SCARA robot.
 The last three axes with angles $\jointAngle[4]$, $\jointAngle[5]$, $\jointAngle[6]$ can be regarded as Euler angles in the sequence XYX, and $\sin\jointAngle[5] = 0$ is their singularity.
 Comparing this to the motivation example in \autoref{sec:MotivationRigidBodyAttitude} we have the same problem but the other way around:
-The Euler angles are an absolutely appropriate choice of coordinates since the mechanism is realized like this.
+The Euler angles are an entirely appropriate choice of coordinates since the mechanism is realized like this.
 Consequently the configuration manifold of this part is $\Sphere^1 \times \Sphere^1 \times \Sphere^1$ and we are assigning a control that was designed for $\SpecialOrthogonalGroup(3)$.
 
 \paragraph*{Conclusion.}

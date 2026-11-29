@@ -7,7 +7,7 @@
 \end{figure}
 
 \paragraph{Model.}
-Probably the simplest example of a rigid body system is a single body moving in a prismatic joint, i.e. can only translate along one axis as illustrated on the left of \autoref{fig:PrismaticJoint}.
+Probably the simplest example of a rigid body system is a single body moving in a prismatic joint, i.e. it can only translate along one axis as illustrated on the left of \autoref{fig:PrismaticJoint}.
 The corresponding rigid body transformation is simply
 \begin{align}
  \bodyHomoCoord{0}{1} = \begin{bmatrix} 1 & 0 & 0 & x \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1\end{bmatrix}.
@@ -30,7 +30,7 @@ With the displacement error $x_{\idxErr} = x - x_{\idxRef}$ the resulting energi
  \kineticEnergyC &= \tfrac{1}{2} \mc \dot{x}_{\idxErr}^2,&
  \accEnergyC &= \tfrac{1}{2} \mc \ddot{x}_{\idxErr}^2.
 \end{align}
-The potential has the obvious transport map $\sysTransportMap = 1$ and the resulting closed loop kinetics are
+The potential has the obvious transport map $\sysTransportMap = 1$ and the resulting closed-loop kinetics are
 \begin{align}
  \mc \ddot{x}_{\idxErr} + \dc \dot{x}_{\idxErr} + \kc x_{\idxErr} = 0.
 \end{align}
@@ -39,6 +39,6 @@ The corresponding explicit control law is
  F = \m \ddot{x}_{\idxRef} - \tfrac{\m \dc}{\mc} \dot{x}_{\idxErr} - \tfrac{\m \kc}{\mc} x_{\idxErr}.
 \end{align}
 An interpretation of the closed loop is given on the right side of \autoref{fig:PrismaticJoint}:
-The controlled body can be thought as being connected by a spring (stiffness $\kc$) and a damper (viscosity $\dc$) to its reference position $x_{\idxRef}$.
+The controlled body can be thought of as being connected by a spring (stiffness $\kc$) and a damper (viscosity $\dc$) to its reference position $x_{\idxRef}$.
 The inertial force $\mc \ddot{x}_{\idxErr}$ reacts to the error acceleration, i.e.\ to the acceleration of the body relative to its reference acceleration $\ddot{x}_{\idxRef}$.
 One could say the body has inertia with respect to its reference motion.

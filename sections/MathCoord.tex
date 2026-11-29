@@ -2,7 +2,7 @@
 The example of the rigid body orientation in \autoref{sec:MotivationRigidBodyAttitude} showed that, though its degree of freedom is $\dimConfigSpace=3$, it cannot be \textit{globally} parameterized by 3 coordinates without having singularities.
 In other words, the configuration space of the rigid body orientation is not isomorphic to $\RealNum^3$ and is called a nonlinear manifold.
 
-If interested in a global parameterization of a $\dimConfigSpace$ dimensional nonlinear manifold, there are two common approaches:
+To obtain a global parameterization of a $\dimConfigSpace$-dimensional nonlinear manifold, there are two common approaches:
 \begin{enumerate}
  \item Choose a finite number of overlapping local charts with \textit{minimal} coordinates $\genCoord \in \RealNum^\dimConfigSpace$, e.g. four distinct sets of Euler angles for the rigid body attitude \cite{Grafarend:AtlasSO3}.
  As this is the common way of defining a smooth manifold, this is always possible.
@@ -28,7 +28,7 @@ Assuming that the rank of $\pdiff[\geoConstraint]{\sysCoord}$ is constant, the d
  \dimConfigSpace = \dim \configSpace = \numCoord - \rank \pdiff[\geoConstraint]{\sysCoord}.
 \end{align}For holonomic systems, $\dimConfigSpace$ is also called its degree of freedom.
 
-Whitney embedding theorem (see e.g.\ \cite[Theo.\,6.14]{Lee:SmoothManifolds}) states that: \textit{Every smooth manifold of dimension $\dimConfigSpace$ can be smoothly embedded in the Euclidean space $\RealNum^{2\dimConfigSpace}$.}
+The Whitney embedding theorem (see e.g.\ \cite[Thm.\,6.14]{Lee:SmoothManifolds}) states that: \textit{Every smooth manifold of dimension $\dimConfigSpace$ can be smoothly embedded in the Euclidean space $\RealNum^{2\dimConfigSpace}$.}
 The number $2\dimConfigSpace$ is a worst case bound, i.e.\ for a particular example a lower dimension for the embedding space $\RealNum^\numCoord$ might work and a higher dimension is permitted anyway.
 For this work, it essentially guarantees the existence of a global parameterization by the set $\configSpace$ for any smooth manifold.
 
@@ -135,7 +135,7 @@ The resulting kinematic equation $\sysCoordd = \kinMat(\sysCoord) \sysVel$ can b
 \end{Example}
 
 \paragraph{Pseudoinverse.}
-\cite[Theo.\ 1]{Penrose:Pseudoinverse}:
+\cite[Thm.\ 1]{Penrose:Pseudoinverse}:
 For any matrix $\mat{S}\in\RealNum^{m\times n}$ there exists a unique \textit{(Moore-Penrose) pseudoinverse} $\mat{S}^+ \in \RealNum^{n\times m}$ determined by the following conditions:
 \begin{subequations}\label{eq:PenroseConditions}
 \begin{align}

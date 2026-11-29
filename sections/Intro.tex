@@ -44,7 +44,7 @@ Then, the equations of motion take the following structure
 The right-hand side of \eqref{eq:introEqOfMotion} is a standard form for simulation (i.e., numerical solution) or general control design.
 However, the structure of the left-hand side of \eqref{eq:introEqOfMotion} can be exploited for a particular control design.
 
-\paragraph{Feedback Control.}
+\paragraph{Feedback control.}
 From a mathematical point of view, a feedback controller is a map $\sysInput = \tuple{g}(\sysState,\tuple{r})$ that computes the control input $\sysInput$ based on the measured system state $\sysState$ and a reference input $\tuple{r}$.
 The goal is for the resulting controlled system $\dot{\sysState} = \tuple{f}(\sysState,\tuple{g}(\sysState,\tuple{r})) = \bar{\tuple{f}}(\sysState,\tuple{r})$ to satisfy the design objectives.
 It is also quite common to design a desired closed-loop system first and then derive the required control law from the model equations.
@@ -64,7 +64,7 @@ It is also quite common to design a desired closed-loop system first and then de
 \end{figure}
 
 For a system of the structure \eqref{eq:introEqOfMotion}, a typical control objective is that a given reference trajectory $t \mapsto \genCoordR(t)$ be a stable trajectory of the controlled system.
-If there are as many control inputs as degrees of freedom, $\dim\sysInput = \dim\genCoord = \dimConfigSpace$, and the input matrix $\sysInputMat$ is invertible, there is a popular control approach, commonly called \textit{computed-torque control}:
+If there are as many control inputs as degrees of freedom, $\dim\sysInput = \dim\genCoord = \dimConfigSpace$, and the input matrix $\sysInputMat$ is invertible, there is a popular control approach, commonly called the \textit{computed-torque method}:
 Defining the error dynamics as
 \begin{align}
  \ddot{\tuple{e}} + \mat{\Lambda}_1 \dot{\tuple{e}} + \mat{\Lambda}_0 \tuple{e} = \tuple{0}, \quad \tuple{e} = \genCoord - \genCoordR,
@@ -104,16 +104,16 @@ The difference between them lies only in the placement of the actuators.
 The tricopter is fully actuated, so it poses the easiest control task.
 The quadcopter has only four actuators for its six degrees of freedom, that is, it is underactuated.
 However, its model is well known to be a configuration flat system, and corresponding standard control design approaches may be applied.
-The bicopter is (probably) not a flat system and consequently poses the toughest control task.
+The bicopter is presumably not a flat system and consequently poses the toughest control task.
 
 
 \section{Motivation example}\label{sec:MotivationRigidBodyAttitude}
 Rigid body motion may be split into translational and rotational motion.
-Whereas the translational part is quite straight forward, (3d) rotational motion is pretty tough and seems to resist the Lagrangian approach above.
+Whereas the translational part is quite straightforward, three-dimensional rotational motion is considerably harder and seems to resist the Lagrangian approach above.
 This issue is a major reason for the theoretical part of this work.
-In order to get more concrete on this matter, consider the following example:
-Consider a free rigid body as illustrated in the middle of \autoref{fig:ModelingIllustration}, but fixed at its center of mass, i.e., it may only rotate about this point.
-For simplicity, we also assume that the chosen frame coincides with its principle axes (coefficients of inertia are $\J = \diag(\Jx,\Jy,\Jz)$) and that there are three independent control torques about these axes.
+
+To make this concrete, consider a free rigid body as illustrated in the middle of \autoref{fig:ModelingIllustration}, but fixed at its center of mass, i.e., it may only rotate about this point.
+For simplicity, we also assume that the chosen frame coincides with its principal axes (coefficients of inertia are $\J = \diag(\Jx,\Jy,\Jz)$) and that there are three independent control torques about these axes.
 
 \paragraph{Lagrange's equation.}
 To apply the Lagrange formalism, we need to parameterize the system with minimal generalized coordinates.
@@ -168,9 +168,9 @@ Evaluation of Lagrange's equation \eqref{eq:LagrangeEq} yields the equations of 
  \end{bmatrix}}_{\kinBasisMat^\top(\genCoord)}
  \underbrace{\begin{bmatrix} \taux \\ \tauy \\ \tauz \end{bmatrix}}_{\sysInput}.
 \end{multline}
-The entries of $\sysForce$ are not displayed here because they would fill several lines and are not relevant here.
-What is crucial here is that the model has singularities at $\pit=\pm\tfrac{\pi}{2}$: $\det\sysInertiaMat = \Jx\Jy\Jz\cpit^2$ and $\det\kinBasisMat = \cpit$.
-The method of computed-torque control \eqref{eq:IntroComputedTorque} may mathematically be applied.
+The entries of $\sysForce$ are not displayed because they would fill several lines and are not relevant here.
+What is crucial, is that the model has singularities at $\pit=\pm\tfrac{\pi}{2}$: $\det\sysInertiaMat = \Jx\Jy\Jz\cpit^2$ and $\det\kinBasisMat = \cpit$.
+The computed-torque method \eqref{eq:IntroComputedTorque} may mathematically be applied.
 However, it should be highly questionable whether a control law based on a model that is singular at certain points is suitable for real-world application.
 For example, the error therein, $\tuple{e} = \genCoord - \genCoordR$, consists of the differences between the individual Euler angles, which have no geometric meaning.
 For the previous example of aerobatic motions, it is evident that singularities of this form would be unacceptable for simulation and control.
@@ -204,12 +204,12 @@ The nine coefficients of the matrix $\R$ have to satisfy the constraint $\R^\top
 However, it can be shown that if this is fulfilled for the initial condition $\R(t_0)$, then the kinematic equation \eqref{eq:ExampleEulerEqKinematics} ensures that the condition remains satisfied.
 In practice, however, one has to be aware that imperfect numerical integration will result in errors that violate the constraint and appropriate countermeasures have to be taken.
 This formulation has no singularities and its mathematical structure reflects the physical symmetries of the model.
-The obvious drawback is that, due to the lack of generalized coordinates, it is unclear how a sandard method such as computed-torque control could be applied.
+The obvious drawback is that, due to the lack of generalized coordinates, it is unclear how a standard method such as computed-torque control could be applied.
 
 \paragraph{Discussion.} 
 The result of the Lagrange formalism \eqref{eq:LagrangeEqRBAttitude} and Euler's equations \eqref{eq:ExampleEulerEq} are two different mathematical representations of the same physical system.
 In fact one may plug \eqref{eq:EulerAngleParamW} into \eqref{eq:ExampleEulerEqKinetics} and multiply it by $\kinBasisMat^\top$ to obtain \eqref{eq:LagrangeEqRBAttitude}.
-Both of these formulations has its advantages and drawbacks.
+Each of these formulations has its advantages and drawbacks.
 
 It should be stressed that there is no physical reason for the singularity in the Lagrangian version \eqref{eq:LagrangeEqRBAttitude}; rather, it is a consequence of an unsuitable parameterization of the system.
 This is pointed out in \cite[sec.\ 1.1.1]{Schwertassek:MultibodySystems} as:
@@ -221,7 +221,7 @@ We now know that the problem is in the mathematics, not the physics, but the pro
 \clearpage
 \section{Goal and outline of this work}
 The motivation example in \autoref{sec:MotivationRigidBodyAttitude} illustrates that the use of minimal configuration coordinates for modeling and control might not always be a good choice.
-On the other hand, when using redundant coordinates (like the coefficients of a rotation matrix $\R$), one cannot apply the established and popular methods like Lagrange's equation or computed torque control.
+On the other hand, when using redundant coordinates (like the coefficients of a rotation matrix $\R$), one cannot apply the established and popular methods like Lagrange's equation or computed-torque control.
 The first goal of this work is to review established methods of analytical mechanics and extend them to allow more general parameterizations.
 
 After this introduction, the second chapter reviews mathematical tools used in analytical mechanics for the context of redundant configuration coordinates (like the coefficients of a rotation matrix $\R$) and nonholonomic velocity coordinates (like the coefficients of the angular velocity $\w$).
@@ -232,15 +232,15 @@ The third chapter combines these tools with the first principles of mechanics.
 It derives and presents extended versions of the established formalisms of analytical mechanics, such as Lagrange's equation, that allow for our general parameterizations.
 These formulations are then applied to the single rigid body and to a general system of interconnected rigid bodies.
 Although inertia is the crucial part of the dynamics, this chapter also deals with gravitation, dissipation and stiffness.
-The chapter concludes with a unified framework for the derivation of the global equations of motion of general rigid body systems that may be used for simulation and basis for control design.
+The chapter concludes with a unified framework for the derivation of global equations of motion of general rigid body systems that may be used for simulation and as a basis for control design.
 
 A second question that arises from the previous example of rigid body orientation is:
-if the linear error dynamics of computed torque is not a good choice for a rigid body system, then what \textit{is} a good choice?
+if the linear error dynamics of the computed-torque method is not a good choice for a rigid body system, then what \textit{is} a good choice?
 One possible answer is given by mechanics itself: the equations of motion of a mechanical system with suitable stiffness and damping properties as tuning parameters.
 So, another goal of this work is to formalize this idea for the tracking control task of rigid body systems.
 The fourth chapter motivates and discusses three slightly different approaches for defining the desired closed-loop dynamics of a general rigid body system.
-Furthermore, there will be a proposed extension of these approaches to underactuated systems and inequality constraints on the control inputs.
-These control approaches are applied and discussed on several examples of rigid body systems and their simulation results.
+Furthermore, these approaches are then extended to underactuated systems and inequality constraints on the control inputs.
+These control approaches are applied to, and discussed using, several examples of rigid body systems and their simulation results.
 
 The final goal of this work is to show the real-world feasibility of the proposed control design.
 The fifth chapter presents the developed quadcopter and tricopter.
